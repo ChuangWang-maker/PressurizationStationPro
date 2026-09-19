@@ -28,7 +28,7 @@ MSBuild 路径不同（Git Bash 下 `/p:` 会被转义成路径，用 `-p:`）�
 
 ## 两机同步
 
-单一 git 历史：两台机器是同一仓库的两个克隆，换机前先 commit。日常走私有远端 GitHub（ChuangWang-maker/PressurizationStationPro）：`git push` / `git pull`。**禁止**在任何一边重新 `git init` 另起一套历史——那会把两边变成不相干仓库，合并时全部文件冲突。
+单一 git 历史：两台机器是同一仓库的两个克隆，换机前先 commit。新机器第一次获取：`git clone https://github.com/ChuangWang-maker/PressurizationStationPro.git`（自动创建同名文件夹，私有仓库首次会弹浏览器登录 GitHub 授权）；之后日常 `git push` / `git pull`——开工先 pull，收工 add+commit+push。**禁止**在任何一边重新 `git init` 另起一套历史——那会把两边变成不相干仓库，合并时全部文件冲突。
 
 远端不可用时的兜底：`git bundle create p.bundle master` 打出单文件（含全部历史），U盘/微信传；对端已有仓库时 `git pull <bundle实际文件名> master`，全新机器 `git clone p.bundle 目录名`（微信会给重名文件加“(1)”后缀，路径以实际文件名为准）。
 
