@@ -26,7 +26,7 @@
 
 单一 git 历史，两台机器是同一仓库的两个克隆；**禁止**在任何一边重新 `git init` 另起一套历史，否则两边合并时全部文件冲突。换机前必须先 commit。搬运提交两种方式：
 
-- 私有远端（Gitee）：日常 `git push` / `git pull`
+- 私有远端（GitHub：ChuangWang-maker/PressurizationStationPro）：日常 `git push` / `git pull`
 - 无托管：`git bundle create p.bundle master` 打出单文件（含全部历史，几 MB），U盘/微信传输；对端已有仓库时 `git pull <bundle实际路径> master`，新机器第一次 `git clone p.bundle 目录名`（微信会自动给重复文件加“(1)”后缀，写路径时以实际文件名为准）
 
 
