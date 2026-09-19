@@ -13,16 +13,16 @@
 两台开发机，MSBuild 路径不同（Git Bash 下注意：`/p:` 会被转义成路径，要用 `-p:`）：
 
 ```bash
-# 台式机（VS2026 Community，D:\develop）
+# 笔记本（VS2026 Community，D:\develop，自己的机器）
 "/d/develop/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/MSBuild.exe" OEM.PressurizationStationPro.sln -p:Configuration=Debug
 
-# 笔记本（VS2022 Professional，E 盘）
+# 台式机（VS2022 Professional，E 盘，公司的机器）
 "/e/Program Files/Microsoft Visual Studio/2022/Professional/MSBuild/Current/Bin/MSBuild.exe" OEM.PressurizationStationPro.sln /p:Configuration=Debug
 ```
 
 注意：素材图片在 `OEM.PressurizationStationPro/bin/Debug/Image/`（教程布局，已通过 .gitignore 例外纳入 git；若图片缺失，编译会报 resx MSB3103）。
 
-## 两机同步（公司台式机 VS2026 ↔ 家用机 VS2022）
+## 两机同步（公司台式机 VS2022 ↔ 家用笔记本 VS2026）
 
 单一 git 历史，两台机器是同一仓库的两个克隆；**禁止**在任何一边重新 `git init` 另起一套历史，否则两边合并时全部文件冲突。换机前必须先 commit。搬运提交两种方式：
 
