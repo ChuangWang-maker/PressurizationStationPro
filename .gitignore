@@ -1,9 +1,12 @@
 # Visual Studio 缓存
 .vs/
 
-# 编译产物
-bin/
+# 编译产物（bin 只忽略内容不忽略目录本身，否则无法用例外放行素材图片）
 obj/
+**/bin/*
+!**/bin/Debug/
+**/bin/Debug/*
+!**/bin/Debug/Image/
 
 # 用户本地配置
 *.user
