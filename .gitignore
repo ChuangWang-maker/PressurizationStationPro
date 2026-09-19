@@ -1,0 +1,10 @@
+# Visual Studio 缓存
+.vs/
+
+# 编译产物
+bin/
+obj/
+
+# 用户本地配置
+*.user
+*.suo
