@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using xbd.s7netplus;
 
 namespace OEM.PressurizationStationPro
 {
@@ -16,7 +17,12 @@ namespace OEM.PressurizationStationPro
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            plc = new Plc(CpuType.S7200Smart,"192.168.1.150",0,0);
+
             Application.Run(new FrmMain());
         }
+
+        private static Plc plc = new Plc();
     }
 }
