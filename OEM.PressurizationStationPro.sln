@@ -1,13 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.10.12210.168 stable
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OEM.PressurizationStationPro", "OEM.PressurizationStationPro\OEM.PressurizationStationPro.csproj", "{7C80EF39-2244-453C-84B8-8F87267F30B4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "xbd.ControlLib", "xbd.ControlLib\xbd.ControlLib.csproj", "{D95ED733-CF03-4636-A414-3882D3FA8CAB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "xbd.s7netplus", "xbd.s7netplus\xbd.s7netplus.csproj", "{87DCA77D-A82C-4CCD-8792-5E6CFB0CC765}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "xbd.DataConvertLib", "xbd.DataConvertLib\xbd.DataConvertLib.csproj", "{867237AD-51F4-4CA5-AD32-D68844CC9101}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,10 @@ Global
 		{87DCA77D-A82C-4CCD-8792-5E6CFB0CC765}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{87DCA77D-A82C-4CCD-8792-5E6CFB0CC765}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{87DCA77D-A82C-4CCD-8792-5E6CFB0CC765}.Release|Any CPU.Build.0 = Release|Any CPU
+		{867237AD-51F4-4CA5-AD32-D68844CC9101}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{867237AD-51F4-4CA5-AD32-D68844CC9101}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{867237AD-51F4-4CA5-AD32-D68844CC9101}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{867237AD-51F4-4CA5-AD32-D68844CC9101}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
