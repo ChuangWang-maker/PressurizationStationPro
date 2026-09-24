@@ -148,6 +148,10 @@
       <Project>{d95ed733-cf03-4636-a414-3882d3fa8cab}</Project>
       <Name>xbd.ControlLib</Name>
     </ProjectReference>
+    <ProjectReference Include="..\xbd.s7netplus\xbd.s7netplus.csproj">
+      <Project>{87dca77d-a82c-4ccd-8792-5e6cfb0cc765}</Project>
+      <Name>xbd.s7netplus</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

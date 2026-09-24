@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -19,10 +20,19 @@ namespace OEM.PressurizationStationPro
             Application.SetCompatibleTextRenderingDefault(false);
 
             plc = new Plc(CpuType.S7200Smart,"192.168.1.150",0,0);
+            plc.Open();
 
-            Application.Run(new FrmMain());
+            while (true) {
+                stopwatch = Stopwatch.StartNew();
+                plc.ReadBytes(DataType.Memory, 0, 0, 32);
+                Console.WriteLine(stopwatch.ElapsedMilliseconds);
+            }
+
+            //Application.Run(new FrmMain());
         }
 
-        private static Plc plc = new Plc();
+        private static Plc plc;
+
+        private static Stopwatch stopwatch;
     }
 }
