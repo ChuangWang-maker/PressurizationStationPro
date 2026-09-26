@@ -152,7 +152,34 @@ namespace OEM.PressurizationStationPro {
             }
         }
 
-        
+        /// <summary>
+        /// 单个变量写入
+        /// </summary>
+        /// <param name="varAddress"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public OperateResult WriteVariable(string varAddress,object value)
+        {
+            if (siemens != null && siemens.IsConnected)
+            {
+                try
+                {
+                    lock (objLock)
+                    {
+                        siemens.Write(varAddress,value);
+                        return OperateResult.CreateSuccessResult();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    return OperateResult.CreateFailResult("读取失败：" + ex.Message);
+                }
+            }
+            else
+            {
+                return OperateResult.CreateFailResult("请检查PLC连接是否正常");
+            }
+        }
         #endregion
     }
 }

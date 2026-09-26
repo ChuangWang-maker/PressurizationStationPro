@@ -30,7 +30,7 @@ namespace OEM.PressurizationStationPro
                 Console.WriteLine(stopwatch.ElapsedMilliseconds);
             }*/
 
-            var result = getInfoFromFile("xbd.ControlLib.dll");
+            /*var result = getInfoFromFile("xbd.ControlLib.dll");
 
             if (result.IsSuccess)
             {
@@ -39,12 +39,12 @@ namespace OEM.PressurizationStationPro
             else
             {
                 MessageBox.Show("读取文件失败：" + result.Message);
-            }
+            }*/
 
             Application.Run(new FrmMain());
         }
 
-        public static OperateResult<string> getInfoFromFile(string path)
+        /*public static OperateResult<string> getInfoFromFile(string path)
         {
             if (File.Exists(path))
             {
@@ -54,7 +54,7 @@ namespace OEM.PressurizationStationPro
             {
                 return OperateResult.CreateFailResult<string>("文件不存在");
             }
-        }
+        }*/
 
  /*       private static Plc plc;
         private static Stopwatch stopwatch;*/
