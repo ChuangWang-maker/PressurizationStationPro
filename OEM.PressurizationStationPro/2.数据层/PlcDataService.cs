@@ -12,6 +12,23 @@ namespace OEM.PressurizationStationPro
     /// </summary>
     public class PlcDataService
     {
+        /// <summary>
+        /// 第一次扫描的标志位
+        /// </summary>
+        public bool IsFirstScan { get; set; } = true;
+        /// <summary>
+        /// 当前通信状态
+        /// </summary>
+        public bool IsConnected {  get; set; } = false;
+        /// <summary>
+        /// 通信错误次数
+        /// </summary>
+        public int ErrorTimes { get; set; }
+        /// <summary>
+        /// 允许错误次数
+        /// </summary>
+        public int AllowErrorTimes { get; set; } = 3;
+
         //私有字段：PLC通信对象
         private S7NetLib s7Net = null;
 
