@@ -59,7 +59,28 @@
       <DependentUpon>MeterShow.cs</DependentUpon>
     </Compile>
     <Compile Include="4.实体库\PlcData.cs" />
-    <Compile Include="IniConfigHelper.cs" />
+    <Compile Include="4.实体库\SysInfo.cs" />
+    <Compile Include="5.工具库\IniConfigHelper.cs" />
+    <Compile Include="1.界面层\FrmMsgWithAck.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="1.界面层\FrmMsgWithAck.Designer.cs">
+      <DependentUpon>FrmMsgWithAck.cs</DependentUpon>
+    </Compile>
+    <Compile Include="1.界面层\FrmMsgNoAck.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="1.界面层\FrmMsgNoAck.Designer.cs">
+      <DependentUpon>FrmMsgNoAck.cs</DependentUpon>
+    </Compile>
+    <Compile Include="1.界面层\FrmParamSet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="1.界面层\FrmParamSet.Designer.cs">
+      <DependentUpon>FrmParamSet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2.数据层\PlcDataService.cs" />
+    <Compile Include="2.数据层\SysInfoService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="3.通信层\S7NetLib.cs" />
@@ -68,6 +89,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="1.界面层\MeterShow.resx">
       <DependentUpon>MeterShow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="1.界面层\FrmMsgWithAck.resx">
+      <DependentUpon>FrmMsgWithAck.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="1.界面层\FrmMsgNoAck.resx">
+      <DependentUpon>FrmMsgNoAck.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="1.界面层\FrmParamSet.resx">
+      <DependentUpon>FrmParamSet.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -160,9 +190,6 @@
       <Name>xbd.s7netplus</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="2.数据层\" />
-    <Folder Include="5.工具库\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

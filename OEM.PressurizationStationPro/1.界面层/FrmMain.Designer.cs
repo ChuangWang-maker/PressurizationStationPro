@@ -34,9 +34,17 @@
             this.label2 = new System.Windows.Forms.Label();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btn_ParamSet = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.MainPanel = new System.Windows.Forms.Panel();
+            this.label46 = new System.Windows.Forms.Label();
+            this.label51 = new System.Windows.Forms.Label();
+            this.label42 = new System.Windows.Forms.Label();
+            this.label38 = new System.Windows.Forms.Label();
+            this.button6 = new System.Windows.Forms.Button();
+            this.button8 = new System.Windows.Forms.Button();
+            this.button7 = new System.Windows.Forms.Button();
+            this.button5 = new System.Windows.Forms.Button();
             this.xbdToggle2 = new xbd.ControlLib.xbdToggle();
             this.xbdToggle1 = new xbd.ControlLib.xbdToggle();
             this.xbdMotor2 = new xbd.ControlLib.xbdMotor();
@@ -52,7 +60,17 @@
             this.xbdWave1 = new xbd.ControlLib.xbdWave();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label33 = new System.Windows.Forms.Label();
+            this.label45 = new System.Windows.Forms.Label();
+            this.label44 = new System.Windows.Forms.Label();
+            this.label50 = new System.Windows.Forms.Label();
+            this.label41 = new System.Windows.Forms.Label();
+            this.label48 = new System.Windows.Forms.Label();
+            this.label49 = new System.Windows.Forms.Label();
+            this.label47 = new System.Windows.Forms.Label();
+            this.label40 = new System.Windows.Forms.Label();
             this.label37 = new System.Windows.Forms.Label();
+            this.label43 = new System.Windows.Forms.Label();
+            this.label39 = new System.Windows.Forms.Label();
             this.label36 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
@@ -113,24 +131,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.xbdAnalogMeter1 = new xbd.ControlLib.xbdAnalogMeter();
             this.xbdFlowControl10 = new xbd.ControlLib.xbdFlowControl();
-            this.label38 = new System.Windows.Forms.Label();
-            this.label39 = new System.Windows.Forms.Label();
-            this.label40 = new System.Windows.Forms.Label();
-            this.label41 = new System.Windows.Forms.Label();
-            this.label42 = new System.Windows.Forms.Label();
-            this.label43 = new System.Windows.Forms.Label();
-            this.label44 = new System.Windows.Forms.Label();
-            this.label45 = new System.Windows.Forms.Label();
-            this.label46 = new System.Windows.Forms.Label();
-            this.label47 = new System.Windows.Forms.Label();
-            this.label48 = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.label49 = new System.Windows.Forms.Label();
-            this.label50 = new System.Windows.Forms.Label();
-            this.label51 = new System.Windows.Forms.Label();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
             this.TopPanel.SuspendLayout();
             this.MainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -151,13 +151,15 @@
             this.TopPanel.Controls.Add(this.label2);
             this.TopPanel.Controls.Add(this.button3);
             this.TopPanel.Controls.Add(this.button2);
-            this.TopPanel.Controls.Add(this.button1);
+            this.TopPanel.Controls.Add(this.btn_ParamSet);
             this.TopPanel.Controls.Add(this.label1);
             this.TopPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.TopPanel.Location = new System.Drawing.Point(0, 0);
             this.TopPanel.Name = "TopPanel";
             this.TopPanel.Size = new System.Drawing.Size(1280, 77);
             this.TopPanel.TabIndex = 0;
+            this.TopPanel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.TopPanel.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // button4
             // 
@@ -217,20 +219,21 @@
             this.button2.Text = "历史记录";
             this.button2.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // btn_ParamSet
             // 
-            this.button1.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(21, 14);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(77, 31);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "参数设置";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btn_ParamSet.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.btn_ParamSet.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btn_ParamSet.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btn_ParamSet.FlatAppearance.BorderSize = 0;
+            this.btn_ParamSet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ParamSet.ForeColor = System.Drawing.Color.White;
+            this.btn_ParamSet.Location = new System.Drawing.Point(21, 14);
+            this.btn_ParamSet.Name = "btn_ParamSet";
+            this.btn_ParamSet.Size = new System.Drawing.Size(77, 31);
+            this.btn_ParamSet.TabIndex = 1;
+            this.btn_ParamSet.Text = "参数设置";
+            this.btn_ParamSet.UseVisualStyleBackColor = true;
+            this.btn_ParamSet.Click += new System.EventHandler(this.btn_ParamSet_Click);
             // 
             // label1
             // 
@@ -310,6 +313,106 @@
             this.MainPanel.Name = "MainPanel";
             this.MainPanel.Size = new System.Drawing.Size(1280, 643);
             this.MainPanel.TabIndex = 1;
+            // 
+            // label46
+            // 
+            this.label46.AutoSize = true;
+            this.label46.ForeColor = System.Drawing.Color.White;
+            this.label46.Location = new System.Drawing.Point(329, 369);
+            this.label46.Name = "label46";
+            this.label46.Size = new System.Drawing.Size(23, 20);
+            this.label46.TabIndex = 6;
+            this.label46.Text = "℃";
+            // 
+            // label51
+            // 
+            this.label51.AutoSize = true;
+            this.label51.ForeColor = System.Drawing.Color.White;
+            this.label51.Location = new System.Drawing.Point(978, 333);
+            this.label51.Name = "label51";
+            this.label51.Size = new System.Drawing.Size(31, 20);
+            this.label51.TabIndex = 6;
+            this.label51.Text = "bar";
+            // 
+            // label42
+            // 
+            this.label42.AutoSize = true;
+            this.label42.ForeColor = System.Drawing.Color.White;
+            this.label42.Location = new System.Drawing.Point(322, 250);
+            this.label42.Name = "label42";
+            this.label42.Size = new System.Drawing.Size(23, 20);
+            this.label42.TabIndex = 6;
+            this.label42.Text = "℃";
+            // 
+            // label38
+            // 
+            this.label38.AutoSize = true;
+            this.label38.ForeColor = System.Drawing.Color.White;
+            this.label38.Location = new System.Drawing.Point(313, 98);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(23, 20);
+            this.label38.TabIndex = 6;
+            this.label38.Text = "℃";
+            // 
+            // button6
+            // 
+            this.button6.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.button6.FlatAppearance.BorderSize = 0;
+            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button6.ForeColor = System.Drawing.Color.White;
+            this.button6.Location = new System.Drawing.Point(940, 17);
+            this.button6.Name = "button6";
+            this.button6.Size = new System.Drawing.Size(92, 39);
+            this.button6.TabIndex = 1;
+            this.button6.Text = "系统复位";
+            this.button6.UseVisualStyleBackColor = true;
+            // 
+            // button8
+            // 
+            this.button8.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.button8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.button8.FlatAppearance.BorderSize = 0;
+            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button8.ForeColor = System.Drawing.Color.White;
+            this.button8.Location = new System.Drawing.Point(761, 360);
+            this.button8.Name = "button8";
+            this.button8.Size = new System.Drawing.Size(82, 38);
+            this.button8.TabIndex = 1;
+            this.button8.Text = "启动";
+            this.button8.UseVisualStyleBackColor = true;
+            // 
+            // button7
+            // 
+            this.button7.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.button7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.button7.FlatAppearance.BorderSize = 0;
+            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button7.ForeColor = System.Drawing.Color.White;
+            this.button7.Location = new System.Drawing.Point(559, 363);
+            this.button7.Name = "button7";
+            this.button7.Size = new System.Drawing.Size(82, 38);
+            this.button7.TabIndex = 1;
+            this.button7.Text = "启动";
+            this.button7.UseVisualStyleBackColor = true;
+            // 
+            // button5
+            // 
+            this.button5.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.button5.FlatAppearance.BorderSize = 0;
+            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button5.ForeColor = System.Drawing.Color.White;
+            this.button5.Location = new System.Drawing.Point(827, 14);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(92, 39);
+            this.button5.TabIndex = 1;
+            this.button5.Text = "用户登录";
+            this.button5.UseVisualStyleBackColor = true;
             // 
             // xbdToggle2
             // 
@@ -522,9 +625,92 @@
             this.label33.TabIndex = 8;
             this.label33.Text = "2#循环泵";
             // 
+            // label45
+            // 
+            this.label45.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.label45.ForeColor = System.Drawing.Color.White;
+            this.label45.Location = new System.Drawing.Point(243, 365);
+            this.label45.Name = "label45";
+            this.label45.Size = new System.Drawing.Size(96, 38);
+            this.label45.TabIndex = 8;
+            this.label45.Text = "00.00";
+            this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label44
+            // 
+            this.label44.AutoSize = true;
+            this.label44.ForeColor = System.Drawing.Color.Lime;
+            this.label44.Location = new System.Drawing.Point(252, 341);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(65, 20);
+            this.label44.TabIndex = 8;
+            this.label44.Text = "出水温度";
+            // 
+            // label50
+            // 
+            this.label50.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.label50.ForeColor = System.Drawing.Color.White;
+            this.label50.Location = new System.Drawing.Point(891, 329);
+            this.label50.Name = "label50";
+            this.label50.Size = new System.Drawing.Size(96, 38);
+            this.label50.TabIndex = 8;
+            this.label50.Text = "00.00";
+            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label41
+            // 
+            this.label41.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.label41.ForeColor = System.Drawing.Color.White;
+            this.label41.Location = new System.Drawing.Point(235, 246);
+            this.label41.Name = "label41";
+            this.label41.Size = new System.Drawing.Size(96, 38);
+            this.label41.TabIndex = 8;
+            this.label41.Text = "00.00";
+            this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label48
+            // 
+            this.label48.AutoSize = true;
+            this.label48.ForeColor = System.Drawing.Color.Lime;
+            this.label48.Location = new System.Drawing.Point(992, 101);
+            this.label48.Name = "label48";
+            this.label48.Size = new System.Drawing.Size(65, 20);
+            this.label48.TabIndex = 8;
+            this.label48.Text = "水箱液位";
+            // 
+            // label49
+            // 
+            this.label49.AutoSize = true;
+            this.label49.ForeColor = System.Drawing.Color.Lime;
+            this.label49.Location = new System.Drawing.Point(900, 309);
+            this.label49.Name = "label49";
+            this.label49.Size = new System.Drawing.Size(65, 20);
+            this.label49.TabIndex = 8;
+            this.label49.Text = "出口压力";
+            // 
+            // label47
+            // 
+            this.label47.AutoSize = true;
+            this.label47.ForeColor = System.Drawing.Color.Lime;
+            this.label47.Location = new System.Drawing.Point(757, 101);
+            this.label47.Name = "label47";
+            this.label47.Size = new System.Drawing.Size(65, 20);
+            this.label47.TabIndex = 8;
+            this.label47.Text = "水箱液位";
+            // 
+            // label40
+            // 
+            this.label40.AutoSize = true;
+            this.label40.ForeColor = System.Drawing.Color.Lime;
+            this.label40.Location = new System.Drawing.Point(244, 226);
+            this.label40.Name = "label40";
+            this.label40.Size = new System.Drawing.Size(65, 20);
+            this.label40.TabIndex = 8;
+            this.label40.Text = "进水温度";
+            // 
             // label37
             // 
-            this.label37.Font = new System.Drawing.Font("DigifaceWide", 18F);
+            this.label37.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
             this.label37.ForeColor = System.Drawing.Color.White;
             this.label37.Location = new System.Drawing.Point(227, 94);
             this.label37.Name = "label37";
@@ -532,6 +718,26 @@
             this.label37.TabIndex = 8;
             this.label37.Text = "00.00";
             this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label43
+            // 
+            this.label43.AutoSize = true;
+            this.label43.ForeColor = System.Drawing.Color.Lime;
+            this.label43.Location = new System.Drawing.Point(249, 415);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(65, 20);
+            this.label43.TabIndex = 8;
+            this.label43.Text = "总出水管";
+            // 
+            // label39
+            // 
+            this.label39.AutoSize = true;
+            this.label39.ForeColor = System.Drawing.Color.Lime;
+            this.label39.Location = new System.Drawing.Point(244, 193);
+            this.label39.Name = "label39";
+            this.label39.Size = new System.Drawing.Size(68, 20);
+            this.label39.TabIndex = 8;
+            this.label39.Text = "2#进水管";
             // 
             // label36
             // 
@@ -1380,209 +1586,6 @@
             this.xbdFlowControl10.Size = new System.Drawing.Size(239, 10);
             this.xbdFlowControl10.TabIndex = 4;
             // 
-            // label38
-            // 
-            this.label38.AutoSize = true;
-            this.label38.ForeColor = System.Drawing.Color.White;
-            this.label38.Location = new System.Drawing.Point(313, 98);
-            this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(23, 20);
-            this.label38.TabIndex = 6;
-            this.label38.Text = "℃";
-            // 
-            // label39
-            // 
-            this.label39.AutoSize = true;
-            this.label39.ForeColor = System.Drawing.Color.Lime;
-            this.label39.Location = new System.Drawing.Point(244, 193);
-            this.label39.Name = "label39";
-            this.label39.Size = new System.Drawing.Size(68, 20);
-            this.label39.TabIndex = 8;
-            this.label39.Text = "2#进水管";
-            // 
-            // label40
-            // 
-            this.label40.AutoSize = true;
-            this.label40.ForeColor = System.Drawing.Color.Lime;
-            this.label40.Location = new System.Drawing.Point(244, 226);
-            this.label40.Name = "label40";
-            this.label40.Size = new System.Drawing.Size(65, 20);
-            this.label40.TabIndex = 8;
-            this.label40.Text = "进水温度";
-            // 
-            // label41
-            // 
-            this.label41.Font = new System.Drawing.Font("DigifaceWide", 18F);
-            this.label41.ForeColor = System.Drawing.Color.White;
-            this.label41.Location = new System.Drawing.Point(235, 246);
-            this.label41.Name = "label41";
-            this.label41.Size = new System.Drawing.Size(96, 38);
-            this.label41.TabIndex = 8;
-            this.label41.Text = "00.00";
-            this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label42
-            // 
-            this.label42.AutoSize = true;
-            this.label42.ForeColor = System.Drawing.Color.White;
-            this.label42.Location = new System.Drawing.Point(322, 250);
-            this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(23, 20);
-            this.label42.TabIndex = 6;
-            this.label42.Text = "℃";
-            // 
-            // label43
-            // 
-            this.label43.AutoSize = true;
-            this.label43.ForeColor = System.Drawing.Color.Lime;
-            this.label43.Location = new System.Drawing.Point(249, 415);
-            this.label43.Name = "label43";
-            this.label43.Size = new System.Drawing.Size(65, 20);
-            this.label43.TabIndex = 8;
-            this.label43.Text = "总出水管";
-            // 
-            // label44
-            // 
-            this.label44.AutoSize = true;
-            this.label44.ForeColor = System.Drawing.Color.Lime;
-            this.label44.Location = new System.Drawing.Point(252, 341);
-            this.label44.Name = "label44";
-            this.label44.Size = new System.Drawing.Size(65, 20);
-            this.label44.TabIndex = 8;
-            this.label44.Text = "出水温度";
-            // 
-            // label45
-            // 
-            this.label45.Font = new System.Drawing.Font("DigifaceWide", 18F);
-            this.label45.ForeColor = System.Drawing.Color.White;
-            this.label45.Location = new System.Drawing.Point(243, 365);
-            this.label45.Name = "label45";
-            this.label45.Size = new System.Drawing.Size(96, 38);
-            this.label45.TabIndex = 8;
-            this.label45.Text = "00.00";
-            this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label46
-            // 
-            this.label46.AutoSize = true;
-            this.label46.ForeColor = System.Drawing.Color.White;
-            this.label46.Location = new System.Drawing.Point(329, 369);
-            this.label46.Name = "label46";
-            this.label46.Size = new System.Drawing.Size(23, 20);
-            this.label46.TabIndex = 6;
-            this.label46.Text = "℃";
-            // 
-            // label47
-            // 
-            this.label47.AutoSize = true;
-            this.label47.ForeColor = System.Drawing.Color.Lime;
-            this.label47.Location = new System.Drawing.Point(757, 101);
-            this.label47.Name = "label47";
-            this.label47.Size = new System.Drawing.Size(65, 20);
-            this.label47.TabIndex = 8;
-            this.label47.Text = "水箱液位";
-            // 
-            // label48
-            // 
-            this.label48.AutoSize = true;
-            this.label48.ForeColor = System.Drawing.Color.Lime;
-            this.label48.Location = new System.Drawing.Point(992, 101);
-            this.label48.Name = "label48";
-            this.label48.Size = new System.Drawing.Size(65, 20);
-            this.label48.TabIndex = 8;
-            this.label48.Text = "水箱液位";
-            // 
-            // button5
-            // 
-            this.button5.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(827, 14);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(92, 39);
-            this.button5.TabIndex = 1;
-            this.button5.Text = "用户登录";
-            this.button5.UseVisualStyleBackColor = true;
-            // 
-            // button6
-            // 
-            this.button6.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button6.FlatAppearance.BorderSize = 0;
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(940, 17);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(92, 39);
-            this.button6.TabIndex = 1;
-            this.button6.Text = "系统复位";
-            this.button6.UseVisualStyleBackColor = true;
-            // 
-            // label49
-            // 
-            this.label49.AutoSize = true;
-            this.label49.ForeColor = System.Drawing.Color.Lime;
-            this.label49.Location = new System.Drawing.Point(900, 309);
-            this.label49.Name = "label49";
-            this.label49.Size = new System.Drawing.Size(65, 20);
-            this.label49.TabIndex = 8;
-            this.label49.Text = "出口压力";
-            // 
-            // label50
-            // 
-            this.label50.Font = new System.Drawing.Font("DigifaceWide", 18F);
-            this.label50.ForeColor = System.Drawing.Color.White;
-            this.label50.Location = new System.Drawing.Point(891, 329);
-            this.label50.Name = "label50";
-            this.label50.Size = new System.Drawing.Size(96, 38);
-            this.label50.TabIndex = 8;
-            this.label50.Text = "00.00";
-            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label51
-            // 
-            this.label51.AutoSize = true;
-            this.label51.ForeColor = System.Drawing.Color.White;
-            this.label51.Location = new System.Drawing.Point(978, 333);
-            this.label51.Name = "label51";
-            this.label51.Size = new System.Drawing.Size(31, 20);
-            this.label51.TabIndex = 6;
-            this.label51.Text = "bar";
-            // 
-            // button7
-            // 
-            this.button7.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button7.FlatAppearance.BorderSize = 0;
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.ForeColor = System.Drawing.Color.White;
-            this.button7.Location = new System.Drawing.Point(559, 363);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(82, 38);
-            this.button7.TabIndex = 1;
-            this.button7.Text = "启动";
-            this.button7.UseVisualStyleBackColor = true;
-            // 
-            // button8
-            // 
-            this.button8.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button8.FlatAppearance.BorderSize = 0;
-            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button8.ForeColor = System.Drawing.Color.White;
-            this.button8.Location = new System.Drawing.Point(761, 360);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(82, 38);
-            this.button8.TabIndex = 1;
-            this.button8.Text = "启动";
-            this.button8.UseVisualStyleBackColor = true;
-            // 
             // FrmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -1622,7 +1625,7 @@
         private System.Windows.Forms.Panel TopPanel;
         private System.Windows.Forms.Panel MainPanel;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_ParamSet;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button3;

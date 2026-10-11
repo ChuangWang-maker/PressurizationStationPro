@@ -14,55 +14,62 @@ namespace OEM.PressurizationStationPro
 {
     public partial class FrmMain : Form
     {
+        /// <summary>
+        /// 系统配置对象
+        /// </summary>
+        private SysInfo sysInfo = new SysInfo();
+        /// <summary>
+        /// 系统配置文件服务对象
+        /// </summary>
+        private SysInfoService infoService = new SysInfoService();
+        /// <summary>
+        /// 系统配置文件路径
+        /// </summary>
+        private string sysInfoPath = Application.StartupPath + "\\SysInfo.ini";
+
         public FrmMain()
         {
             InitializeComponent();
 
-            //第一种
-            //siemens = new S7NetLib();
-            //siemens.CpuType = CpuType.S7200Smart;
-            //siemens.IPAddress = "192.168.1.150";
-            //siemens.Rack = 0;
-            //siemens.Slot = 0;
-
-            //第二种
-            siemens = new S7NetLib(CpuType.S7200Smart, "192.168.1.150", 0, 0);
-
-            var result = siemens.Connect();
-
-            if (result.IsSuccess)
-            {
-                //【1】单个变量读取
-                /*var data = siemens.ReadVariable("DB1.DBD4");
-                if (data.IsSuccess)
-                {
-                    MessageBox.Show(Convert.ToUInt32(data.Content).ConvertToFloat().ToString());
-                }*/
-                //【2】批量读取字节数组
-                /*var data = siemens.ReadByteArray(DataType.DataBlock,1,0,20);
-
-                if (data.IsSuccess)
-                {
-                    MessageBox.Show(BitConverter.ToString(data.Content));
-                }*/
-
-                //变量写入
-                siemens.WriteVariable("DB1.DBX100.0",true);
-                Thread.Sleep(100);
-                siemens.WriteVariable("DB1.DBX100.0", false);
-
-
-                //【3】读取类对象
-                var data = siemens.ReadClass<PlcData>(1, 0);
-
-                if (data.IsSuccess)
-                {
-                    label37.Text = data.Content.TempIn1.ToString("f2");
-                    xbdPump1.IsRun = data.Content.InPump1State;
-                }
-            }
+            this.Load += FrmMain_Load;
         }
 
-        private S7NetLib siemens = null;
+        private void FrmMain_Load(object sender, EventArgs e)
+        {
+            this.sysInfo = infoService.GetSysInfoFromPath(this.sysInfoPath);
+
+            if (sysInfo == null)
+            {
+                new FrmMsgNoAck("系统配置加载失败！","系统配置").ShowDialog();
+                return;
+            }
+        }
+        #region 无边框拖动 
+
+        private Point mPoint;
+        private void Panel_MouseDown(object sender, MouseEventArgs e)
+        {
+            mPoint = new Point(e.X, e.Y);
+        }
+
+        private void Panel_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                this.Location = new Point(this.Location.X + e.X - mPoint.X, this.Location.Y + e.Y - mPoint.Y);
+            }
+        }
+        #endregion
+
+        private void btn_ParamSet_Click(object sender, EventArgs e)
+        {
+            new FrmParamSet(this.sysInfo,this.infoService,this.sysInfoPath).ShowDialog();
+        }
+
+        /// <summary>
+        /// 多线程取消来源
+        /// </summary>
+        private CancellationTokenSource cts;
+
     }
 }
