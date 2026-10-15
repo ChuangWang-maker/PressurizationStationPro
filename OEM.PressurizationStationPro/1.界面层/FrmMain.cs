@@ -99,7 +99,11 @@ namespace OEM.PressurizationStationPro
                     var data = dataService.ReadPLCData();
                     if (data.IsSuccess)
                     {
+                        //清零错误次数
+                        dataService.ErrorTimes = 0;
+
                         //更新
+                        UpdateUIData(data.Content);
 
                         //逻辑
 
@@ -123,6 +127,7 @@ namespace OEM.PressurizationStationPro
                     //如果不是第一次扫描，先断开再连接
                     if (!dataService.IsConnected)
                     {
+                        //重连周期
                         Thread.Sleep(3000);
                         //断开
                         dataService.DisConnect();
@@ -139,6 +144,15 @@ namespace OEM.PressurizationStationPro
                     dataService.IsConnected = result.IsSuccess;
                 }
             }
+        }
+
+        /// <summary>
+        /// 通用更新UI界面
+        /// </summary>
+        /// <param name="plcData"></param>
+        private void UpdateUIData(PlcData plcData)
+        {
+
         }
     }
 }
