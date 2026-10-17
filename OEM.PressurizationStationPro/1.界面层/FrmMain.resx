@@ -936,7 +936,7 @@
         AAAASUVORK5CYII=
 </value>
   </data>
-  <data name="xbdState3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="led_SysAlarmState.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
         DAAACwwBP0AiyAAAAjJJREFUOE990j1PU2EYh/GnLQUqBSyiaLVwCrWt8qIIyIsCCoj4jlhRXhOEGNca
@@ -951,7 +951,7 @@
         8zKOdk+HR5/bxNfaAB84AhPjkHexwntpwyBRzQ5V+qW/xcxv4nJQRxqcs0UAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="xbdState2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="led_RunState.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
         DAAACwwBP0AiyAAAAjJJREFUOE990j1PU2EYh/GnLQUqBSyiaLVwCrWt8qIIyIsCCoj4jlhRXhOEGNca
@@ -966,7 +966,7 @@
         8zKOdk+HR5/bxNfaAB84AhPjkHexwntpwyBRzQ5V+qW/xcxv4nJQRxqcs0UAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="xbdState1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="led_PLCState.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
         DAAACwwBP0AiyAAAAjJJREFUOE990j1PU2EYh/GnLQUqBSyiaLVwCrWt8qIIyIsCCoj4jlhRXhOEGNca

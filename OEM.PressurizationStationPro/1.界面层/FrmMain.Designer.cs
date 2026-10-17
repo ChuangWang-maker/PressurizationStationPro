@@ -90,27 +90,27 @@
             this.xbdFlowControl6 = new xbd.ControlLib.xbdFlowControl();
             this.xbdFlowControl1 = new xbd.ControlLib.xbdFlowControl();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.meterShow7 = new OEM.PressurizationStationPro.MeterShow();
-            this.meterShow5 = new OEM.PressurizationStationPro.MeterShow();
-            this.meterShow3 = new OEM.PressurizationStationPro.MeterShow();
-            this.meterShow6 = new OEM.PressurizationStationPro.MeterShow();
-            this.meterShow4 = new OEM.PressurizationStationPro.MeterShow();
-            this.meterShow2 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_TempOut = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_PressureTank2 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_PressureTank1 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_PressureTankOut = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_TempIn2 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_TempIn1 = new OEM.PressurizationStationPro.MeterShow();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.label4 = new System.Windows.Forms.Label();
+            this.lbl_PressureOut = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.xbdAnalogMeter2 = new xbd.ControlLib.xbdAnalogMeter();
+            this.meter_PressureOut = new xbd.ControlLib.xbdAnalogMeter();
             this.panel5 = new System.Windows.Forms.Panel();
             this.label10 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
-            this.label21 = new System.Windows.Forms.Label();
+            this.lbl_LevelTank2 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
+            this.lbl_PressureTank2 = new System.Windows.Forms.Label();
+            this.lbl_LevelTank1 = new System.Windows.Forms.Label();
+            this.lbl_PressureTank1 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
@@ -119,17 +119,17 @@
             this.label13 = new System.Windows.Forms.Label();
             this.panel6 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.xbdState3 = new xbd.ControlLib.xbdState();
-            this.xbdState2 = new xbd.ControlLib.xbdState();
-            this.xbdState1 = new xbd.ControlLib.xbdState();
+            this.led_SysAlarmState = new xbd.ControlLib.xbdState();
+            this.led_RunState = new xbd.ControlLib.xbdState();
+            this.led_PLCState = new xbd.ControlLib.xbdState();
             this.label7 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.lbl_ParamValue = new System.Windows.Forms.Label();
+            this.lbl_PressureIn = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.xbdAnalogMeter1 = new xbd.ControlLib.xbdAnalogMeter();
+            this.meter_PressureIn = new xbd.ControlLib.xbdAnalogMeter();
             this.xbdFlowControl10 = new xbd.ControlLib.xbdFlowControl();
             this.TopPanel.SuspendLayout();
             this.MainPanel.SuspendLayout();
@@ -1030,129 +1030,129 @@
             // 
             this.panel3.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.DataPanel;
             this.panel3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel3.Controls.Add(this.meterShow7);
-            this.panel3.Controls.Add(this.meterShow5);
-            this.panel3.Controls.Add(this.meterShow3);
-            this.panel3.Controls.Add(this.meterShow6);
-            this.panel3.Controls.Add(this.meterShow4);
-            this.panel3.Controls.Add(this.meterShow2);
+            this.panel3.Controls.Add(this.ms_TempOut);
+            this.panel3.Controls.Add(this.ms_PressureTank2);
+            this.panel3.Controls.Add(this.ms_PressureTank1);
+            this.panel3.Controls.Add(this.ms_PressureTankOut);
+            this.panel3.Controls.Add(this.ms_TempIn2);
+            this.panel3.Controls.Add(this.ms_TempIn1);
             this.panel3.Location = new System.Drawing.Point(13, 438);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(990, 188);
             this.panel3.TabIndex = 3;
             // 
-            // meterShow7
+            // ms_TempOut
             // 
-            this.meterShow7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.meterShow7.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.meterShow7.Location = new System.Drawing.Point(336, 7);
-            this.meterShow7.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.meterShow7.MeterMax = 100F;
-            this.meterShow7.MeterMin = 0F;
-            this.meterShow7.Name = "meterShow7";
-            this.meterShow7.ParamName = "出水管温度";
-            this.meterShow7.ParamValue = 0F;
-            this.meterShow7.Size = new System.Drawing.Size(147, 168);
-            this.meterShow7.TabIndex = 0;
-            this.meterShow7.Unit = "℃";
+            this.ms_TempOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_TempOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_TempOut.Location = new System.Drawing.Point(336, 7);
+            this.ms_TempOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_TempOut.MeterMax = 100F;
+            this.ms_TempOut.MeterMin = 0F;
+            this.ms_TempOut.Name = "ms_TempOut";
+            this.ms_TempOut.ParamName = "出水管温度";
+            this.ms_TempOut.ParamValue = 0F;
+            this.ms_TempOut.Size = new System.Drawing.Size(147, 168);
+            this.ms_TempOut.TabIndex = 0;
+            this.ms_TempOut.Unit = "℃";
             // 
-            // meterShow5
+            // ms_PressureTank2
             // 
-            this.meterShow5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.meterShow5.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.meterShow5.Location = new System.Drawing.Point(664, 7);
-            this.meterShow5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.meterShow5.MeterMax = 100F;
-            this.meterShow5.MeterMin = 0F;
-            this.meterShow5.Name = "meterShow5";
-            this.meterShow5.ParamName = "2#水箱压力";
-            this.meterShow5.ParamValue = 0F;
-            this.meterShow5.Size = new System.Drawing.Size(147, 168);
-            this.meterShow5.TabIndex = 0;
-            this.meterShow5.Unit = "bar";
+            this.ms_PressureTank2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_PressureTank2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_PressureTank2.Location = new System.Drawing.Point(664, 7);
+            this.ms_PressureTank2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_PressureTank2.MeterMax = 100F;
+            this.ms_PressureTank2.MeterMin = 0F;
+            this.ms_PressureTank2.Name = "ms_PressureTank2";
+            this.ms_PressureTank2.ParamName = "2#水箱压力";
+            this.ms_PressureTank2.ParamValue = 0F;
+            this.ms_PressureTank2.Size = new System.Drawing.Size(147, 168);
+            this.ms_PressureTank2.TabIndex = 0;
+            this.ms_PressureTank2.Unit = "bar";
             // 
-            // meterShow3
+            // ms_PressureTank1
             // 
-            this.meterShow3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.meterShow3.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.meterShow3.Location = new System.Drawing.Point(500, 7);
-            this.meterShow3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.meterShow3.MeterMax = 100F;
-            this.meterShow3.MeterMin = 0F;
-            this.meterShow3.Name = "meterShow3";
-            this.meterShow3.ParamName = "1#水箱压力";
-            this.meterShow3.ParamValue = 0F;
-            this.meterShow3.Size = new System.Drawing.Size(147, 168);
-            this.meterShow3.TabIndex = 0;
-            this.meterShow3.Unit = "bar";
+            this.ms_PressureTank1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_PressureTank1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_PressureTank1.Location = new System.Drawing.Point(500, 7);
+            this.ms_PressureTank1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_PressureTank1.MeterMax = 100F;
+            this.ms_PressureTank1.MeterMin = 0F;
+            this.ms_PressureTank1.Name = "ms_PressureTank1";
+            this.ms_PressureTank1.ParamName = "1#水箱压力";
+            this.ms_PressureTank1.ParamValue = 0F;
+            this.ms_PressureTank1.Size = new System.Drawing.Size(147, 168);
+            this.ms_PressureTank1.TabIndex = 0;
+            this.ms_PressureTank1.Unit = "bar";
             // 
-            // meterShow6
+            // ms_PressureTankOut
             // 
-            this.meterShow6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.meterShow6.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.meterShow6.Location = new System.Drawing.Point(828, 7);
-            this.meterShow6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.meterShow6.MeterMax = 100F;
-            this.meterShow6.MeterMin = 0F;
-            this.meterShow6.Name = "meterShow6";
-            this.meterShow6.ParamName = "水箱出口压力";
-            this.meterShow6.ParamValue = 0F;
-            this.meterShow6.Size = new System.Drawing.Size(147, 168);
-            this.meterShow6.TabIndex = 0;
-            this.meterShow6.Unit = "℃";
+            this.ms_PressureTankOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_PressureTankOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_PressureTankOut.Location = new System.Drawing.Point(828, 7);
+            this.ms_PressureTankOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_PressureTankOut.MeterMax = 100F;
+            this.ms_PressureTankOut.MeterMin = 0F;
+            this.ms_PressureTankOut.Name = "ms_PressureTankOut";
+            this.ms_PressureTankOut.ParamName = "水箱出口压力";
+            this.ms_PressureTankOut.ParamValue = 0F;
+            this.ms_PressureTankOut.Size = new System.Drawing.Size(147, 168);
+            this.ms_PressureTankOut.TabIndex = 0;
+            this.ms_PressureTankOut.Unit = "℃";
             // 
-            // meterShow4
+            // ms_TempIn2
             // 
-            this.meterShow4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.meterShow4.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.meterShow4.Location = new System.Drawing.Point(172, 7);
-            this.meterShow4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.meterShow4.MeterMax = 100F;
-            this.meterShow4.MeterMin = 0F;
-            this.meterShow4.Name = "meterShow4";
-            this.meterShow4.ParamName = "2#进水管温度";
-            this.meterShow4.ParamValue = 0F;
-            this.meterShow4.Size = new System.Drawing.Size(147, 168);
-            this.meterShow4.TabIndex = 0;
-            this.meterShow4.Unit = "℃";
+            this.ms_TempIn2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_TempIn2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_TempIn2.Location = new System.Drawing.Point(172, 7);
+            this.ms_TempIn2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_TempIn2.MeterMax = 100F;
+            this.ms_TempIn2.MeterMin = 0F;
+            this.ms_TempIn2.Name = "ms_TempIn2";
+            this.ms_TempIn2.ParamName = "2#进水管温度";
+            this.ms_TempIn2.ParamValue = 0F;
+            this.ms_TempIn2.Size = new System.Drawing.Size(147, 168);
+            this.ms_TempIn2.TabIndex = 0;
+            this.ms_TempIn2.Unit = "℃";
             // 
-            // meterShow2
+            // ms_TempIn1
             // 
-            this.meterShow2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.meterShow2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.meterShow2.Location = new System.Drawing.Point(8, 7);
-            this.meterShow2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.meterShow2.MeterMax = 100F;
-            this.meterShow2.MeterMin = 0F;
-            this.meterShow2.Name = "meterShow2";
-            this.meterShow2.ParamName = "1#进水管温度";
-            this.meterShow2.ParamValue = 0F;
-            this.meterShow2.Size = new System.Drawing.Size(147, 168);
-            this.meterShow2.TabIndex = 0;
-            this.meterShow2.Unit = "℃";
+            this.ms_TempIn1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_TempIn1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_TempIn1.Location = new System.Drawing.Point(8, 7);
+            this.ms_TempIn1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_TempIn1.MeterMax = 100F;
+            this.ms_TempIn1.MeterMin = 0F;
+            this.ms_TempIn1.Name = "ms_TempIn1";
+            this.ms_TempIn1.ParamName = "1#进水管温度";
+            this.ms_TempIn1.ParamValue = 0F;
+            this.ms_TempIn1.Size = new System.Drawing.Size(147, 168);
+            this.ms_TempIn1.TabIndex = 0;
+            this.ms_TempIn1.Unit = "℃";
             // 
             // panel2
             // 
             this.panel2.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.ParamPanel;
             this.panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel2.Controls.Add(this.label4);
+            this.panel2.Controls.Add(this.lbl_PressureOut);
             this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.xbdAnalogMeter2);
+            this.panel2.Controls.Add(this.meter_PressureOut);
             this.panel2.Location = new System.Drawing.Point(13, 223);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(210, 200);
             this.panel2.TabIndex = 2;
             // 
-            // label4
+            // lbl_PressureOut
             // 
-            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.label4.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label4.Location = new System.Drawing.Point(39, 160);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(125, 28);
-            this.label4.TabIndex = 4;
-            this.label4.Text = "0.00 bar";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_PressureOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.lbl_PressureOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_PressureOut.Location = new System.Drawing.Point(39, 160);
+            this.lbl_PressureOut.Name = "lbl_PressureOut";
+            this.lbl_PressureOut.Size = new System.Drawing.Size(125, 28);
+            this.lbl_PressureOut.TabIndex = 4;
+            this.lbl_PressureOut.Text = "0.00 bar";
+            this.lbl_PressureOut.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label5
             // 
@@ -1164,24 +1164,24 @@
             this.label5.TabIndex = 3;
             this.label5.Text = "出水压力";
             // 
-            // xbdAnalogMeter2
+            // meter_PressureOut
             // 
-            this.xbdAnalogMeter2.BodyColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.xbdAnalogMeter2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdAnalogMeter2.Location = new System.Drawing.Point(10, 9);
-            this.xbdAnalogMeter2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdAnalogMeter2.MaxValue = 10D;
-            this.xbdAnalogMeter2.MinValue = 0D;
-            this.xbdAnalogMeter2.Name = "xbdAnalogMeter2";
-            this.xbdAnalogMeter2.NeedleColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.xbdAnalogMeter2.Renderer = null;
-            this.xbdAnalogMeter2.ScaleColor = System.Drawing.Color.White;
-            this.xbdAnalogMeter2.ScaleDivisions = 11;
-            this.xbdAnalogMeter2.ScaleSubDivisions = 4;
-            this.xbdAnalogMeter2.Size = new System.Drawing.Size(186, 179);
-            this.xbdAnalogMeter2.TabIndex = 3;
-            this.xbdAnalogMeter2.Value = 0D;
-            this.xbdAnalogMeter2.ViewGlass = false;
+            this.meter_PressureOut.BodyColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.meter_PressureOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.meter_PressureOut.Location = new System.Drawing.Point(10, 9);
+            this.meter_PressureOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.meter_PressureOut.MaxValue = 10D;
+            this.meter_PressureOut.MinValue = 0D;
+            this.meter_PressureOut.Name = "meter_PressureOut";
+            this.meter_PressureOut.NeedleColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.meter_PressureOut.Renderer = null;
+            this.meter_PressureOut.ScaleColor = System.Drawing.Color.White;
+            this.meter_PressureOut.ScaleDivisions = 11;
+            this.meter_PressureOut.ScaleSubDivisions = 4;
+            this.meter_PressureOut.Size = new System.Drawing.Size(186, 179);
+            this.meter_PressureOut.TabIndex = 3;
+            this.meter_PressureOut.Value = 0D;
+            this.meter_PressureOut.ViewGlass = false;
             // 
             // panel5
             // 
@@ -1192,11 +1192,11 @@
             this.panel5.Controls.Add(this.label25);
             this.panel5.Controls.Add(this.label24);
             this.panel5.Controls.Add(this.label19);
-            this.panel5.Controls.Add(this.label21);
+            this.panel5.Controls.Add(this.lbl_LevelTank2);
             this.panel5.Controls.Add(this.label16);
-            this.panel5.Controls.Add(this.label18);
-            this.panel5.Controls.Add(this.label15);
-            this.panel5.Controls.Add(this.label11);
+            this.panel5.Controls.Add(this.lbl_PressureTank2);
+            this.panel5.Controls.Add(this.lbl_LevelTank1);
+            this.panel5.Controls.Add(this.lbl_PressureTank1);
             this.panel5.Controls.Add(this.label23);
             this.panel5.Controls.Add(this.label20);
             this.panel5.Controls.Add(this.label12);
@@ -1266,17 +1266,17 @@
             this.label19.Text = "bar";
             this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label21
+            // lbl_LevelTank2
             // 
-            this.label21.BackColor = System.Drawing.Color.Transparent;
-            this.label21.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label21.ForeColor = System.Drawing.Color.White;
-            this.label21.Location = new System.Drawing.Point(105, 150);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(54, 29);
-            this.label21.TabIndex = 0;
-            this.label21.Text = "0.00";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_LevelTank2.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_LevelTank2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_LevelTank2.ForeColor = System.Drawing.Color.White;
+            this.lbl_LevelTank2.Location = new System.Drawing.Point(105, 150);
+            this.lbl_LevelTank2.Name = "lbl_LevelTank2";
+            this.lbl_LevelTank2.Size = new System.Drawing.Size(54, 29);
+            this.lbl_LevelTank2.TabIndex = 0;
+            this.lbl_LevelTank2.Text = "0.00";
+            this.lbl_LevelTank2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label16
             // 
@@ -1290,41 +1290,41 @@
             this.label16.Text = "m";
             this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label18
+            // lbl_PressureTank2
             // 
-            this.label18.BackColor = System.Drawing.Color.Transparent;
-            this.label18.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label18.ForeColor = System.Drawing.Color.White;
-            this.label18.Location = new System.Drawing.Point(105, 111);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(54, 29);
-            this.label18.TabIndex = 0;
-            this.label18.Text = "0.00";
-            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_PressureTank2.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_PressureTank2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_PressureTank2.ForeColor = System.Drawing.Color.White;
+            this.lbl_PressureTank2.Location = new System.Drawing.Point(105, 111);
+            this.lbl_PressureTank2.Name = "lbl_PressureTank2";
+            this.lbl_PressureTank2.Size = new System.Drawing.Size(54, 29);
+            this.lbl_PressureTank2.TabIndex = 0;
+            this.lbl_PressureTank2.Text = "0.00";
+            this.lbl_PressureTank2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label15
+            // lbl_LevelTank1
             // 
-            this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label15.ForeColor = System.Drawing.Color.White;
-            this.label15.Location = new System.Drawing.Point(105, 72);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(54, 29);
-            this.label15.TabIndex = 0;
-            this.label15.Text = "0.00";
-            this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_LevelTank1.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_LevelTank1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_LevelTank1.ForeColor = System.Drawing.Color.White;
+            this.lbl_LevelTank1.Location = new System.Drawing.Point(105, 72);
+            this.lbl_LevelTank1.Name = "lbl_LevelTank1";
+            this.lbl_LevelTank1.Size = new System.Drawing.Size(54, 29);
+            this.lbl_LevelTank1.TabIndex = 0;
+            this.lbl_LevelTank1.Text = "0.00";
+            this.lbl_LevelTank1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label11
+            // lbl_PressureTank1
             // 
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label11.ForeColor = System.Drawing.Color.White;
-            this.label11.Location = new System.Drawing.Point(105, 33);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(54, 29);
-            this.label11.TabIndex = 0;
-            this.label11.Text = "0.00";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_PressureTank1.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_PressureTank1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_PressureTank1.ForeColor = System.Drawing.Color.White;
+            this.lbl_PressureTank1.Location = new System.Drawing.Point(105, 33);
+            this.lbl_PressureTank1.Name = "lbl_PressureTank1";
+            this.lbl_PressureTank1.Size = new System.Drawing.Size(54, 29);
+            this.lbl_PressureTank1.TabIndex = 0;
+            this.lbl_PressureTank1.Text = "0.00";
+            this.lbl_PressureTank1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label23
             // 
@@ -1416,9 +1416,9 @@
             // 
             this.panel4.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.ParamPanel;
             this.panel4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel4.Controls.Add(this.xbdState3);
-            this.panel4.Controls.Add(this.xbdState2);
-            this.panel4.Controls.Add(this.xbdState1);
+            this.panel4.Controls.Add(this.led_SysAlarmState);
+            this.panel4.Controls.Add(this.led_RunState);
+            this.panel4.Controls.Add(this.led_PLCState);
             this.panel4.Controls.Add(this.label7);
             this.panel4.Controls.Add(this.label9);
             this.panel4.Controls.Add(this.label8);
@@ -1428,41 +1428,41 @@
             this.panel4.Size = new System.Drawing.Size(210, 160);
             this.panel4.TabIndex = 2;
             // 
-            // xbdState3
+            // led_SysAlarmState
             // 
-            this.xbdState3.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("xbdState3.BackgroundImage")));
-            this.xbdState3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.xbdState3.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdState3.Location = new System.Drawing.Point(136, 117);
-            this.xbdState3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdState3.Name = "xbdState3";
-            this.xbdState3.Size = new System.Drawing.Size(24, 24);
-            this.xbdState3.State = false;
-            this.xbdState3.TabIndex = 4;
+            this.led_SysAlarmState.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("led_SysAlarmState.BackgroundImage")));
+            this.led_SysAlarmState.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.led_SysAlarmState.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.led_SysAlarmState.Location = new System.Drawing.Point(136, 117);
+            this.led_SysAlarmState.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.led_SysAlarmState.Name = "led_SysAlarmState";
+            this.led_SysAlarmState.Size = new System.Drawing.Size(24, 24);
+            this.led_SysAlarmState.State = false;
+            this.led_SysAlarmState.TabIndex = 4;
             // 
-            // xbdState2
+            // led_RunState
             // 
-            this.xbdState2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("xbdState2.BackgroundImage")));
-            this.xbdState2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.xbdState2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdState2.Location = new System.Drawing.Point(136, 76);
-            this.xbdState2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdState2.Name = "xbdState2";
-            this.xbdState2.Size = new System.Drawing.Size(24, 24);
-            this.xbdState2.State = false;
-            this.xbdState2.TabIndex = 4;
+            this.led_RunState.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("led_RunState.BackgroundImage")));
+            this.led_RunState.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.led_RunState.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.led_RunState.Location = new System.Drawing.Point(136, 76);
+            this.led_RunState.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.led_RunState.Name = "led_RunState";
+            this.led_RunState.Size = new System.Drawing.Size(24, 24);
+            this.led_RunState.State = false;
+            this.led_RunState.TabIndex = 4;
             // 
-            // xbdState1
+            // led_PLCState
             // 
-            this.xbdState1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("xbdState1.BackgroundImage")));
-            this.xbdState1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.xbdState1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdState1.Location = new System.Drawing.Point(136, 35);
-            this.xbdState1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdState1.Name = "xbdState1";
-            this.xbdState1.Size = new System.Drawing.Size(24, 24);
-            this.xbdState1.State = false;
-            this.xbdState1.TabIndex = 4;
+            this.led_PLCState.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("led_PLCState.BackgroundImage")));
+            this.led_PLCState.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.led_PLCState.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.led_PLCState.Location = new System.Drawing.Point(136, 35);
+            this.led_PLCState.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.led_PLCState.Name = "led_PLCState";
+            this.led_PLCState.Size = new System.Drawing.Size(24, 24);
+            this.led_PLCState.State = false;
+            this.led_PLCState.TabIndex = 4;
             // 
             // label7
             // 
@@ -1517,24 +1517,24 @@
             // 
             this.panel1.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.ParamPanel;
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel1.Controls.Add(this.lbl_ParamValue);
+            this.panel1.Controls.Add(this.lbl_PressureIn);
             this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.xbdAnalogMeter1);
+            this.panel1.Controls.Add(this.meter_PressureIn);
             this.panel1.Location = new System.Drawing.Point(13, 8);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(210, 200);
             this.panel1.TabIndex = 2;
             // 
-            // lbl_ParamValue
+            // lbl_PressureIn
             // 
-            this.lbl_ParamValue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.lbl_ParamValue.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_ParamValue.Location = new System.Drawing.Point(39, 160);
-            this.lbl_ParamValue.Name = "lbl_ParamValue";
-            this.lbl_ParamValue.Size = new System.Drawing.Size(125, 28);
-            this.lbl_ParamValue.TabIndex = 4;
-            this.lbl_ParamValue.Text = "0.00 bar";
-            this.lbl_ParamValue.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_PressureIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.lbl_PressureIn.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_PressureIn.Location = new System.Drawing.Point(39, 160);
+            this.lbl_PressureIn.Name = "lbl_PressureIn";
+            this.lbl_PressureIn.Size = new System.Drawing.Size(125, 28);
+            this.lbl_PressureIn.TabIndex = 4;
+            this.lbl_PressureIn.Text = "0.00 bar";
+            this.lbl_PressureIn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label3
             // 
@@ -1546,24 +1546,24 @@
             this.label3.TabIndex = 3;
             this.label3.Text = "进水压力";
             // 
-            // xbdAnalogMeter1
+            // meter_PressureIn
             // 
-            this.xbdAnalogMeter1.BodyColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.xbdAnalogMeter1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdAnalogMeter1.Location = new System.Drawing.Point(10, 9);
-            this.xbdAnalogMeter1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdAnalogMeter1.MaxValue = 10D;
-            this.xbdAnalogMeter1.MinValue = 0D;
-            this.xbdAnalogMeter1.Name = "xbdAnalogMeter1";
-            this.xbdAnalogMeter1.NeedleColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.xbdAnalogMeter1.Renderer = null;
-            this.xbdAnalogMeter1.ScaleColor = System.Drawing.Color.White;
-            this.xbdAnalogMeter1.ScaleDivisions = 11;
-            this.xbdAnalogMeter1.ScaleSubDivisions = 4;
-            this.xbdAnalogMeter1.Size = new System.Drawing.Size(186, 179);
-            this.xbdAnalogMeter1.TabIndex = 3;
-            this.xbdAnalogMeter1.Value = 0D;
-            this.xbdAnalogMeter1.ViewGlass = false;
+            this.meter_PressureIn.BodyColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.meter_PressureIn.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.meter_PressureIn.Location = new System.Drawing.Point(10, 9);
+            this.meter_PressureIn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.meter_PressureIn.MaxValue = 10D;
+            this.meter_PressureIn.MinValue = 0D;
+            this.meter_PressureIn.Name = "meter_PressureIn";
+            this.meter_PressureIn.NeedleColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.meter_PressureIn.Renderer = null;
+            this.meter_PressureIn.ScaleColor = System.Drawing.Color.White;
+            this.meter_PressureIn.ScaleDivisions = 11;
+            this.meter_PressureIn.ScaleSubDivisions = 4;
+            this.meter_PressureIn.Size = new System.Drawing.Size(186, 179);
+            this.meter_PressureIn.TabIndex = 3;
+            this.meter_PressureIn.Value = 0D;
+            this.meter_PressureIn.ViewGlass = false;
             // 
             // xbdFlowControl10
             // 
@@ -1632,40 +1632,40 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label3;
-        private xbd.ControlLib.xbdAnalogMeter xbdAnalogMeter1;
-        private System.Windows.Forms.Label lbl_ParamValue;
+        private xbd.ControlLib.xbdAnalogMeter meter_PressureIn;
+        private System.Windows.Forms.Label lbl_PressureIn;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lbl_PressureOut;
         private System.Windows.Forms.Label label5;
-        private xbd.ControlLib.xbdAnalogMeter xbdAnalogMeter2;
+        private xbd.ControlLib.xbdAnalogMeter meter_PressureOut;
         private System.Windows.Forms.Panel panel3;
-        private MeterShow meterShow7;
-        private MeterShow meterShow5;
-        private MeterShow meterShow3;
-        private MeterShow meterShow6;
-        private MeterShow meterShow4;
-        private MeterShow meterShow2;
+        private MeterShow ms_TempOut;
+        private MeterShow ms_PressureTank2;
+        private MeterShow ms_PressureTank1;
+        private MeterShow ms_PressureTankOut;
+        private MeterShow ms_TempIn2;
+        private MeterShow ms_TempIn1;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
-        private xbd.ControlLib.xbdState xbdState1;
-        private xbd.ControlLib.xbdState xbdState3;
-        private xbd.ControlLib.xbdState xbdState2;
+        private xbd.ControlLib.xbdState led_PLCState;
+        private xbd.ControlLib.xbdState led_SysAlarmState;
+        private xbd.ControlLib.xbdState led_RunState;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label lbl_PressureTank1;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label24;
-        private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label lbl_LevelTank2;
+        private System.Windows.Forms.Label lbl_PressureTank2;
+        private System.Windows.Forms.Label lbl_LevelTank1;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label17;
