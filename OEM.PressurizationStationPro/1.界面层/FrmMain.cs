@@ -9,11 +9,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using xbd.s7netplus;
+using xbd.ControlLib;
 
 namespace OEM.PressurizationStationPro
 {
     public partial class FrmMain : Form
     {
+        #region 窗体加载初始化（1.Set配置加载；2.）
         /// <summary>
         /// 系统配置对象
         /// </summary>
@@ -26,32 +28,24 @@ namespace OEM.PressurizationStationPro
         /// 系统配置文件路径
         /// </summary>
         private string sysInfoPath = Application.StartupPath + "\\SysInfo.ini";
-        /// <summary>
-        /// 多线程取消来源
-        /// </summary>
-        private CancellationTokenSource cts;
-        private PlcDataService dataService = new PlcDataService();
 
         public FrmMain()
         {
             InitializeComponent();
 
+            //创建ini初始化文件
+            //infoService.SetSysInfoToPath(sysInfo,sysInfoPath);
+
             this.Load += FrmMain_Load;
             this.FormClosing += FrmMain_FormClosing;
         }
-
-        private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            cts?.Cancel();
-        }
-
         private void FrmMain_Load(object sender, EventArgs e)
         {
             this.sysInfo = infoService.GetSysInfoFromPath(this.sysInfoPath);
 
             if (sysInfo == null)
             {
-                new FrmMsgNoAck("系统配置加载失败！","系统配置").ShowDialog();
+                new FrmMsgNoAck("系统配置加载失败！", "系统配置").ShowDialog();
                 return;
             }
 
@@ -62,28 +56,13 @@ namespace OEM.PressurizationStationPro
                 PLCCommunication();
             }));
         }
-
-        #region 无边框拖动 
-
-        private Point mPoint;
-        private void Panel_MouseDown(object sender, MouseEventArgs e)
-        {
-            mPoint = new Point(e.X, e.Y);
-        }
-
-        private void Panel_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                this.Location = new Point(this.Location.X + e.X - mPoint.X, this.Location.Y + e.Y - mPoint.Y);
-            }
-        }
         #endregion
 
-        private void btn_ParamSet_Click(object sender, EventArgs e)
-        {
-            new FrmParamSet(this.sysInfo,this.infoService,this.sysInfoPath).ShowDialog();
-        }
+        /// <summary>
+        /// 多线程取消源
+        /// </summary>
+        private CancellationTokenSource cts;
+        private PlcDataService dataService = new PlcDataService();
 
         /// <summary>
         /// 多线程方法体，与PLC实时通信
@@ -106,7 +85,7 @@ namespace OEM.PressurizationStationPro
                         UpdateUIData(data.Content);
 
                         //逻辑
-
+                         
                         //存储
                     }
                     else
@@ -119,6 +98,8 @@ namespace OEM.PressurizationStationPro
                             dataService.IsConnected = false;
                         }
                     }
+
+                    Thread.Sleep(300);
                 }
                 //连接
                 else
@@ -146,13 +127,110 @@ namespace OEM.PressurizationStationPro
             }
         }
 
+        private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            cts?.Cancel();
+        }
+
+        private void btn_ParamSet_Click(object sender, EventArgs e)
+        {
+            new FrmParamSet(this.sysInfo,this.infoService,this.sysInfoPath).ShowDialog();
+        }
+
+
+
         /// <summary>
         /// 通用更新UI界面
         /// </summary>
         /// <param name="plcData"></param>
         private void UpdateUIData(PlcData plcData)
         {
+            if (this.InvokeRequired)
+            {
+                try
+                {
+                    //委托处理
+                    this.Invoke(new Action<PlcData>(UpdateUIData), plcData);
+                }
+                catch (Exception)
+                {
+                    return;
+                }
+            }
+            else
+            {
+                //左侧仪表
+                this.lbl_PressureIn.Text = plcData.PressureIn.ToString("f2") + " bar";
+                this.lbl_PressureOut.Text = plcData.PressureOut.ToString("f2") + " bar";
+                this.meter_PressureIn.Value = plcData.PressureIn;
+                this.meter_PressureOut.Value = plcData.PressureOut;
 
+                //底部仪表
+                this.ms_TempIn1.ParamValue = plcData.TempIn1;
+                this.ms_TempIn2.ParamValue = plcData.TempIn2;
+                this.ms_TempOut.ParamValue = plcData.TempOut;
+                this.ms_PressureTank1.ParamValue = plcData.PressureTank1;
+                this.ms_PressureTank2.ParamValue = plcData.PressureTank2;
+                this.ms_PressureTankOut.ParamValue = plcData.PressureTankOut;
+
+                //系统状态
+                this.led_RunState.State = plcData.SysRunState;
+                this.led_SysAlarmState.State = plcData.SysAlarmState;
+
+                //系统参数
+                this.lbl_PressureTank1.Text = plcData.PressureTank1.ToString("f2");
+                this.lbl_LevelTank1.Text = plcData.LevelTank1.ToString("f2");
+                this.lbl_PressureTank2.Text = plcData.PressureTank2.ToString("f2");
+                this.lbl_LevelTank2.Text = plcData.LevelTank2.ToString("f2");
+                this.lbl_PressureTankOut.Text = plcData.PressureTankOut.ToString("f2");
+
+                //流程图温度、泵和阀门状态
+                this.lbl_TempIn1.Text = plcData.TempIn1.ToString("f2");
+                this.lbl_TempIn2.Text = plcData.TempIn2.ToString("f2");
+                this.lbl_TempOut.Text = plcData.TempOut.ToString("f2");
+
+                this.pump_In1.IsRun = plcData.InPump1State;
+                this.pump_In2.IsRun = plcData.InPump2State;
+
+                this.valve_In.State = plcData.ValveInState;
+                this.valve_Out.State = plcData.ValveOutState;
+
+                this.motor_Pump1.PumpState = plcData.CirclePump1State ? PumpState.运行 : PumpState.停止;
+                this.motor_Pump2.PumpState = plcData.CirclePump2State ? PumpState.运行 : PumpState.停止;
+
+                //按2米量程显示储罐液位百分比
+                const float tankLevelRange = 2.0f;
+                const float percentScale = 100.0f;
+                this.wave_Tank1.Value = Convert.ToInt32((plcData.LevelTank1 / tankLevelRange) * percentScale);
+                this.wave_Tank2.Value = Convert.ToInt32((plcData.LevelTank2 / tankLevelRange) * percentScale);
+
+                this.lbl_PreTankOut.Text = plcData.PressureTankOut.ToString("f2");
+
+                //根据循环泵状态显示操作按钮文字
+                this.btn_Pump1.Text = plcData.CirclePump1State ? "停止" : "启动";
+                this.btn_Pump2.Text = plcData.CirclePump2State ? "停止" : "启动";
+            }
         }
+
+        private void btn_Exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        #region 无边框拖动 
+        private Point mPoint;
+        private void Panel_MouseDown(object sender, MouseEventArgs e)
+        {
+            mPoint = new Point(e.X, e.Y);
+        }
+
+        private void Panel_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                this.Location = new Point(this.Location.X + e.X - mPoint.X, this.Location.Y + e.Y - mPoint.Y);
+            }
+        }
+        #endregion
     }
 }

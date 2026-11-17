@@ -18,6 +18,7 @@ namespace OEM.PressurizationStationPro
         private SysInfoService infoService;
         private string sysInfoPath;
 
+        //从ini文件回读数据显示在窗体上
         public FrmParamSet(SysInfo sysInfo, SysInfoService infoService, string sysInfoPath)
         {
             InitializeComponent();
@@ -43,8 +44,6 @@ namespace OEM.PressurizationStationPro
             }
         }
 
-
-
         #region 无边框拖动 
 
         private Point mPoint;
@@ -64,9 +63,11 @@ namespace OEM.PressurizationStationPro
         }
         #endregion
 
+        #region 参数设置
+        //通信参数设置
         private void lbl_Exit_Click(object sender, EventArgs e)
         {
-            this.Close();
+            this.DialogResult = DialogResult.Cancel;
         }
 
         private void btn_PLCSet_Click(object sender, EventArgs e)
@@ -85,14 +86,15 @@ namespace OEM.PressurizationStationPro
 
             if (result)
             {
-                this.DialogResult = DialogResult.OK;
+                //this.DialogResult = DialogResult.OK;
+                new FrmMsgNoAck("通信参数写入成功！", "通信参数").ShowDialog();
             }
             else
             {
                 new FrmMsgNoAck("通信参数写入失败！", "通信参数").ShowDialog();
             }
         }
-
+        //系统参数设置
         private void btn_PLCCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
@@ -114,11 +116,12 @@ namespace OEM.PressurizationStationPro
 
             if (result)
             {
-                this.DialogResult = DialogResult.OK;
+                //this.DialogResult = DialogResult.OK;
+                new FrmMsgNoAck("系统参数写入成功！", "系统参数").ShowDialog();
             }
             else
             {
-                new FrmMsgNoAck("通信参数写入失败！", "通信参数").ShowDialog();
+                new FrmMsgNoAck("系统参数写入失败！", "系统参数").ShowDialog();
             }
         }
 
@@ -126,5 +129,6 @@ namespace OEM.PressurizationStationPro
         {
             this.DialogResult = DialogResult.Cancel;
         }
+        #endregion
     }
 }

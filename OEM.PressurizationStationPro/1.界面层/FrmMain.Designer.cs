@@ -30,7 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             this.TopPanel = new System.Windows.Forms.Panel();
-            this.button4 = new System.Windows.Forms.Button();
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
@@ -42,33 +42,33 @@
             this.label42 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
-            this.button8 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
+            this.btn_Pump2 = new System.Windows.Forms.Button();
+            this.btn_Pump1 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
             this.xbdToggle2 = new xbd.ControlLib.xbdToggle();
             this.xbdToggle1 = new xbd.ControlLib.xbdToggle();
-            this.xbdMotor2 = new xbd.ControlLib.xbdMotor();
-            this.xbdMotor1 = new xbd.ControlLib.xbdMotor();
+            this.motor_Pump1 = new xbd.ControlLib.xbdMotor();
+            this.motor_Pump2 = new xbd.ControlLib.xbdMotor();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.xbdFlowControl4 = new xbd.ControlLib.xbdFlowControl();
             this.xbdFlowControl7 = new xbd.ControlLib.xbdFlowControl();
             this.xbdFlowControl5 = new xbd.ControlLib.xbdFlowControl();
             this.label29 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
-            this.xbdWave2 = new xbd.ControlLib.xbdWave();
+            this.wave_Tank2 = new xbd.ControlLib.xbdWave();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.xbdWave1 = new xbd.ControlLib.xbdWave();
+            this.wave_Tank1 = new xbd.ControlLib.xbdWave();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label33 = new System.Windows.Forms.Label();
-            this.label45 = new System.Windows.Forms.Label();
+            this.lbl_TempOut = new System.Windows.Forms.Label();
             this.label44 = new System.Windows.Forms.Label();
-            this.label50 = new System.Windows.Forms.Label();
-            this.label41 = new System.Windows.Forms.Label();
+            this.lbl_PreTankOut = new System.Windows.Forms.Label();
+            this.lbl_TempIn2 = new System.Windows.Forms.Label();
             this.label48 = new System.Windows.Forms.Label();
             this.label49 = new System.Windows.Forms.Label();
             this.label47 = new System.Windows.Forms.Label();
             this.label40 = new System.Windows.Forms.Label();
-            this.label37 = new System.Windows.Forms.Label();
+            this.lbl_TempIn1 = new System.Windows.Forms.Label();
             this.label43 = new System.Windows.Forms.Label();
             this.label39 = new System.Windows.Forms.Label();
             this.label36 = new System.Windows.Forms.Label();
@@ -76,12 +76,12 @@
             this.label32 = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
             this.label27 = new System.Windows.Forms.Label();
-            this.xbdValve2 = new xbd.ControlLib.xbdValve();
-            this.xbdValve1 = new xbd.ControlLib.xbdValve();
+            this.valve_Out = new xbd.ControlLib.xbdValve();
+            this.valve_In = new xbd.ControlLib.xbdValve();
             this.label30 = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
-            this.xbdPump2 = new xbd.ControlLib.xbdPump();
-            this.xbdPump1 = new xbd.ControlLib.xbdPump();
+            this.pump_In2 = new xbd.ControlLib.xbdPump();
+            this.pump_In1 = new xbd.ControlLib.xbdPump();
             this.xbdFlowControl3 = new xbd.ControlLib.xbdFlowControl();
             this.xbdFlowControl11 = new xbd.ControlLib.xbdFlowControl();
             this.xbdFlowControl2 = new xbd.ControlLib.xbdFlowControl();
@@ -104,7 +104,7 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
+            this.lbl_PressureTankOut = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.lbl_LevelTank2 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
@@ -147,7 +147,7 @@
             // 
             this.TopPanel.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.TopPanel;
             this.TopPanel.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.TopPanel.Controls.Add(this.button4);
+            this.TopPanel.Controls.Add(this.btn_Exit);
             this.TopPanel.Controls.Add(this.label2);
             this.TopPanel.Controls.Add(this.button3);
             this.TopPanel.Controls.Add(this.button2);
@@ -161,20 +161,21 @@
             this.TopPanel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
             this.TopPanel.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
-            // button4
+            // btn_Exit
             // 
-            this.button4.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(1191, 14);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(77, 31);
-            this.button4.TabIndex = 1;
-            this.button4.Text = "退出系统";
-            this.button4.UseVisualStyleBackColor = true;
+            this.btn_Exit.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.btn_Exit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btn_Exit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btn_Exit.FlatAppearance.BorderSize = 0;
+            this.btn_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Exit.ForeColor = System.Drawing.Color.White;
+            this.btn_Exit.Location = new System.Drawing.Point(1191, 14);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(77, 31);
+            this.btn_Exit.TabIndex = 1;
+            this.btn_Exit.Text = "退出系统";
+            this.btn_Exit.UseVisualStyleBackColor = true;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // label2
             // 
@@ -254,33 +255,33 @@
             this.MainPanel.Controls.Add(this.label42);
             this.MainPanel.Controls.Add(this.label38);
             this.MainPanel.Controls.Add(this.button6);
-            this.MainPanel.Controls.Add(this.button8);
-            this.MainPanel.Controls.Add(this.button7);
+            this.MainPanel.Controls.Add(this.btn_Pump2);
+            this.MainPanel.Controls.Add(this.btn_Pump1);
             this.MainPanel.Controls.Add(this.button5);
             this.MainPanel.Controls.Add(this.xbdToggle2);
             this.MainPanel.Controls.Add(this.xbdToggle1);
-            this.MainPanel.Controls.Add(this.xbdMotor2);
-            this.MainPanel.Controls.Add(this.xbdMotor1);
+            this.MainPanel.Controls.Add(this.motor_Pump1);
+            this.MainPanel.Controls.Add(this.motor_Pump2);
             this.MainPanel.Controls.Add(this.pictureBox3);
             this.MainPanel.Controls.Add(this.xbdFlowControl4);
             this.MainPanel.Controls.Add(this.xbdFlowControl7);
             this.MainPanel.Controls.Add(this.xbdFlowControl5);
             this.MainPanel.Controls.Add(this.label29);
             this.MainPanel.Controls.Add(this.label28);
-            this.MainPanel.Controls.Add(this.xbdWave2);
+            this.MainPanel.Controls.Add(this.wave_Tank2);
             this.MainPanel.Controls.Add(this.pictureBox2);
-            this.MainPanel.Controls.Add(this.xbdWave1);
+            this.MainPanel.Controls.Add(this.wave_Tank1);
             this.MainPanel.Controls.Add(this.pictureBox1);
             this.MainPanel.Controls.Add(this.label33);
-            this.MainPanel.Controls.Add(this.label45);
+            this.MainPanel.Controls.Add(this.lbl_TempOut);
             this.MainPanel.Controls.Add(this.label44);
-            this.MainPanel.Controls.Add(this.label50);
-            this.MainPanel.Controls.Add(this.label41);
+            this.MainPanel.Controls.Add(this.lbl_PreTankOut);
+            this.MainPanel.Controls.Add(this.lbl_TempIn2);
             this.MainPanel.Controls.Add(this.label48);
             this.MainPanel.Controls.Add(this.label49);
             this.MainPanel.Controls.Add(this.label47);
             this.MainPanel.Controls.Add(this.label40);
-            this.MainPanel.Controls.Add(this.label37);
+            this.MainPanel.Controls.Add(this.lbl_TempIn1);
             this.MainPanel.Controls.Add(this.label43);
             this.MainPanel.Controls.Add(this.label39);
             this.MainPanel.Controls.Add(this.label36);
@@ -288,12 +289,12 @@
             this.MainPanel.Controls.Add(this.label32);
             this.MainPanel.Controls.Add(this.label31);
             this.MainPanel.Controls.Add(this.label27);
-            this.MainPanel.Controls.Add(this.xbdValve2);
-            this.MainPanel.Controls.Add(this.xbdValve1);
+            this.MainPanel.Controls.Add(this.valve_Out);
+            this.MainPanel.Controls.Add(this.valve_In);
             this.MainPanel.Controls.Add(this.label30);
             this.MainPanel.Controls.Add(this.label26);
-            this.MainPanel.Controls.Add(this.xbdPump2);
-            this.MainPanel.Controls.Add(this.xbdPump1);
+            this.MainPanel.Controls.Add(this.pump_In2);
+            this.MainPanel.Controls.Add(this.pump_In1);
             this.MainPanel.Controls.Add(this.xbdFlowControl3);
             this.MainPanel.Controls.Add(this.xbdFlowControl11);
             this.MainPanel.Controls.Add(this.xbdFlowControl2);
@@ -369,35 +370,35 @@
             this.button6.Text = "系统复位";
             this.button6.UseVisualStyleBackColor = true;
             // 
-            // button8
+            // btn_Pump2
             // 
-            this.button8.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button8.FlatAppearance.BorderSize = 0;
-            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button8.ForeColor = System.Drawing.Color.White;
-            this.button8.Location = new System.Drawing.Point(761, 360);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(82, 38);
-            this.button8.TabIndex = 1;
-            this.button8.Text = "启动";
-            this.button8.UseVisualStyleBackColor = true;
+            this.btn_Pump2.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.btn_Pump2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btn_Pump2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btn_Pump2.FlatAppearance.BorderSize = 0;
+            this.btn_Pump2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Pump2.ForeColor = System.Drawing.Color.White;
+            this.btn_Pump2.Location = new System.Drawing.Point(761, 360);
+            this.btn_Pump2.Name = "btn_Pump2";
+            this.btn_Pump2.Size = new System.Drawing.Size(82, 38);
+            this.btn_Pump2.TabIndex = 1;
+            this.btn_Pump2.Text = "启动";
+            this.btn_Pump2.UseVisualStyleBackColor = true;
             // 
-            // button7
+            // btn_Pump1
             // 
-            this.button7.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button7.FlatAppearance.BorderSize = 0;
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.ForeColor = System.Drawing.Color.White;
-            this.button7.Location = new System.Drawing.Point(559, 363);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(82, 38);
-            this.button7.TabIndex = 1;
-            this.button7.Text = "启动";
-            this.button7.UseVisualStyleBackColor = true;
+            this.btn_Pump1.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.btn_Pump1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btn_Pump1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btn_Pump1.FlatAppearance.BorderSize = 0;
+            this.btn_Pump1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Pump1.ForeColor = System.Drawing.Color.White;
+            this.btn_Pump1.Location = new System.Drawing.Point(559, 363);
+            this.btn_Pump1.Name = "btn_Pump1";
+            this.btn_Pump1.Size = new System.Drawing.Size(82, 38);
+            this.btn_Pump1.TabIndex = 1;
+            this.btn_Pump1.Text = "启动";
+            this.btn_Pump1.UseVisualStyleBackColor = true;
             // 
             // button5
             // 
@@ -442,25 +443,25 @@
             this.xbdToggle1.Texts = null;
             this.xbdToggle1.TrueColor = System.Drawing.Color.LimeGreen;
             // 
-            // xbdMotor2
+            // motor_Pump1
             // 
-            this.xbdMotor2.Font = new System.Drawing.Font("微软雅黑", 10.5F);
-            this.xbdMotor2.Location = new System.Drawing.Point(489, 321);
-            this.xbdMotor2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdMotor2.Name = "xbdMotor2";
-            this.xbdMotor2.PumpState = xbd.ControlLib.PumpState.停止;
-            this.xbdMotor2.Size = new System.Drawing.Size(74, 113);
-            this.xbdMotor2.TabIndex = 11;
+            this.motor_Pump1.Font = new System.Drawing.Font("微软雅黑", 10.5F);
+            this.motor_Pump1.Location = new System.Drawing.Point(489, 321);
+            this.motor_Pump1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.motor_Pump1.Name = "motor_Pump1";
+            this.motor_Pump1.PumpState = xbd.ControlLib.PumpState.停止;
+            this.motor_Pump1.Size = new System.Drawing.Size(74, 113);
+            this.motor_Pump1.TabIndex = 11;
             // 
-            // xbdMotor1
+            // motor_Pump2
             // 
-            this.xbdMotor1.Font = new System.Drawing.Font("微软雅黑", 10.5F);
-            this.xbdMotor1.Location = new System.Drawing.Point(691, 321);
-            this.xbdMotor1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdMotor1.Name = "xbdMotor1";
-            this.xbdMotor1.PumpState = xbd.ControlLib.PumpState.停止;
-            this.xbdMotor1.Size = new System.Drawing.Size(74, 113);
-            this.xbdMotor1.TabIndex = 11;
+            this.motor_Pump2.Font = new System.Drawing.Font("微软雅黑", 10.5F);
+            this.motor_Pump2.Location = new System.Drawing.Point(691, 321);
+            this.motor_Pump2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.motor_Pump2.Name = "motor_Pump2";
+            this.motor_Pump2.PumpState = xbd.ControlLib.PumpState.停止;
+            this.motor_Pump2.Size = new System.Drawing.Size(74, 113);
+            this.motor_Pump2.TabIndex = 11;
             // 
             // pictureBox3
             // 
@@ -555,25 +556,25 @@
             this.label28.TabIndex = 8;
             this.label28.Text = "1#水箱";
             // 
-            // xbdWave2
+            // wave_Tank2
             // 
-            this.xbdWave2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(123)))), ((int)(((byte)(138)))), ((int)(((byte)(214)))));
-            this.xbdWave2.ConerRadius = 10;
-            this.xbdWave2.FillColor = System.Drawing.Color.Transparent;
-            this.xbdWave2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdWave2.ForeColor = System.Drawing.Color.White;
-            this.xbdWave2.IsRadius = true;
-            this.xbdWave2.IsRectangle = true;
-            this.xbdWave2.IsShowRect = false;
-            this.xbdWave2.Location = new System.Drawing.Point(996, 130);
-            this.xbdWave2.MaxValue = 100;
-            this.xbdWave2.Name = "xbdWave2";
-            this.xbdWave2.RectColor = System.Drawing.Color.White;
-            this.xbdWave2.RectWidth = 4;
-            this.xbdWave2.Size = new System.Drawing.Size(56, 107);
-            this.xbdWave2.TabIndex = 10;
-            this.xbdWave2.Value = 0;
-            this.xbdWave2.ValueColor = System.Drawing.Color.Lime;
+            this.wave_Tank2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(123)))), ((int)(((byte)(138)))), ((int)(((byte)(214)))));
+            this.wave_Tank2.ConerRadius = 10;
+            this.wave_Tank2.FillColor = System.Drawing.Color.Transparent;
+            this.wave_Tank2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.wave_Tank2.ForeColor = System.Drawing.Color.White;
+            this.wave_Tank2.IsRadius = true;
+            this.wave_Tank2.IsRectangle = true;
+            this.wave_Tank2.IsShowRect = false;
+            this.wave_Tank2.Location = new System.Drawing.Point(996, 130);
+            this.wave_Tank2.MaxValue = 100;
+            this.wave_Tank2.Name = "wave_Tank2";
+            this.wave_Tank2.RectColor = System.Drawing.Color.White;
+            this.wave_Tank2.RectWidth = 4;
+            this.wave_Tank2.Size = new System.Drawing.Size(56, 107);
+            this.wave_Tank2.TabIndex = 10;
+            this.wave_Tank2.Value = 0;
+            this.wave_Tank2.ValueColor = System.Drawing.Color.Lime;
             // 
             // pictureBox2
             // 
@@ -585,25 +586,25 @@
             this.pictureBox2.TabIndex = 9;
             this.pictureBox2.TabStop = false;
             // 
-            // xbdWave1
+            // wave_Tank1
             // 
-            this.xbdWave1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(123)))), ((int)(((byte)(138)))), ((int)(((byte)(214)))));
-            this.xbdWave1.ConerRadius = 10;
-            this.xbdWave1.FillColor = System.Drawing.Color.Transparent;
-            this.xbdWave1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdWave1.ForeColor = System.Drawing.Color.White;
-            this.xbdWave1.IsRadius = true;
-            this.xbdWave1.IsRectangle = true;
-            this.xbdWave1.IsShowRect = false;
-            this.xbdWave1.Location = new System.Drawing.Point(761, 130);
-            this.xbdWave1.MaxValue = 100;
-            this.xbdWave1.Name = "xbdWave1";
-            this.xbdWave1.RectColor = System.Drawing.Color.White;
-            this.xbdWave1.RectWidth = 4;
-            this.xbdWave1.Size = new System.Drawing.Size(56, 107);
-            this.xbdWave1.TabIndex = 10;
-            this.xbdWave1.Value = 0;
-            this.xbdWave1.ValueColor = System.Drawing.Color.Lime;
+            this.wave_Tank1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(123)))), ((int)(((byte)(138)))), ((int)(((byte)(214)))));
+            this.wave_Tank1.ConerRadius = 10;
+            this.wave_Tank1.FillColor = System.Drawing.Color.Transparent;
+            this.wave_Tank1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.wave_Tank1.ForeColor = System.Drawing.Color.White;
+            this.wave_Tank1.IsRadius = true;
+            this.wave_Tank1.IsRectangle = true;
+            this.wave_Tank1.IsShowRect = false;
+            this.wave_Tank1.Location = new System.Drawing.Point(761, 130);
+            this.wave_Tank1.MaxValue = 100;
+            this.wave_Tank1.Name = "wave_Tank1";
+            this.wave_Tank1.RectColor = System.Drawing.Color.White;
+            this.wave_Tank1.RectWidth = 4;
+            this.wave_Tank1.Size = new System.Drawing.Size(56, 107);
+            this.wave_Tank1.TabIndex = 10;
+            this.wave_Tank1.Value = 0;
+            this.wave_Tank1.ValueColor = System.Drawing.Color.Lime;
             // 
             // pictureBox1
             // 
@@ -625,16 +626,16 @@
             this.label33.TabIndex = 8;
             this.label33.Text = "2#循环泵";
             // 
-            // label45
+            // lbl_TempOut
             // 
-            this.label45.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
-            this.label45.ForeColor = System.Drawing.Color.White;
-            this.label45.Location = new System.Drawing.Point(243, 365);
-            this.label45.Name = "label45";
-            this.label45.Size = new System.Drawing.Size(96, 38);
-            this.label45.TabIndex = 8;
-            this.label45.Text = "00.00";
-            this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_TempOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.lbl_TempOut.ForeColor = System.Drawing.Color.White;
+            this.lbl_TempOut.Location = new System.Drawing.Point(243, 365);
+            this.lbl_TempOut.Name = "lbl_TempOut";
+            this.lbl_TempOut.Size = new System.Drawing.Size(96, 38);
+            this.lbl_TempOut.TabIndex = 8;
+            this.lbl_TempOut.Text = "00.00";
+            this.lbl_TempOut.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label44
             // 
@@ -646,27 +647,27 @@
             this.label44.TabIndex = 8;
             this.label44.Text = "出水温度";
             // 
-            // label50
+            // lbl_PreTankOut
             // 
-            this.label50.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
-            this.label50.ForeColor = System.Drawing.Color.White;
-            this.label50.Location = new System.Drawing.Point(891, 329);
-            this.label50.Name = "label50";
-            this.label50.Size = new System.Drawing.Size(96, 38);
-            this.label50.TabIndex = 8;
-            this.label50.Text = "00.00";
-            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_PreTankOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.lbl_PreTankOut.ForeColor = System.Drawing.Color.White;
+            this.lbl_PreTankOut.Location = new System.Drawing.Point(891, 329);
+            this.lbl_PreTankOut.Name = "lbl_PreTankOut";
+            this.lbl_PreTankOut.Size = new System.Drawing.Size(96, 38);
+            this.lbl_PreTankOut.TabIndex = 8;
+            this.lbl_PreTankOut.Text = "00.00";
+            this.lbl_PreTankOut.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label41
+            // lbl_TempIn2
             // 
-            this.label41.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
-            this.label41.ForeColor = System.Drawing.Color.White;
-            this.label41.Location = new System.Drawing.Point(235, 246);
-            this.label41.Name = "label41";
-            this.label41.Size = new System.Drawing.Size(96, 38);
-            this.label41.TabIndex = 8;
-            this.label41.Text = "00.00";
-            this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_TempIn2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.lbl_TempIn2.ForeColor = System.Drawing.Color.White;
+            this.lbl_TempIn2.Location = new System.Drawing.Point(235, 246);
+            this.lbl_TempIn2.Name = "lbl_TempIn2";
+            this.lbl_TempIn2.Size = new System.Drawing.Size(96, 38);
+            this.lbl_TempIn2.TabIndex = 8;
+            this.lbl_TempIn2.Text = "00.00";
+            this.lbl_TempIn2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label48
             // 
@@ -708,16 +709,16 @@
             this.label40.TabIndex = 8;
             this.label40.Text = "进水温度";
             // 
-            // label37
+            // lbl_TempIn1
             // 
-            this.label37.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
-            this.label37.ForeColor = System.Drawing.Color.White;
-            this.label37.Location = new System.Drawing.Point(227, 94);
-            this.label37.Name = "label37";
-            this.label37.Size = new System.Drawing.Size(96, 38);
-            this.label37.TabIndex = 8;
-            this.label37.Text = "00.00";
-            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_TempIn1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.lbl_TempIn1.ForeColor = System.Drawing.Color.White;
+            this.lbl_TempIn1.Location = new System.Drawing.Point(227, 94);
+            this.lbl_TempIn1.Name = "lbl_TempIn1";
+            this.lbl_TempIn1.Size = new System.Drawing.Size(96, 38);
+            this.lbl_TempIn1.TabIndex = 8;
+            this.lbl_TempIn1.Text = "00.00";
+            this.lbl_TempIn1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label43
             // 
@@ -789,33 +790,33 @@
             this.label27.TabIndex = 8;
             this.label27.Text = "进水阀";
             // 
-            // xbdValve2
+            // valve_Out
             // 
-            this.xbdValve2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("xbdValve2.BackgroundImage")));
-            this.xbdValve2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.xbdValve2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdValve2.IsVertical = false;
-            this.xbdValve2.Location = new System.Drawing.Point(376, 375);
-            this.xbdValve2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdValve2.Name = "xbdValve2";
-            this.xbdValve2.Size = new System.Drawing.Size(44, 44);
-            this.xbdValve2.State = false;
-            this.xbdValve2.TabIndex = 7;
-            this.xbdValve2.ValveName = null;
+            this.valve_Out.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("valve_Out.BackgroundImage")));
+            this.valve_Out.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.valve_Out.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.valve_Out.IsVertical = false;
+            this.valve_Out.Location = new System.Drawing.Point(376, 375);
+            this.valve_Out.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.valve_Out.Name = "valve_Out";
+            this.valve_Out.Size = new System.Drawing.Size(44, 44);
+            this.valve_Out.State = false;
+            this.valve_Out.TabIndex = 7;
+            this.valve_Out.ValveName = null;
             // 
-            // xbdValve1
+            // valve_In
             // 
-            this.xbdValve1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("xbdValve1.BackgroundImage")));
-            this.xbdValve1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.xbdValve1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdValve1.IsVertical = false;
-            this.xbdValve1.Location = new System.Drawing.Point(519, 32);
-            this.xbdValve1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdValve1.Name = "xbdValve1";
-            this.xbdValve1.Size = new System.Drawing.Size(44, 44);
-            this.xbdValve1.State = false;
-            this.xbdValve1.TabIndex = 7;
-            this.xbdValve1.ValveName = null;
+            this.valve_In.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("valve_In.BackgroundImage")));
+            this.valve_In.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.valve_In.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.valve_In.IsVertical = false;
+            this.valve_In.Location = new System.Drawing.Point(519, 32);
+            this.valve_In.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.valve_In.Name = "valve_In";
+            this.valve_In.Size = new System.Drawing.Size(44, 44);
+            this.valve_In.State = false;
+            this.valve_In.TabIndex = 7;
+            this.valve_In.ValveName = null;
             // 
             // label30
             // 
@@ -837,47 +838,47 @@
             this.label26.TabIndex = 6;
             this.label26.Text = "1#进水泵";
             // 
-            // xbdPump2
+            // pump_In2
             // 
-            this.xbdPump2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.xbdPump2.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(218)))), ((int)(((byte)(227)))));
-            this.xbdPump2.Color2 = System.Drawing.Color.LightGray;
-            this.xbdPump2.Color3 = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(135)))), ((int)(((byte)(69)))));
-            this.xbdPump2.Color4 = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(208)))), ((int)(((byte)(214)))));
-            this.xbdPump2.Color5 = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(213)))), ((int)(((byte)(220)))));
-            this.xbdPump2.Color6 = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(160)))), ((int)(((byte)(169)))));
-            this.xbdPump2.Color7 = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(100)))), ((int)(((byte)(111)))));
-            this.xbdPump2.Export = 6;
-            this.xbdPump2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdPump2.IsRun = true;
-            this.xbdPump2.Location = new System.Drawing.Point(340, 158);
-            this.xbdPump2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdPump2.MoveSpeed = 1F;
-            this.xbdPump2.Name = "xbdPump2";
-            this.xbdPump2.Size = new System.Drawing.Size(92, 89);
-            this.xbdPump2.TabIndex = 5;
-            this.xbdPump2.Text = "xbdPump1";
+            this.pump_In2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.pump_In2.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(218)))), ((int)(((byte)(227)))));
+            this.pump_In2.Color2 = System.Drawing.Color.LightGray;
+            this.pump_In2.Color3 = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(135)))), ((int)(((byte)(69)))));
+            this.pump_In2.Color4 = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(208)))), ((int)(((byte)(214)))));
+            this.pump_In2.Color5 = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(213)))), ((int)(((byte)(220)))));
+            this.pump_In2.Color6 = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(160)))), ((int)(((byte)(169)))));
+            this.pump_In2.Color7 = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(100)))), ((int)(((byte)(111)))));
+            this.pump_In2.Export = 6;
+            this.pump_In2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.pump_In2.IsRun = true;
+            this.pump_In2.Location = new System.Drawing.Point(340, 158);
+            this.pump_In2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.pump_In2.MoveSpeed = 1F;
+            this.pump_In2.Name = "pump_In2";
+            this.pump_In2.Size = new System.Drawing.Size(92, 89);
+            this.pump_In2.TabIndex = 5;
+            this.pump_In2.Text = "xbdPump1";
             // 
-            // xbdPump1
+            // pump_In1
             // 
-            this.xbdPump1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.xbdPump1.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(218)))), ((int)(((byte)(227)))));
-            this.xbdPump1.Color2 = System.Drawing.Color.LightGray;
-            this.xbdPump1.Color3 = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(135)))), ((int)(((byte)(69)))));
-            this.xbdPump1.Color4 = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(208)))), ((int)(((byte)(214)))));
-            this.xbdPump1.Color5 = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(213)))), ((int)(((byte)(220)))));
-            this.xbdPump1.Color6 = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(160)))), ((int)(((byte)(169)))));
-            this.xbdPump1.Color7 = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(100)))), ((int)(((byte)(111)))));
-            this.xbdPump1.Export = 6;
-            this.xbdPump1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdPump1.IsRun = true;
-            this.xbdPump1.Location = new System.Drawing.Point(340, 6);
-            this.xbdPump1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdPump1.MoveSpeed = 1F;
-            this.xbdPump1.Name = "xbdPump1";
-            this.xbdPump1.Size = new System.Drawing.Size(92, 89);
-            this.xbdPump1.TabIndex = 5;
-            this.xbdPump1.Text = "xbdPump1";
+            this.pump_In1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.pump_In1.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(209)))), ((int)(((byte)(218)))), ((int)(((byte)(227)))));
+            this.pump_In1.Color2 = System.Drawing.Color.LightGray;
+            this.pump_In1.Color3 = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(135)))), ((int)(((byte)(69)))));
+            this.pump_In1.Color4 = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(208)))), ((int)(((byte)(214)))));
+            this.pump_In1.Color5 = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(213)))), ((int)(((byte)(220)))));
+            this.pump_In1.Color6 = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(160)))), ((int)(((byte)(169)))));
+            this.pump_In1.Color7 = System.Drawing.Color.FromArgb(((int)(((byte)(92)))), ((int)(((byte)(100)))), ((int)(((byte)(111)))));
+            this.pump_In1.Export = 6;
+            this.pump_In1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.pump_In1.IsRun = true;
+            this.pump_In1.Location = new System.Drawing.Point(340, 6);
+            this.pump_In1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.pump_In1.MoveSpeed = 1F;
+            this.pump_In1.Name = "pump_In1";
+            this.pump_In1.Size = new System.Drawing.Size(92, 89);
+            this.pump_In1.TabIndex = 5;
+            this.pump_In1.Text = "xbdPump1";
             // 
             // xbdFlowControl3
             // 
@@ -1190,7 +1191,7 @@
             this.panel5.Controls.Add(this.label10);
             this.panel5.Controls.Add(this.label22);
             this.panel5.Controls.Add(this.label25);
-            this.panel5.Controls.Add(this.label24);
+            this.panel5.Controls.Add(this.lbl_PressureTankOut);
             this.panel5.Controls.Add(this.label19);
             this.panel5.Controls.Add(this.lbl_LevelTank2);
             this.panel5.Controls.Add(this.label16);
@@ -1242,17 +1243,17 @@
             this.label25.Text = "bar";
             this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label24
+            // lbl_PressureTankOut
             // 
-            this.label24.BackColor = System.Drawing.Color.Transparent;
-            this.label24.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label24.ForeColor = System.Drawing.Color.White;
-            this.label24.Location = new System.Drawing.Point(105, 189);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(54, 29);
-            this.label24.TabIndex = 0;
-            this.label24.Text = "0.00";
-            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_PressureTankOut.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_PressureTankOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_PressureTankOut.ForeColor = System.Drawing.Color.White;
+            this.lbl_PressureTankOut.Location = new System.Drawing.Point(105, 189);
+            this.lbl_PressureTankOut.Name = "lbl_PressureTankOut";
+            this.lbl_PressureTankOut.Size = new System.Drawing.Size(54, 29);
+            this.lbl_PressureTankOut.TabIndex = 0;
+            this.lbl_PressureTankOut.Text = "0.00";
+            this.lbl_PressureTankOut.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label19
             // 
@@ -1627,7 +1628,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btn_ParamSet;
         private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel panel1;
@@ -1662,7 +1663,7 @@
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.Label label24;
+        private System.Windows.Forms.Label lbl_PressureTankOut;
         private System.Windows.Forms.Label lbl_LevelTank2;
         private System.Windows.Forms.Label lbl_PressureTank2;
         private System.Windows.Forms.Label lbl_LevelTank1;
@@ -1672,15 +1673,15 @@
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Panel panel6;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl1;
-        private xbd.ControlLib.xbdPump xbdPump1;
+        private xbd.ControlLib.xbdPump pump_In1;
         private System.Windows.Forms.Label label26;
-        private xbd.ControlLib.xbdValve xbdValve1;
+        private xbd.ControlLib.xbdValve valve_In;
         private System.Windows.Forms.Label label27;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private xbd.ControlLib.xbdWave xbdWave1;
+        private xbd.ControlLib.xbdWave wave_Tank1;
         private System.Windows.Forms.Label label28;
         private System.Windows.Forms.Label label29;
-        private xbd.ControlLib.xbdWave xbdWave2;
+        private xbd.ControlLib.xbdWave wave_Tank2;
         private System.Windows.Forms.PictureBox pictureBox2;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl2;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl3;
@@ -1690,11 +1691,11 @@
         private xbd.ControlLib.xbdFlowControl xbdFlowControl7;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl8;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private xbd.ControlLib.xbdMotor xbdMotor1;
-        private xbd.ControlLib.xbdMotor xbdMotor2;
-        private xbd.ControlLib.xbdValve xbdValve2;
+        private xbd.ControlLib.xbdMotor motor_Pump2;
+        private xbd.ControlLib.xbdMotor motor_Pump1;
+        private xbd.ControlLib.xbdValve valve_Out;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl9;
-        private xbd.ControlLib.xbdPump xbdPump2;
+        private xbd.ControlLib.xbdPump pump_In2;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl11;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl10;
         private System.Windows.Forms.Label label30;
@@ -1704,15 +1705,15 @@
         private System.Windows.Forms.Label label32;
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.Label label35;
-        private System.Windows.Forms.Label label37;
+        private System.Windows.Forms.Label lbl_TempIn1;
         private System.Windows.Forms.Label label36;
         private System.Windows.Forms.Label label38;
         private System.Windows.Forms.Label label42;
-        private System.Windows.Forms.Label label41;
+        private System.Windows.Forms.Label lbl_TempIn2;
         private System.Windows.Forms.Label label40;
         private System.Windows.Forms.Label label39;
         private System.Windows.Forms.Label label46;
-        private System.Windows.Forms.Label label45;
+        private System.Windows.Forms.Label lbl_TempOut;
         private System.Windows.Forms.Label label44;
         private System.Windows.Forms.Label label43;
         private System.Windows.Forms.Label label48;
@@ -1720,10 +1721,10 @@
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Label label51;
-        private System.Windows.Forms.Label label50;
+        private System.Windows.Forms.Label lbl_PreTankOut;
         private System.Windows.Forms.Label label49;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button8;
+        private System.Windows.Forms.Button btn_Pump1;
+        private System.Windows.Forms.Button btn_Pump2;
     }
 }
 

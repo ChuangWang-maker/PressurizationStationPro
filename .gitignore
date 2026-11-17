@@ -11,3 +11,12 @@ obj/
 # 用户本地配置
 *.user
 *.suo
+
+# 本地学习资料与教学记录
+/MISSION.md
+/NOTES.md
+/RESOURCES.md
+/assets/
+/learning-records/
+/lessons/
+/reference/

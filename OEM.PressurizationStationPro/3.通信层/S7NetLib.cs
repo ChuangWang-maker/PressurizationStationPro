@@ -22,6 +22,11 @@ namespace OEM.PressurizationStationPro {
         private Plc siemens;
 
         /// <summary>
+        /// 标志位
+        /// </summary>
+        private static object objLock = new object();
+
+        /// <summary>
         /// 共有属性
         /// </summary>
         public CpuType CpuType { get; set; }
@@ -51,11 +56,7 @@ namespace OEM.PressurizationStationPro {
             this.Slot = slot;
         }
         #endregion
-        /// <summary>
-        /// 标志位
-        /// </summary>
-        private static object objLock = new object();
-
+       
         #region 成员方法
 
         /// <summary>
