@@ -132,13 +132,6 @@ namespace OEM.PressurizationStationPro
             cts?.Cancel();
         }
 
-        private void btn_ParamSet_Click(object sender, EventArgs e)
-        {
-            new FrmParamSet(this.sysInfo,this.infoService,this.sysInfoPath).ShowDialog();
-        }
-
-
-
         /// <summary>
         /// 通用更新UI界面
         /// </summary>
@@ -212,10 +205,52 @@ namespace OEM.PressurizationStationPro
             }
         }
 
+        #region 事件绑定
+        private void btn_Pump1_Click(object sender, EventArgs e)
+        {
+            dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
+        }
+
+        private void btn_Pump2_Click(object sender, EventArgs e)
+        {
+            dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
+        }
+
+        private void toggle_Pump1_CheckedChanged(object sender, EventArgs e)
+        {
+            if (dataService.InPump1Control(this.toggle_Pump1.Checked) == false)
+            {
+                this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
+                this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
+                this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+            }
+        }
+
+        private void toggle_Pump2_CheckedChanged(object sender, EventArgs e)
+        {
+            if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+            {
+                this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
+                this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
+                this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+            }
+        }
+
+        private void btn_SysReset_Click(object sender, EventArgs e)
+        {
+            dataService.SysReset();
+        }
+
+        private void btn_ParamSet_Click(object sender, EventArgs e)
+        {
+            new FrmParamSet(this.sysInfo, this.infoService, this.sysInfoPath).ShowDialog();
+        }
+
         private void btn_Exit_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+        #endregion
 
         #region 无边框拖动 
         private Point mPoint;

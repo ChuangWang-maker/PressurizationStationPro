@@ -41,12 +41,12 @@
             this.label51 = new System.Windows.Forms.Label();
             this.label42 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
-            this.button6 = new System.Windows.Forms.Button();
+            this.btn_SysReset = new System.Windows.Forms.Button();
             this.btn_Pump2 = new System.Windows.Forms.Button();
             this.btn_Pump1 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
-            this.xbdToggle2 = new xbd.ControlLib.xbdToggle();
-            this.xbdToggle1 = new xbd.ControlLib.xbdToggle();
+            this.toggle_Pump2 = new xbd.ControlLib.xbdToggle();
+            this.toggle_Pump1 = new xbd.ControlLib.xbdToggle();
             this.motor_Pump1 = new xbd.ControlLib.xbdMotor();
             this.motor_Pump2 = new xbd.ControlLib.xbdMotor();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
@@ -254,12 +254,12 @@
             this.MainPanel.Controls.Add(this.label51);
             this.MainPanel.Controls.Add(this.label42);
             this.MainPanel.Controls.Add(this.label38);
-            this.MainPanel.Controls.Add(this.button6);
+            this.MainPanel.Controls.Add(this.btn_SysReset);
             this.MainPanel.Controls.Add(this.btn_Pump2);
             this.MainPanel.Controls.Add(this.btn_Pump1);
             this.MainPanel.Controls.Add(this.button5);
-            this.MainPanel.Controls.Add(this.xbdToggle2);
-            this.MainPanel.Controls.Add(this.xbdToggle1);
+            this.MainPanel.Controls.Add(this.toggle_Pump2);
+            this.MainPanel.Controls.Add(this.toggle_Pump1);
             this.MainPanel.Controls.Add(this.motor_Pump1);
             this.MainPanel.Controls.Add(this.motor_Pump2);
             this.MainPanel.Controls.Add(this.pictureBox3);
@@ -355,20 +355,21 @@
             this.label38.TabIndex = 6;
             this.label38.Text = "℃";
             // 
-            // button6
+            // btn_SysReset
             // 
-            this.button6.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button6.FlatAppearance.BorderSize = 0;
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(940, 17);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(92, 39);
-            this.button6.TabIndex = 1;
-            this.button6.Text = "系统复位";
-            this.button6.UseVisualStyleBackColor = true;
+            this.btn_SysReset.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.btn_SysReset.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btn_SysReset.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btn_SysReset.FlatAppearance.BorderSize = 0;
+            this.btn_SysReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SysReset.ForeColor = System.Drawing.Color.White;
+            this.btn_SysReset.Location = new System.Drawing.Point(940, 17);
+            this.btn_SysReset.Name = "btn_SysReset";
+            this.btn_SysReset.Size = new System.Drawing.Size(92, 39);
+            this.btn_SysReset.TabIndex = 1;
+            this.btn_SysReset.Text = "系统复位";
+            this.btn_SysReset.UseVisualStyleBackColor = true;
+            this.btn_SysReset.Click += new System.EventHandler(this.btn_SysReset_Click);
             // 
             // btn_Pump2
             // 
@@ -384,6 +385,7 @@
             this.btn_Pump2.TabIndex = 1;
             this.btn_Pump2.Text = "启动";
             this.btn_Pump2.UseVisualStyleBackColor = true;
+            this.btn_Pump2.Click += new System.EventHandler(this.btn_Pump2_Click);
             // 
             // btn_Pump1
             // 
@@ -399,6 +401,7 @@
             this.btn_Pump1.TabIndex = 1;
             this.btn_Pump1.Text = "启动";
             this.btn_Pump1.UseVisualStyleBackColor = true;
+            this.btn_Pump1.Click += new System.EventHandler(this.btn_Pump1_Click);
             // 
             // button5
             // 
@@ -415,33 +418,33 @@
             this.button5.Text = "用户登录";
             this.button5.UseVisualStyleBackColor = true;
             // 
-            // xbdToggle2
+            // toggle_Pump2
             // 
-            this.xbdToggle2.Checked = false;
-            this.xbdToggle2.FalseColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.xbdToggle2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdToggle2.Location = new System.Drawing.Point(348, 252);
-            this.xbdToggle2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdToggle2.Name = "xbdToggle2";
-            this.xbdToggle2.Size = new System.Drawing.Size(77, 33);
-            this.xbdToggle2.SwitchType = xbd.ControlLib.SwitchType.Quadrilateral;
-            this.xbdToggle2.TabIndex = 12;
-            this.xbdToggle2.Texts = null;
-            this.xbdToggle2.TrueColor = System.Drawing.Color.LimeGreen;
+            this.toggle_Pump2.Checked = false;
+            this.toggle_Pump2.FalseColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.toggle_Pump2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.toggle_Pump2.Location = new System.Drawing.Point(348, 252);
+            this.toggle_Pump2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.toggle_Pump2.Name = "toggle_Pump2";
+            this.toggle_Pump2.Size = new System.Drawing.Size(77, 33);
+            this.toggle_Pump2.SwitchType = xbd.ControlLib.SwitchType.Quadrilateral;
+            this.toggle_Pump2.TabIndex = 12;
+            this.toggle_Pump2.Texts = null;
+            this.toggle_Pump2.TrueColor = System.Drawing.Color.LimeGreen;
             // 
-            // xbdToggle1
+            // toggle_Pump1
             // 
-            this.xbdToggle1.Checked = false;
-            this.xbdToggle1.FalseColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.xbdToggle1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.xbdToggle1.Location = new System.Drawing.Point(348, 101);
-            this.xbdToggle1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.xbdToggle1.Name = "xbdToggle1";
-            this.xbdToggle1.Size = new System.Drawing.Size(77, 33);
-            this.xbdToggle1.SwitchType = xbd.ControlLib.SwitchType.Quadrilateral;
-            this.xbdToggle1.TabIndex = 12;
-            this.xbdToggle1.Texts = null;
-            this.xbdToggle1.TrueColor = System.Drawing.Color.LimeGreen;
+            this.toggle_Pump1.Checked = false;
+            this.toggle_Pump1.FalseColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.toggle_Pump1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.toggle_Pump1.Location = new System.Drawing.Point(348, 101);
+            this.toggle_Pump1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.toggle_Pump1.Name = "toggle_Pump1";
+            this.toggle_Pump1.Size = new System.Drawing.Size(77, 33);
+            this.toggle_Pump1.SwitchType = xbd.ControlLib.SwitchType.Quadrilateral;
+            this.toggle_Pump1.TabIndex = 12;
+            this.toggle_Pump1.Texts = null;
+            this.toggle_Pump1.TrueColor = System.Drawing.Color.LimeGreen;
             // 
             // motor_Pump1
             // 
@@ -1699,8 +1702,8 @@
         private xbd.ControlLib.xbdFlowControl xbdFlowControl11;
         private xbd.ControlLib.xbdFlowControl xbdFlowControl10;
         private System.Windows.Forms.Label label30;
-        private xbd.ControlLib.xbdToggle xbdToggle1;
-        private xbd.ControlLib.xbdToggle xbdToggle2;
+        private xbd.ControlLib.xbdToggle toggle_Pump1;
+        private xbd.ControlLib.xbdToggle toggle_Pump2;
         private System.Windows.Forms.Label label31;
         private System.Windows.Forms.Label label32;
         private System.Windows.Forms.Label label33;
@@ -1719,7 +1722,7 @@
         private System.Windows.Forms.Label label48;
         private System.Windows.Forms.Label label47;
         private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button6;
+        private System.Windows.Forms.Button btn_SysReset;
         private System.Windows.Forms.Label label51;
         private System.Windows.Forms.Label lbl_PreTankOut;
         private System.Windows.Forms.Label label49;

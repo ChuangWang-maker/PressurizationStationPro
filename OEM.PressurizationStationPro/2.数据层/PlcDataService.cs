@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using xbd.DataConvertLib;
 
@@ -98,6 +99,86 @@ namespace OEM.PressurizationStationPro
             {
                 return OperateResult.CreateFailResult<PlcData>(result.Message);
             }
+        }
+
+        /// <summary>
+        /// 1号进水泵控制
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool InPump1Control(bool value)
+        {
+            string startAddress = "DB1.DBX100.0";
+            string stopAddress = "DB1.DBX100.1";
+            string controlAddress = value ? startAddress : stopAddress;
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            return result;
+        }
+
+        /// <summary>
+        /// 2号进水泵控制
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool InPump2Control(bool value)
+        {
+            string startAddress = "DB1.DBX100.2";
+            string stopAddress = "DB1.DBX100.3";
+            string controlAddress = value ? startAddress : stopAddress;
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            return result;
+        }
+
+        /// <summary>
+        /// 1号循环泵控制
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool CirclePump1Control(bool value)
+        {
+            string startAddress = "DB1.DBX100.4";
+            string stopAddress = "DB1.DBX100.5";
+            string controlAddress = value ? startAddress : stopAddress;
+            #region 模拟按键
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            #endregion
+            return result;
+        }
+
+        /// <summary>
+        /// 2号循环泵控制
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool CirclePump2Control(bool value)
+        {
+            string startAddress = "DB1.DBX100.6";
+            string stopAddress = "DB1.DBX100.7";
+            string controlAddress = value ? startAddress : stopAddress;
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            return result;
+        }
+
+        /// <summary>
+        /// 系统复位
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool SysReset()
+        {
+            string controlAddress = "DB1.DBX101.4";
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            return result;
         }
     }
 }
