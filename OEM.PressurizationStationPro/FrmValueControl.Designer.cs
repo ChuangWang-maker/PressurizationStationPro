@@ -47,7 +47,7 @@
             this.lbl_Exit.Dock = System.Windows.Forms.DockStyle.Right;
             this.lbl_Exit.Font = new System.Drawing.Font("微软雅黑", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lbl_Exit.ForeColor = System.Drawing.Color.White;
-            this.lbl_Exit.Location = new System.Drawing.Point(328, 0);
+            this.lbl_Exit.Location = new System.Drawing.Point(326, 0);
             this.lbl_Exit.Name = "lbl_Exit";
             this.lbl_Exit.Size = new System.Drawing.Size(45, 45);
             this.lbl_Exit.TabIndex = 2;
@@ -61,7 +61,7 @@
             this.label1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label1.Location = new System.Drawing.Point(0, 45);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(373, 1);
+            this.label1.Size = new System.Drawing.Size(371, 1);
             this.label1.TabIndex = 1;
             // 
             // MainPanel
@@ -73,9 +73,9 @@
             this.MainPanel.Controls.Add(this.TopPanel);
             this.MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.MainPanel.Font = new System.Drawing.Font("微软雅黑", 11.5F);
-            this.MainPanel.Location = new System.Drawing.Point(0, 0);
+            this.MainPanel.Location = new System.Drawing.Point(1, 1);
             this.MainPanel.Name = "MainPanel";
-            this.MainPanel.Size = new System.Drawing.Size(373, 223);
+            this.MainPanel.Size = new System.Drawing.Size(371, 221);
             this.MainPanel.TabIndex = 1;
             // 
             // btn_Cancel
@@ -128,7 +128,7 @@
             this.TopPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.TopPanel.Location = new System.Drawing.Point(0, 0);
             this.TopPanel.Name = "TopPanel";
-            this.TopPanel.Size = new System.Drawing.Size(373, 46);
+            this.TopPanel.Size = new System.Drawing.Size(371, 46);
             this.TopPanel.TabIndex = 0;
             this.TopPanel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
             this.TopPanel.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
@@ -164,6 +164,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "FrmValueControl";
+            this.Padding = new System.Windows.Forms.Padding(1);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmMsgNoAck";
             this.MainPanel.ResumeLayout(false);

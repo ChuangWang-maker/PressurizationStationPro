@@ -12,19 +12,53 @@ namespace OEM.PressurizationStationPro
 {
     public partial class FrmValueControl : Form
     {
-        public FrmValueControl(string message,string title)
+        public FrmValueControl(string valueName,bool state,PlcDataService dataService)
         {
             InitializeComponent();
 
             this.TopMost = true;
-
-            this.lbl_Message.Text = message;
-            this.lbl_Title.Text = title;
+            this.valveName = valueName;
+            this.state = state;
+            this.dataService = dataService;
+            this.lbl_Message.Text = "是否确定要" + (this.state ? "关闭" : "打开") + valveName + "?";
         }
+
+        private string valveName = string.Empty;
+        private bool state = false;
+        private PlcDataService dataService;
 
         private void btn_OK_Click(object sender, EventArgs e)
         {
-            this.DialogResult = DialogResult.OK;
+            if (dataService.IsConnected)
+            {
+                bool result = true;
+
+                switch (valveName)
+                {
+                    case "进水阀":
+                        result = dataService.ValueInControl(!this.state);
+                        break;
+                    case "出水阀":
+                        result = dataService.ValueOutControl(!this.state);
+                        break;
+                    default:
+                        new FrmMsgNoAck("未知的阀门名称，请检查！", "阀门控制").ShowDialog();
+                        break;
+                }
+
+                if (result)
+                {
+                    this.DialogResult = DialogResult.OK;
+                }
+                else
+                {
+                    new FrmMsgNoAck("阀门控制失败，请检查！", "阀门控制").ShowDialog();
+                }
+            }
+            else
+            {
+                new FrmMsgNoAck("请检查PLC连接是否正常！", "阀门控制").ShowDialog();
+            }
         }
 
         private void btn_Cancel_Click(object sender, EventArgs e)

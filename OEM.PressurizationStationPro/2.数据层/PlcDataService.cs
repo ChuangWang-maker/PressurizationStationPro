@@ -180,5 +180,42 @@ namespace OEM.PressurizationStationPro
             result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
             return result;
         }
+
+        /// <summary>
+        /// 进水阀控制
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool ValueInControl(bool value)
+        {
+            string startAddress = "DB1.DBX101.0";
+            string stopAddress = "DB1.DBX101.1";
+            string controlAddress = value ? startAddress : stopAddress;
+            #region 模拟按键
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            #endregion
+            return result;
+        }
+
+        /// <summary>
+        /// 出水阀控制
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool ValueOutControl(bool value)
+        {
+            string startAddress = "DB1.DBX101.2";
+            string stopAddress = "DB1.DBX101.3";
+            string controlAddress = value ? startAddress : stopAddress;
+            #region 模拟按键
+            bool result = s7Net.WriteVariable(controlAddress, true).IsSuccess;
+            Thread.Sleep(50);
+            result &= s7Net.WriteVariable(controlAddress, false).IsSuccess;
+            #endregion
+            return result;
+        }
+
     }
 }

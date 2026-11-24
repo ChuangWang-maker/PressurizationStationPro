@@ -10,28 +10,34 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using xbd.s7netplus;
 using xbd.ControlLib;
+using Timer = System.Windows.Forms.Timer;
+using System.Globalization;
 
 namespace OEM.PressurizationStationPro
 {
     public partial class FrmMain : Form
     {
         #region 窗体加载初始化（1.Set配置加载；2.）
-        /// <summary>
-        /// 系统配置对象
-        /// </summary>
+        // 系统配置对象
         private SysInfo sysInfo = new SysInfo();
-        /// <summary>
-        /// 系统配置文件服务对象
-        /// </summary>
+        // 系统配置文件服务对象
         private SysInfoService infoService = new SysInfoService();
-        /// <summary>
-        /// 系统配置文件路径
-        /// </summary>
+        // 系统配置文件路径
         private string sysInfoPath = Application.StartupPath + "\\SysInfo.ini";
+        // 多线程取消源
+        private CancellationTokenSource cts;
+        private PlcDataService dataService = new PlcDataService();
+        private Timer updateTimer = new Timer();
+        //第一次扫描标志位
+        private bool FirstScan = true;
 
         public FrmMain()
         {
             InitializeComponent();
+
+            this.updateTimer.Interval = 500;
+            this.updateTimer.Tick += UpdateTimer_Tick;
+            this.updateTimer.Start();
 
             //创建ini初始化文件
             //infoService.SetSysInfoToPath(sysInfo,sysInfoPath);
@@ -39,6 +45,14 @@ namespace OEM.PressurizationStationPro
             this.Load += FrmMain_Load;
             this.FormClosing += FrmMain_FormClosing;
         }
+
+        private void UpdateTimer_Tick(object sender, EventArgs e)
+        {
+            this.lbl_Time.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " 
+                + new CultureInfo("zh-CN").DateTimeFormat.GetDayName(DateTime.Now.DayOfWeek);
+            this.led_PLCState.State = dataService.IsConnected;
+        }
+
         private void FrmMain_Load(object sender, EventArgs e)
         {
             this.sysInfo = infoService.GetSysInfoFromPath(this.sysInfoPath);
@@ -58,11 +72,7 @@ namespace OEM.PressurizationStationPro
         }
         #endregion
 
-        /// <summary>
-        /// 多线程取消源
-        /// </summary>
-        private CancellationTokenSource cts;
-        private PlcDataService dataService = new PlcDataService();
+
 
         /// <summary>
         /// 多线程方法体，与PLC实时通信
@@ -152,6 +162,14 @@ namespace OEM.PressurizationStationPro
             }
             else
             {
+                //第一次扫描执行，以后就不执行了
+                if (FirstScan)
+                {
+                    this.toggle_Pump1.Checked = plcData.InPump1Start;
+                    this.toggle_Pump2.Checked = plcData.InPump2Start;
+                    FirstScan = false;
+                }
+
                 //左侧仪表
                 this.lbl_PressureIn.Text = plcData.PressureIn.ToString("f2") + " bar";
                 this.lbl_PressureOut.Text = plcData.PressureOut.ToString("f2") + " bar";
@@ -168,7 +186,7 @@ namespace OEM.PressurizationStationPro
 
                 //系统状态
                 this.led_RunState.State = plcData.SysRunState;
-                this.led_SysAlarmState.State = plcData.SysAlarmState;
+                this.led_SysAlarmState.State = !plcData.SysAlarmState;
 
                 //系统参数
                 this.lbl_PressureTank1.Text = plcData.PressureTank1.ToString("f2");
@@ -236,6 +254,15 @@ namespace OEM.PressurizationStationPro
             }
         }
 
+        private void CommonValve_DoubleClick(object sender, EventArgs e)
+        {
+            if (sender is xbdValve valve)
+            {
+                FrmValueControl frmValveControl = new FrmValueControl(valve.ValveName, valve.State, this.dataService);
+                frmValveControl.ShowDialog();
+            }
+        }
+
         private void btn_SysReset_Click(object sender, EventArgs e)
         {
             dataService.SysReset();
@@ -267,5 +294,8 @@ namespace OEM.PressurizationStationPro
             }
         }
         #endregion
+
+
+
     }
 }

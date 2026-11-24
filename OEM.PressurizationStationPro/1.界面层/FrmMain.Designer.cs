@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             this.TopPanel = new System.Windows.Forms.Panel();
             this.btn_Exit = new System.Windows.Forms.Button();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lbl_Time = new System.Windows.Forms.Label();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.btn_ParamSet = new System.Windows.Forms.Button();
@@ -148,7 +148,7 @@
             this.TopPanel.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.TopPanel;
             this.TopPanel.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.TopPanel.Controls.Add(this.btn_Exit);
-            this.TopPanel.Controls.Add(this.label2);
+            this.TopPanel.Controls.Add(this.lbl_Time);
             this.TopPanel.Controls.Add(this.button3);
             this.TopPanel.Controls.Add(this.button2);
             this.TopPanel.Controls.Add(this.btn_ParamSet);
@@ -177,18 +177,18 @@
             this.btn_Exit.UseVisualStyleBackColor = true;
             this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
-            // label2
+            // lbl_Time
             // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(1085, 54);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(189, 20);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "2000-08-03 00:00:00 星期五";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Time.AutoSize = true;
+            this.lbl_Time.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Time.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_Time.ForeColor = System.Drawing.Color.White;
+            this.lbl_Time.Location = new System.Drawing.Point(1085, 54);
+            this.lbl_Time.Name = "lbl_Time";
+            this.lbl_Time.Size = new System.Drawing.Size(189, 20);
+            this.lbl_Time.TabIndex = 0;
+            this.lbl_Time.Text = "2000-08-03 00:00:00 星期五";
+            this.lbl_Time.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // button3
             // 
@@ -807,7 +807,8 @@
             this.valve_Out.Size = new System.Drawing.Size(44, 44);
             this.valve_Out.State = false;
             this.valve_Out.TabIndex = 7;
-            this.valve_Out.ValveName = null;
+            this.valve_Out.ValveName = "出水阀";
+            this.valve_Out.DoubleClick += new System.EventHandler(this.CommonValve_DoubleClick);
             // 
             // valve_In
             // 
@@ -821,7 +822,8 @@
             this.valve_In.Size = new System.Drawing.Size(44, 44);
             this.valve_In.State = false;
             this.valve_In.TabIndex = 7;
-            this.valve_In.ValveName = null;
+            this.valve_In.ValveName = "进水阀";
+            this.valve_In.DoubleClick += new System.EventHandler(this.CommonValve_DoubleClick);
             // 
             // label30
             // 
@@ -1635,7 +1637,7 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lbl_Time;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label3;
         private xbd.ControlLib.xbdAnalogMeter meter_PressureIn;
