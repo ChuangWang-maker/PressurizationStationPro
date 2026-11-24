@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace OEM.PressurizationStationPro
+{
+    #region 消息筛选器 
+    public class MessageFilter : IMessageFilter
+    {
+        public bool PreFilterMessage(ref Message m)
+        {
+            //如果检测到有鼠标或则键盘的消息，则使计数为0.....
+            if (m.Msg == 0x0200 || m.Msg == 0x0201 || m.Msg == 0x0204 || m.Msg == 0x0207)
+            {
+                Program.TickCount = 0;
+            }
+            return false;
+        }
+    }
+    #endregion
+}

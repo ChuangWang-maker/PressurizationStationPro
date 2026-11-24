@@ -12,6 +12,7 @@ using xbd.s7netplus;
 using xbd.ControlLib;
 using Timer = System.Windows.Forms.Timer;
 using System.Globalization;
+using System.Runtime.InteropServices;
 
 namespace OEM.PressurizationStationPro
 {
@@ -27,9 +28,11 @@ namespace OEM.PressurizationStationPro
         // 多线程取消源
         private CancellationTokenSource cts;
         private PlcDataService dataService = new PlcDataService();
+        //定时器
         private Timer updateTimer = new Timer();
         //第一次扫描标志位
         private bool FirstScan = true;
+        private MessageFilter messageFilter;
 
         public FrmMain()
         {
@@ -51,6 +54,18 @@ namespace OEM.PressurizationStationPro
             this.lbl_Time.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " 
                 + new CultureInfo("zh-CN").DateTimeFormat.GetDayName(DateTime.Now.DayOfWeek);
             this.led_PLCState.State = dataService.IsConnected;
+
+            //如果大于0才启用定时锁屏功能,鼠标键盘无操作
+            if (sysInfo.ScreenTime > 0)
+            {
+                Program.TickCount++;
+
+                if (Program.TickCount == sysInfo.ScreenTime * 1000 / this.updateTimer.Interval)
+                {
+                    //锁屏 调用Windows底层API
+                    LockWorkStation();
+                }
+            }
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
@@ -61,6 +76,13 @@ namespace OEM.PressurizationStationPro
             {
                 new FrmMsgNoAck("系统配置加载失败！", "系统配置").ShowDialog();
                 return;
+            }
+
+            //锁屏处理
+            if (sysInfo.ScreenTime > 0)
+            {
+                messageFilter = new MessageFilter();
+                Application.AddMessageFilter(messageFilter);
             }
 
             cts = new CancellationTokenSource();
@@ -295,7 +317,11 @@ namespace OEM.PressurizationStationPro
         }
         #endregion
 
+        #region 系统锁屏
 
+        [DllImport("user32")]
+        public static extern bool LockWorkStation();
 
+        #endregion
     }
 }
