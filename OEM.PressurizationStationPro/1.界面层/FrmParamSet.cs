@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -63,13 +64,12 @@ namespace OEM.PressurizationStationPro
         }
         #endregion
 
-        #region 参数设置
-        //通信参数设置
         private void lbl_Exit_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
         }
 
+        #region 通信参数设置
         private void btn_PLCSet_Click(object sender, EventArgs e)
         {
             if (this.sysInfo == null)
@@ -94,12 +94,13 @@ namespace OEM.PressurizationStationPro
                 new FrmMsgNoAck("通信参数写入失败！", "通信参数").ShowDialog();
             }
         }
-        //系统参数设置
         private void btn_PLCCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
         }
+        #endregion
 
+        #region 系统参数设置
         private void btn_SysSet_Click(object sender, EventArgs e)
         {
             if (this.sysInfo == null)
@@ -116,6 +117,8 @@ namespace OEM.PressurizationStationPro
 
             if (result)
             {
+                AutoStart(this.toggle_AutoStart.Checked);
+
                 //this.DialogResult = DialogResult.OK;
                 new FrmMsgNoAck("系统参数写入成功！", "系统参数").ShowDialog();
             }
@@ -128,6 +131,32 @@ namespace OEM.PressurizationStationPro
         private void btn_SysCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
+        }
+        #endregion
+
+        #region 开机启动
+        /// <summary>  
+        /// 修改程序在注册表中的键值  
+        /// </summary>  
+        /// <param name="isAuto">true:开机启动,false:不开机自启</param> 
+        private void AutoStart(bool isAuto = true)
+        {
+            if (isAuto == true)
+            {
+                RegistryKey R_local = Registry.CurrentUser;
+                RegistryKey R_run = R_local.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run");
+                R_run.SetValue("PressurizationStationPro", System.Windows.Forms.Application.ExecutablePath);
+                R_run.Close();
+                R_local.Close();
+            }
+            else
+            {
+                RegistryKey R_local = Registry.CurrentUser;
+                RegistryKey R_run = R_local.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run");
+                R_run.DeleteValue("PressurizationStationPro", false);
+                R_run.Close();
+                R_local.Close();
+            }
         }
         #endregion
     }
