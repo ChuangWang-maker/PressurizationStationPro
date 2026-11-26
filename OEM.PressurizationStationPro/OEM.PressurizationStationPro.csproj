@@ -117,6 +117,7 @@
     </Compile>
     <Compile Include="5.工具库\MessageFilter.cs" />
     <Compile Include="4.实体库\Enum.cs" />
+    <Compile Include="5.工具库\CameraHelper.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="3.通信层\S7NetLib.cs" />

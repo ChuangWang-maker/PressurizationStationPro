@@ -1,4 +1,5 @@
-﻿using Microsoft.Win32;
+﻿using AForge.Video.DirectShow;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,6 +30,12 @@ namespace OEM.PressurizationStationPro
 
             //初始化
             this.cmb_CPUType.DataSource = Enum.GetNames(typeof(CpuType));
+            FilterInfoCollection infoCollection = new FilterInfoCollection(FilterCategory.VideoInputDevice);
+
+            foreach (FilterInfo item in infoCollection)
+            {
+                this.cmb_Camera.Items.Add(item.Name);
+            }
 
             //更新
             if (this.sysInfo != null)
@@ -41,7 +48,11 @@ namespace OEM.PressurizationStationPro
                 this.toggle_AutoStart.Checked = this.sysInfo.AutoStart;
                 this.txt_ScreenTime.Text = this.sysInfo.ScreenTime.ToString();
                 this.txt_LogoffTime.Text = this.sysInfo.LogoffTime.ToString();
-                //this.cmb_Camera.SelectedIndex = this.sysInfo.Cameralndex;
+
+                if (infoCollection.Count > this.sysInfo.CameraIndex)
+                {
+                    this.cmb_Camera.SelectedIndex = this.sysInfo.CameraIndex;
+                }
             }
         }
 

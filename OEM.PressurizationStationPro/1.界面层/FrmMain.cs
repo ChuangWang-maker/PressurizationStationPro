@@ -34,7 +34,9 @@ namespace OEM.PressurizationStationPro
         private bool FirstScan = true;
         private MessageFilter messageFilter;
         //登录时间
-        private DateTime LoginTime = DateTime.Now; 
+        private DateTime LoginTime = DateTime.Now;
+        //摄像头采集对象
+        private CameraHelper camera = null;
 
         public FrmMain()
         {
@@ -108,6 +110,10 @@ namespace OEM.PressurizationStationPro
             {
                 PLCCommunication();
             }));
+
+            //采集摄像头
+            this.camera = new CameraHelper(sysInfo.CameraIndex,this.vsp_Panel);
+            this.camera.StartCamera();
         }
         #endregion
 
@@ -178,6 +184,7 @@ namespace OEM.PressurizationStationPro
 
         private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
+            camera?.StopCamera();
             cts?.Cancel();
         }
 
