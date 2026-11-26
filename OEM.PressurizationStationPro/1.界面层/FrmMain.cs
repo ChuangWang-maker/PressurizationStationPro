@@ -316,7 +316,13 @@ namespace OEM.PressurizationStationPro
 
         private void btn_ParamSet_Click(object sender, EventArgs e)
         {
+            int cameraIndex = this.sysInfo.CameraIndex;
             new FrmParamSet(this.sysInfo, this.infoService, this.sysInfoPath).ShowDialog();
+            if (this.sysInfo.CameraIndex != cameraIndex)
+            {
+                this.camera.CameraIndex = this.sysInfo.CameraIndex;
+                this.camera.StartCamera();
+            }
         }
 
         private void btn_Exit_Click(object sender, EventArgs e)
