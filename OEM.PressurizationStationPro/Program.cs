@@ -25,5 +25,8 @@ namespace OEM.PressurizationStationPro
 
         //锁屏时间的嘀嗒次数
         public static int TickCount {  get; set; }
+
+        //当前登录的用户
+        public static SysAdmin CurrentUser;
     }
 }

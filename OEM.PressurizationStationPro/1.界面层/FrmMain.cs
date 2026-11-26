@@ -33,6 +33,8 @@ namespace OEM.PressurizationStationPro
         //第一次扫描标志位
         private bool FirstScan = true;
         private MessageFilter messageFilter;
+        //登录时间
+        private DateTime LoginTime = DateTime.Now; 
 
         public FrmMain()
         {
@@ -64,6 +66,21 @@ namespace OEM.PressurizationStationPro
                 {
                     //锁屏 调用Windows底层API
                     LockWorkStation();
+                }
+            }
+
+            //启用用户自动注销功能
+            if (sysInfo.LogoffTime > 0)
+            {
+                if (Program.CurrentUser != null)
+                {
+                    TimeSpan timeSpan = DateTime.Now - this.LoginTime;
+
+                    if (timeSpan.TotalSeconds > sysInfo.LogoffTime)
+                    {
+                        Program.CurrentUser = null;
+                        this.btn_UserLogin.Text = "用户登录";
+                    }
                 }
             }
         }

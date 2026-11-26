@@ -44,7 +44,7 @@
             this.btn_SysReset = new System.Windows.Forms.Button();
             this.btn_Pump2 = new System.Windows.Forms.Button();
             this.btn_Pump1 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
+            this.btn_UserLogin = new System.Windows.Forms.Button();
             this.toggle_Pump2 = new xbd.ControlLib.xbdToggle();
             this.toggle_Pump1 = new xbd.ControlLib.xbdToggle();
             this.motor_Pump1 = new xbd.ControlLib.xbdMotor();
@@ -247,6 +247,8 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "智慧加压站SCADA监控系统";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.label1.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // MainPanel
             // 
@@ -257,7 +259,7 @@
             this.MainPanel.Controls.Add(this.btn_SysReset);
             this.MainPanel.Controls.Add(this.btn_Pump2);
             this.MainPanel.Controls.Add(this.btn_Pump1);
-            this.MainPanel.Controls.Add(this.button5);
+            this.MainPanel.Controls.Add(this.btn_UserLogin);
             this.MainPanel.Controls.Add(this.toggle_Pump2);
             this.MainPanel.Controls.Add(this.toggle_Pump1);
             this.MainPanel.Controls.Add(this.motor_Pump1);
@@ -403,20 +405,20 @@
             this.btn_Pump1.UseVisualStyleBackColor = true;
             this.btn_Pump1.Click += new System.EventHandler(this.btn_Pump1_Click);
             // 
-            // button5
+            // btn_UserLogin
             // 
-            this.button5.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
-            this.button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(827, 14);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(92, 39);
-            this.button5.TabIndex = 1;
-            this.button5.Text = "用户登录";
-            this.button5.UseVisualStyleBackColor = true;
+            this.btn_UserLogin.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Border;
+            this.btn_UserLogin.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btn_UserLogin.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btn_UserLogin.FlatAppearance.BorderSize = 0;
+            this.btn_UserLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_UserLogin.ForeColor = System.Drawing.Color.White;
+            this.btn_UserLogin.Location = new System.Drawing.Point(827, 14);
+            this.btn_UserLogin.Name = "btn_UserLogin";
+            this.btn_UserLogin.Size = new System.Drawing.Size(92, 39);
+            this.btn_UserLogin.TabIndex = 1;
+            this.btn_UserLogin.Text = "用户登录";
+            this.btn_UserLogin.UseVisualStyleBackColor = true;
             // 
             // toggle_Pump2
             // 
@@ -1725,7 +1727,7 @@
         private System.Windows.Forms.Label label43;
         private System.Windows.Forms.Label label48;
         private System.Windows.Forms.Label label47;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Button btn_UserLogin;
         private System.Windows.Forms.Button btn_SysReset;
         private System.Windows.Forms.Label label51;
         private System.Windows.Forms.Label lbl_PreTankOut;
