@@ -27,7 +27,8 @@
 - `OEM.PressurizationStationPro/` — 主程序（WinForms WinExe，.NET Framework 4.8），入口 `Program.cs` → `FrmMain`
 - `xbd.ControlLib/` — GDI+ 自绘控件库（Class Library，.NET Framework 4.8；2026-09 从 4.6 改来，因笔记本装不了 4.6 目标包；主程序经 ProjectReference 引用；库代码仍按 4.6 及以下 API 写，便于回退）
 - 主程序和控件库的 csproj 均为旧式（非 SDK 风格）：新增 `.cs` / `.resx` 必须同步登记进对应 csproj 的 `<Compile>` / `<EmbeddedResource>`，否则不参与编译
-- 素材图片物理放在 `OEM.PressurizationStationPro/bin/Debug/Image/`（教程布局，经 .gitignore 例外纳入 git）；图片缺失时编译报 resx MSB3103
+- 素材图片物理放在 `OEM.PressurizationStationPro/Image/`（`Properties/Resources.resx` 以 `..\Image\` 相对路径引用，编译时嵌入 exe，运行时不读图片文件）；图片缺失或路径未同步时编译报 resx MSB3103
+- 第三方 dll 放 `OEM.PressurizationStationPro/dll/`（如 AForge 系列），csproj 的 HintPath 指向该目录；bin 下只放编译产物，.gitignore 全部忽略
 
 ## 文件与编码
 
