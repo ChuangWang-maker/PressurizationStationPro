@@ -34,10 +34,10 @@ namespace OEM.PressurizationStationPro
             }
             catch (Exception ex)
             {
-                string errorMsg = $"{DateTime.Now}  : 执行 public static int ExecuteNonQuery(string cmdText, SqlParameter[] paramArray = null)方法发生异常：{ex.Message}";
+                string errorMsg = $"{DateTime.Now}  : 执行 public static int ExecuteNonQuery(string cmdText, SQLiteParameter[] paramArray = null)方法发生异常：{ex.Message}";
                 //在这个地方写入日志...
 
-                throw new Exception("执行public static int ExecuteNonQuery(string cmdText, SqlParameter[] paramArray = null)方法发生异常：" + ex.Message);
+                throw new Exception("执行public static int ExecuteNonQuery(string cmdText, SQLiteParameter[] paramArray = null)方法发生异常：" + ex.Message);
             }
             finally   //以上不管是否发生异常，都会执行的代码
             {
@@ -67,7 +67,7 @@ namespace OEM.PressurizationStationPro
             {
                 //在这个地方写入日志...
 
-                throw new Exception("执行 public object ExecuteScalar(string cmdText, SqlParameter[] paramArray = null方法发生异常：" + ex.Message);
+                throw new Exception("执行 public object ExecuteScalar(string cmdText, SQLiteParameter[] paramArray = null方法发生异常：" + ex.Message);
             }
             finally
             {
@@ -96,7 +96,7 @@ namespace OEM.PressurizationStationPro
             {
                 //在这个地方写入日志...
 
-                throw new Exception("执行 public object SqlDataReader(string cmdText, SqlParameter[] paramArray = null)方法发生异常：" + ex.Message);
+                throw new Exception("执行 public object SqlDataReader(string cmdText, SQLiteParameter[] paramArray = null)方法发生异常：" + ex.Message);
             }
         }
         /// <summary>
