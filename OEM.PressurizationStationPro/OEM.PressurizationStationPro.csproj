@@ -144,11 +144,9 @@
     <Content Include="dll\x64\SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="dll\x64\SQLite.Interop.pdb" />
     <Content Include="dll\x86\SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="dll\x86\SQLite.Interop.pdb" />
     <EmbeddedResource Include="1.界面层\FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </EmbeddedResource>
