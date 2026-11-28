@@ -18,7 +18,8 @@ namespace OEM.PressurizationStationPro
 {
     public partial class FrmMain : Form
     {
-        #region 窗体加载初始化（1.Set配置加载；2.）
+        #region 字段和属性
+
         // 系统配置对象
         private SysInfo sysInfo = new SysInfo();
         // 系统配置文件服务对象
@@ -37,6 +38,11 @@ namespace OEM.PressurizationStationPro
         private DateTime LoginTime = DateTime.Now;
         //摄像头采集对象
         private CameraHelper camera = null;
+        private HistoryDataService historyDataService = new HistoryDataService();
+        //上次存储的时间记录下来
+        private DateTime lastTime = DateTime.Now;
+
+        #endregion
 
         public FrmMain()
         {
@@ -53,40 +59,11 @@ namespace OEM.PressurizationStationPro
             this.FormClosing += FrmMain_FormClosing;
         }
 
-        private void UpdateTimer_Tick(object sender, EventArgs e)
-        {
-            this.lbl_Time.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " 
-                + new CultureInfo("zh-CN").DateTimeFormat.GetDayName(DateTime.Now.DayOfWeek);
-            this.led_PLCState.State = dataService.IsConnected;
-
-            //如果大于0才启用定时锁屏功能,鼠标键盘无操作
-            if (sysInfo.ScreenTime > 0)
-            {
-                Program.TickCount++;
-
-                if (Program.TickCount == sysInfo.ScreenTime * 1000 / this.updateTimer.Interval)
-                {
-                    //锁屏 调用Windows底层API
-                    LockWorkStation();
-                }
-            }
-
-            //启用用户自动注销功能
-            if (sysInfo.LogoffTime > 0)
-            {
-                if (Program.CurrentUser != null)
-                {
-                    TimeSpan timeSpan = DateTime.Now - this.LoginTime;
-
-                    if (timeSpan.TotalSeconds > sysInfo.LogoffTime)
-                    {
-                        Program.CurrentUser = null;
-                        this.btn_UserLogin.Text = "用户登录";
-                    }
-                }
-            }
-        }
-
+        /// <summary>
+        /// 窗体加载事件
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void FrmMain_Load(object sender, EventArgs e)
         {
             this.sysInfo = infoService.GetSysInfoFromPath(this.sysInfoPath);
@@ -112,17 +89,13 @@ namespace OEM.PressurizationStationPro
             }));
 
             //采集摄像头
-            this.camera = new CameraHelper(sysInfo.CameraIndex,this.vsp_Panel);
+            this.camera = new CameraHelper(sysInfo.CameraIndex, this.vsp_Panel);
             this.camera.StartCamera();
         }
-        #endregion
-
-
 
         /// <summary>
         /// 多线程方法体，与PLC实时通信
         /// </summary>
-        /// <exception cref="NotImplementedException"></exception>
         private void PLCCommunication()
         {
             while (!cts.IsCancellationRequested)
@@ -139,9 +112,28 @@ namespace OEM.PressurizationStationPro
                         //更新
                         UpdateUIData(data.Content);
 
-                        //逻辑
-                         
-                        //存储
+                        //存储 1秒钟 扫描周期一定小于1s
+                        int timeSpan = DateTime.Now.Second - lastTime.Second;
+
+                        if (timeSpan == 1 || timeSpan == -59)
+                        {
+                            historyDataService.AddHistoryData(new HistoryData()
+                            {
+                                InsertTime = DateTime.Now,
+                                PressureIn = data.Content.PressureIn.ToString("f2"),
+                                PressureOut = data.Content.PressureOut.ToString("f2"),
+                                TempIn1 = data.Content.TempIn1.ToString("f2"),
+                                TempIn2 = data.Content.TempIn2.ToString("f2"),
+                                TempOut = data.Content.TempOut.ToString("f2"),
+                                PressureTank1 = data.Content.PressureTank1.ToString("f2"),
+                                PressureTank2 = data.Content.PressureTank2.ToString("f2"),
+                                LevelTank1 = data.Content.LevelTank1.ToString("f2"),
+                                LevelTank2 = data.Content.LevelTank2.ToString("f2"),
+                                PressureTankOut = data.Content.PressureTankOut.ToString("f2"),
+                            });
+                        }
+                        lastTime = DateTime.Now;
+
                     }
                     else
                     {
@@ -180,12 +172,6 @@ namespace OEM.PressurizationStationPro
                     dataService.IsConnected = result.IsSuccess;
                 }
             }
-        }
-
-        private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            camera?.StopCamera();
-            cts?.Cancel();
         }
 
         /// <summary>
@@ -269,7 +255,46 @@ namespace OEM.PressurizationStationPro
             }
         }
 
-        #region 事件绑定
+        /// <summary>
+        /// 定时器事件
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void UpdateTimer_Tick(object sender, EventArgs e)
+        {
+            this.lbl_Time.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " 
+                + new CultureInfo("zh-CN").DateTimeFormat.GetDayName(DateTime.Now.DayOfWeek);
+            this.led_PLCState.State = dataService.IsConnected;
+
+            //如果大于0才启用定时锁屏功能,鼠标键盘无操作
+            if (sysInfo.ScreenTime > 0)
+            {
+                Program.TickCount++;
+
+                if (Program.TickCount == sysInfo.ScreenTime * 1000 / this.updateTimer.Interval)
+                {
+                    //锁屏 调用Windows底层API
+                    LockWorkStation();
+                }
+            }
+
+            //启用用户自动注销功能
+            if (sysInfo.LogoffTime > 0)
+            {
+                if (Program.CurrentUser != null)
+                {
+                    TimeSpan timeSpan = DateTime.Now - this.LoginTime;
+
+                    if (timeSpan.TotalSeconds > sysInfo.LogoffTime)
+                    {
+                        Program.CurrentUser = null;
+                        this.btn_UserLogin.Text = "用户登录";
+                    }
+                }
+            }
+        }
+
+        #region 按键事件绑定
         private void btn_Pump1_Click(object sender, EventArgs e)
         {
             dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
@@ -339,7 +364,14 @@ namespace OEM.PressurizationStationPro
                 this.lbl_User.Text = Program.CurrentUser.LoginName;
             }
         }
+        private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            camera?.StopCamera();
+            cts?.Cancel();
+        }
         #endregion
+
+        //------------------------------通用功能代码⬇️----------------------------------------
 
         #region 无边框拖动 
         private Point mPoint;

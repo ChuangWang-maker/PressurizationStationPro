@@ -127,6 +127,8 @@
     <Compile Include="1.界面层\FrmLogin.Designer.cs">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="4.实体库\HistoryData.cs" />
+    <Compile Include="2.数据层\HistoryDataService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="3.通信层\S7NetLib.cs" />
