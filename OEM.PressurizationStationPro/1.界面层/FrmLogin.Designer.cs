@@ -30,11 +30,11 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmLogin));
             this.MainPanel = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lbl_Close = new System.Windows.Forms.Label();
-            this.cmc_user = new System.Windows.Forms.ComboBox();
-            this.txt_Pwd = new System.Windows.Forms.TextBox();
             this.btn_Login = new System.Windows.Forms.Button();
+            this.txt_Pwd = new System.Windows.Forms.TextBox();
+            this.cmb_User = new System.Windows.Forms.ComboBox();
+            this.lbl_Close = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.MainPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -43,7 +43,7 @@
             this.MainPanel.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Login;
             this.MainPanel.Controls.Add(this.btn_Login);
             this.MainPanel.Controls.Add(this.txt_Pwd);
-            this.MainPanel.Controls.Add(this.cmc_user);
+            this.MainPanel.Controls.Add(this.cmb_User);
             this.MainPanel.Controls.Add(this.lbl_Close);
             this.MainPanel.Controls.Add(this.label1);
             this.MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -51,52 +51,8 @@
             this.MainPanel.Name = "MainPanel";
             this.MainPanel.Size = new System.Drawing.Size(433, 315);
             this.MainPanel.TabIndex = 0;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(17, 16);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(212, 22);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "智慧加压站SCADA监控系统";
-            // 
-            // lbl_Close
-            // 
-            this.lbl_Close.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Close.Font = new System.Drawing.Font("微软雅黑", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_Close.ForeColor = System.Drawing.Color.White;
-            this.lbl_Close.Location = new System.Drawing.Point(393, 5);
-            this.lbl_Close.Name = "lbl_Close";
-            this.lbl_Close.Size = new System.Drawing.Size(37, 40);
-            this.lbl_Close.TabIndex = 0;
-            this.lbl_Close.Text = "X";
-            this.lbl_Close.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cmc_user
-            // 
-            this.cmc_user.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(20)))), ((int)(((byte)(62)))));
-            this.cmc_user.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmc_user.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.cmc_user.FormattingEnabled = true;
-            this.cmc_user.Location = new System.Drawing.Point(128, 141);
-            this.cmc_user.Name = "cmc_user";
-            this.cmc_user.Size = new System.Drawing.Size(204, 29);
-            this.cmc_user.TabIndex = 1;
-            // 
-            // txt_Pwd
-            // 
-            this.txt_Pwd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(20)))), ((int)(((byte)(62)))));
-            this.txt_Pwd.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.txt_Pwd.ForeColor = System.Drawing.Color.White;
-            this.txt_Pwd.Location = new System.Drawing.Point(128, 184);
-            this.txt_Pwd.Name = "txt_Pwd";
-            this.txt_Pwd.PasswordChar = '*';
-            this.txt_Pwd.Size = new System.Drawing.Size(204, 29);
-            this.txt_Pwd.TabIndex = 2;
+            this.MainPanel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.MainPanel.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // btn_Login
             // 
@@ -112,10 +68,63 @@
             this.btn_Login.TabIndex = 3;
             this.btn_Login.Text = "登  录";
             this.btn_Login.UseVisualStyleBackColor = false;
+            this.btn_Login.Click += new System.EventHandler(this.btn_Login_Click);
+            // 
+            // txt_Pwd
+            // 
+            this.txt_Pwd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(20)))), ((int)(((byte)(62)))));
+            this.txt_Pwd.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.txt_Pwd.ForeColor = System.Drawing.Color.White;
+            this.txt_Pwd.Location = new System.Drawing.Point(128, 184);
+            this.txt_Pwd.Name = "txt_Pwd";
+            this.txt_Pwd.PasswordChar = '*';
+            this.txt_Pwd.Size = new System.Drawing.Size(204, 39);
+            this.txt_Pwd.TabIndex = 2;
+            this.txt_Pwd.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txt_Pwd_KeyDown);
+            // 
+            // cmb_User
+            // 
+            this.cmb_User.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(20)))), ((int)(((byte)(62)))));
+            this.cmb_User.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cmb_User.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.cmb_User.ForeColor = System.Drawing.Color.White;
+            this.cmb_User.FormattingEnabled = true;
+            this.cmb_User.Location = new System.Drawing.Point(128, 141);
+            this.cmb_User.Name = "cmb_User";
+            this.cmb_User.Size = new System.Drawing.Size(204, 39);
+            this.cmb_User.TabIndex = 1;
+            this.cmb_User.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txt_Pwd_KeyDown);
+            // 
+            // lbl_Close
+            // 
+            this.lbl_Close.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Close.Font = new System.Drawing.Font("微软雅黑", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_Close.ForeColor = System.Drawing.Color.White;
+            this.lbl_Close.Location = new System.Drawing.Point(393, 5);
+            this.lbl_Close.Name = "lbl_Close";
+            this.lbl_Close.Size = new System.Drawing.Size(37, 40);
+            this.lbl_Close.TabIndex = 0;
+            this.lbl_Close.Text = "X";
+            this.lbl_Close.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Close.Click += new System.EventHandler(this.lbl_Close_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(17, 16);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(315, 31);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "智慧加压站SCADA监控系统";
+            this.label1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.label1.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // FrmLogin
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(433, 315);
             this.Controls.Add(this.MainPanel);
@@ -137,7 +146,7 @@
         private System.Windows.Forms.Panel MainPanel;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lbl_Close;
-        private System.Windows.Forms.ComboBox cmc_user;
+        private System.Windows.Forms.ComboBox cmb_User;
         private System.Windows.Forms.TextBox txt_Pwd;
         private System.Windows.Forms.Button btn_Login;
     }

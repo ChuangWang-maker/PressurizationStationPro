@@ -90,12 +90,6 @@
             this.xbdFlowControl6 = new xbd.ControlLib.xbdFlowControl();
             this.xbdFlowControl1 = new xbd.ControlLib.xbdFlowControl();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.ms_TempOut = new OEM.PressurizationStationPro.MeterShow();
-            this.ms_PressureTank2 = new OEM.PressurizationStationPro.MeterShow();
-            this.ms_PressureTank1 = new OEM.PressurizationStationPro.MeterShow();
-            this.ms_PressureTankOut = new OEM.PressurizationStationPro.MeterShow();
-            this.ms_TempIn2 = new OEM.PressurizationStationPro.MeterShow();
-            this.ms_TempIn1 = new OEM.PressurizationStationPro.MeterShow();
             this.panel2 = new System.Windows.Forms.Panel();
             this.lbl_PressureOut = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -132,6 +126,14 @@
             this.label3 = new System.Windows.Forms.Label();
             this.meter_PressureIn = new xbd.ControlLib.xbdAnalogMeter();
             this.xbdFlowControl10 = new xbd.ControlLib.xbdFlowControl();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lbl_User = new System.Windows.Forms.Label();
+            this.ms_TempOut = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_PressureTank2 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_PressureTank1 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_PressureTankOut = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_TempIn2 = new OEM.PressurizationStationPro.MeterShow();
+            this.ms_TempIn1 = new OEM.PressurizationStationPro.MeterShow();
             this.TopPanel.SuspendLayout();
             this.MainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -150,6 +152,8 @@
             this.TopPanel.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.TopPanel;
             this.TopPanel.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.TopPanel.Controls.Add(this.btn_Exit);
+            this.TopPanel.Controls.Add(this.lbl_User);
+            this.TopPanel.Controls.Add(this.label2);
             this.TopPanel.Controls.Add(this.lbl_Time);
             this.TopPanel.Controls.Add(this.button3);
             this.TopPanel.Controls.Add(this.button2);
@@ -187,7 +191,7 @@
             this.lbl_Time.ForeColor = System.Drawing.Color.White;
             this.lbl_Time.Location = new System.Drawing.Point(1085, 54);
             this.lbl_Time.Name = "lbl_Time";
-            this.lbl_Time.Size = new System.Drawing.Size(189, 20);
+            this.lbl_Time.Size = new System.Drawing.Size(283, 28);
             this.lbl_Time.TabIndex = 0;
             this.lbl_Time.Text = "2000-08-03 00:00:00 星期五";
             this.lbl_Time.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -325,7 +329,7 @@
             this.label46.ForeColor = System.Drawing.Color.White;
             this.label46.Location = new System.Drawing.Point(329, 369);
             this.label46.Name = "label46";
-            this.label46.Size = new System.Drawing.Size(23, 20);
+            this.label46.Size = new System.Drawing.Size(33, 28);
             this.label46.TabIndex = 6;
             this.label46.Text = "℃";
             // 
@@ -335,7 +339,7 @@
             this.label51.ForeColor = System.Drawing.Color.White;
             this.label51.Location = new System.Drawing.Point(978, 333);
             this.label51.Name = "label51";
-            this.label51.Size = new System.Drawing.Size(31, 20);
+            this.label51.Size = new System.Drawing.Size(45, 28);
             this.label51.TabIndex = 6;
             this.label51.Text = "bar";
             // 
@@ -345,7 +349,7 @@
             this.label42.ForeColor = System.Drawing.Color.White;
             this.label42.Location = new System.Drawing.Point(322, 250);
             this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(23, 20);
+            this.label42.Size = new System.Drawing.Size(33, 28);
             this.label42.TabIndex = 6;
             this.label42.Text = "℃";
             // 
@@ -355,7 +359,7 @@
             this.label38.ForeColor = System.Drawing.Color.White;
             this.label38.Location = new System.Drawing.Point(313, 98);
             this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(23, 20);
+            this.label38.Size = new System.Drawing.Size(33, 28);
             this.label38.TabIndex = 6;
             this.label38.Text = "℃";
             // 
@@ -421,6 +425,7 @@
             this.btn_UserLogin.TabIndex = 1;
             this.btn_UserLogin.Text = "用户登录";
             this.btn_UserLogin.UseVisualStyleBackColor = true;
+            this.btn_UserLogin.Click += new System.EventHandler(this.btn_UserLogin_Click);
             // 
             // toggle_Pump2
             // 
@@ -551,7 +556,7 @@
             this.label29.ForeColor = System.Drawing.Color.White;
             this.label29.Location = new System.Drawing.Point(836, 114);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(54, 20);
+            this.label29.Size = new System.Drawing.Size(79, 28);
             this.label29.TabIndex = 8;
             this.label29.Text = "2#水箱";
             // 
@@ -561,7 +566,7 @@
             this.label28.ForeColor = System.Drawing.Color.White;
             this.label28.Location = new System.Drawing.Point(598, 114);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(54, 20);
+            this.label28.Size = new System.Drawing.Size(79, 28);
             this.label28.TabIndex = 8;
             this.label28.Text = "1#水箱";
             // 
@@ -631,7 +636,7 @@
             this.label33.ForeColor = System.Drawing.Color.White;
             this.label33.Location = new System.Drawing.Point(697, 302);
             this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(68, 20);
+            this.label33.Size = new System.Drawing.Size(100, 28);
             this.label33.TabIndex = 8;
             this.label33.Text = "2#循环泵";
             // 
@@ -652,7 +657,7 @@
             this.label44.ForeColor = System.Drawing.Color.Lime;
             this.label44.Location = new System.Drawing.Point(252, 341);
             this.label44.Name = "label44";
-            this.label44.Size = new System.Drawing.Size(65, 20);
+            this.label44.Size = new System.Drawing.Size(96, 28);
             this.label44.TabIndex = 8;
             this.label44.Text = "出水温度";
             // 
@@ -684,7 +689,7 @@
             this.label48.ForeColor = System.Drawing.Color.Lime;
             this.label48.Location = new System.Drawing.Point(992, 101);
             this.label48.Name = "label48";
-            this.label48.Size = new System.Drawing.Size(65, 20);
+            this.label48.Size = new System.Drawing.Size(96, 28);
             this.label48.TabIndex = 8;
             this.label48.Text = "水箱液位";
             // 
@@ -694,7 +699,7 @@
             this.label49.ForeColor = System.Drawing.Color.Lime;
             this.label49.Location = new System.Drawing.Point(900, 309);
             this.label49.Name = "label49";
-            this.label49.Size = new System.Drawing.Size(65, 20);
+            this.label49.Size = new System.Drawing.Size(96, 28);
             this.label49.TabIndex = 8;
             this.label49.Text = "出口压力";
             // 
@@ -704,7 +709,7 @@
             this.label47.ForeColor = System.Drawing.Color.Lime;
             this.label47.Location = new System.Drawing.Point(757, 101);
             this.label47.Name = "label47";
-            this.label47.Size = new System.Drawing.Size(65, 20);
+            this.label47.Size = new System.Drawing.Size(96, 28);
             this.label47.TabIndex = 8;
             this.label47.Text = "水箱液位";
             // 
@@ -714,7 +719,7 @@
             this.label40.ForeColor = System.Drawing.Color.Lime;
             this.label40.Location = new System.Drawing.Point(244, 226);
             this.label40.Name = "label40";
-            this.label40.Size = new System.Drawing.Size(65, 20);
+            this.label40.Size = new System.Drawing.Size(96, 28);
             this.label40.TabIndex = 8;
             this.label40.Text = "进水温度";
             // 
@@ -735,7 +740,7 @@
             this.label43.ForeColor = System.Drawing.Color.Lime;
             this.label43.Location = new System.Drawing.Point(249, 415);
             this.label43.Name = "label43";
-            this.label43.Size = new System.Drawing.Size(65, 20);
+            this.label43.Size = new System.Drawing.Size(96, 28);
             this.label43.TabIndex = 8;
             this.label43.Text = "总出水管";
             // 
@@ -745,7 +750,7 @@
             this.label39.ForeColor = System.Drawing.Color.Lime;
             this.label39.Location = new System.Drawing.Point(244, 193);
             this.label39.Name = "label39";
-            this.label39.Size = new System.Drawing.Size(68, 20);
+            this.label39.Size = new System.Drawing.Size(100, 28);
             this.label39.TabIndex = 8;
             this.label39.Text = "2#进水管";
             // 
@@ -755,7 +760,7 @@
             this.label36.ForeColor = System.Drawing.Color.Lime;
             this.label36.Location = new System.Drawing.Point(236, 73);
             this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(65, 20);
+            this.label36.Size = new System.Drawing.Size(96, 28);
             this.label36.TabIndex = 8;
             this.label36.Text = "进水温度";
             // 
@@ -765,7 +770,7 @@
             this.label35.ForeColor = System.Drawing.Color.Lime;
             this.label35.Location = new System.Drawing.Point(236, 36);
             this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(68, 20);
+            this.label35.Size = new System.Drawing.Size(100, 28);
             this.label35.TabIndex = 8;
             this.label35.Text = "1#进水管";
             // 
@@ -775,7 +780,7 @@
             this.label32.ForeColor = System.Drawing.Color.White;
             this.label32.Location = new System.Drawing.Point(495, 300);
             this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(68, 20);
+            this.label32.Size = new System.Drawing.Size(100, 28);
             this.label32.TabIndex = 8;
             this.label32.Text = "1#循环泵";
             // 
@@ -785,7 +790,7 @@
             this.label31.ForeColor = System.Drawing.Color.White;
             this.label31.Location = new System.Drawing.Point(375, 346);
             this.label31.Name = "label31";
-            this.label31.Size = new System.Drawing.Size(51, 20);
+            this.label31.Size = new System.Drawing.Size(75, 28);
             this.label31.TabIndex = 8;
             this.label31.Text = "出水阀";
             // 
@@ -795,7 +800,7 @@
             this.label27.ForeColor = System.Drawing.Color.White;
             this.label27.Location = new System.Drawing.Point(517, 6);
             this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(51, 20);
+            this.label27.Size = new System.Drawing.Size(75, 28);
             this.label27.TabIndex = 8;
             this.label27.Text = "进水阀";
             // 
@@ -835,7 +840,7 @@
             this.label30.ForeColor = System.Drawing.Color.White;
             this.label30.Location = new System.Drawing.Point(352, 148);
             this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(68, 20);
+            this.label30.Size = new System.Drawing.Size(100, 28);
             this.label30.TabIndex = 6;
             this.label30.Text = "2#进水泵";
             // 
@@ -845,7 +850,7 @@
             this.label26.ForeColor = System.Drawing.Color.White;
             this.label26.Location = new System.Drawing.Point(352, 3);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(68, 20);
+            this.label26.Size = new System.Drawing.Size(100, 28);
             this.label26.TabIndex = 6;
             this.label26.Text = "1#进水泵";
             // 
@@ -1053,96 +1058,6 @@
             this.panel3.Size = new System.Drawing.Size(990, 188);
             this.panel3.TabIndex = 3;
             // 
-            // ms_TempOut
-            // 
-            this.ms_TempOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.ms_TempOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.ms_TempOut.Location = new System.Drawing.Point(336, 7);
-            this.ms_TempOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ms_TempOut.MeterMax = 100F;
-            this.ms_TempOut.MeterMin = 0F;
-            this.ms_TempOut.Name = "ms_TempOut";
-            this.ms_TempOut.ParamName = "出水管温度";
-            this.ms_TempOut.ParamValue = 0F;
-            this.ms_TempOut.Size = new System.Drawing.Size(147, 168);
-            this.ms_TempOut.TabIndex = 0;
-            this.ms_TempOut.Unit = "℃";
-            // 
-            // ms_PressureTank2
-            // 
-            this.ms_PressureTank2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.ms_PressureTank2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.ms_PressureTank2.Location = new System.Drawing.Point(664, 7);
-            this.ms_PressureTank2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ms_PressureTank2.MeterMax = 100F;
-            this.ms_PressureTank2.MeterMin = 0F;
-            this.ms_PressureTank2.Name = "ms_PressureTank2";
-            this.ms_PressureTank2.ParamName = "2#水箱压力";
-            this.ms_PressureTank2.ParamValue = 0F;
-            this.ms_PressureTank2.Size = new System.Drawing.Size(147, 168);
-            this.ms_PressureTank2.TabIndex = 0;
-            this.ms_PressureTank2.Unit = "bar";
-            // 
-            // ms_PressureTank1
-            // 
-            this.ms_PressureTank1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.ms_PressureTank1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.ms_PressureTank1.Location = new System.Drawing.Point(500, 7);
-            this.ms_PressureTank1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ms_PressureTank1.MeterMax = 100F;
-            this.ms_PressureTank1.MeterMin = 0F;
-            this.ms_PressureTank1.Name = "ms_PressureTank1";
-            this.ms_PressureTank1.ParamName = "1#水箱压力";
-            this.ms_PressureTank1.ParamValue = 0F;
-            this.ms_PressureTank1.Size = new System.Drawing.Size(147, 168);
-            this.ms_PressureTank1.TabIndex = 0;
-            this.ms_PressureTank1.Unit = "bar";
-            // 
-            // ms_PressureTankOut
-            // 
-            this.ms_PressureTankOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.ms_PressureTankOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.ms_PressureTankOut.Location = new System.Drawing.Point(828, 7);
-            this.ms_PressureTankOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ms_PressureTankOut.MeterMax = 100F;
-            this.ms_PressureTankOut.MeterMin = 0F;
-            this.ms_PressureTankOut.Name = "ms_PressureTankOut";
-            this.ms_PressureTankOut.ParamName = "水箱出口压力";
-            this.ms_PressureTankOut.ParamValue = 0F;
-            this.ms_PressureTankOut.Size = new System.Drawing.Size(147, 168);
-            this.ms_PressureTankOut.TabIndex = 0;
-            this.ms_PressureTankOut.Unit = "℃";
-            // 
-            // ms_TempIn2
-            // 
-            this.ms_TempIn2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.ms_TempIn2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.ms_TempIn2.Location = new System.Drawing.Point(172, 7);
-            this.ms_TempIn2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ms_TempIn2.MeterMax = 100F;
-            this.ms_TempIn2.MeterMin = 0F;
-            this.ms_TempIn2.Name = "ms_TempIn2";
-            this.ms_TempIn2.ParamName = "2#进水管温度";
-            this.ms_TempIn2.ParamValue = 0F;
-            this.ms_TempIn2.Size = new System.Drawing.Size(147, 168);
-            this.ms_TempIn2.TabIndex = 0;
-            this.ms_TempIn2.Unit = "℃";
-            // 
-            // ms_TempIn1
-            // 
-            this.ms_TempIn1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
-            this.ms_TempIn1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.ms_TempIn1.Location = new System.Drawing.Point(8, 7);
-            this.ms_TempIn1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.ms_TempIn1.MeterMax = 100F;
-            this.ms_TempIn1.MeterMin = 0F;
-            this.ms_TempIn1.Name = "ms_TempIn1";
-            this.ms_TempIn1.ParamName = "1#进水管温度";
-            this.ms_TempIn1.ParamValue = 0F;
-            this.ms_TempIn1.Size = new System.Drawing.Size(147, 168);
-            this.ms_TempIn1.TabIndex = 0;
-            this.ms_TempIn1.Unit = "℃";
-            // 
             // panel2
             // 
             this.panel2.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.ParamPanel;
@@ -1172,7 +1087,7 @@
             this.label5.ForeColor = System.Drawing.Color.Lime;
             this.label5.Location = new System.Drawing.Point(18, 9);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(65, 20);
+            this.label5.Size = new System.Drawing.Size(96, 28);
             this.label5.TabIndex = 3;
             this.label5.Text = "出水压力";
             // 
@@ -1226,7 +1141,7 @@
             this.label10.ForeColor = System.Drawing.Color.Lime;
             this.label10.Location = new System.Drawing.Point(18, 9);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(65, 20);
+            this.label10.Size = new System.Drawing.Size(96, 28);
             this.label10.TabIndex = 3;
             this.label10.Text = "系统参数";
             // 
@@ -1346,7 +1261,7 @@
             this.label23.ForeColor = System.Drawing.Color.White;
             this.label23.Location = new System.Drawing.Point(18, 193);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(93, 20);
+            this.label23.Size = new System.Drawing.Size(138, 28);
             this.label23.TabIndex = 0;
             this.label23.Text = "出水管压力：";
             this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1359,7 +1274,7 @@
             this.label20.ForeColor = System.Drawing.Color.White;
             this.label20.Location = new System.Drawing.Point(18, 154);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(96, 20);
+            this.label20.Size = new System.Drawing.Size(142, 28);
             this.label20.TabIndex = 0;
             this.label20.Text = "2#水箱液位：";
             this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1384,7 +1299,7 @@
             this.label17.ForeColor = System.Drawing.Color.White;
             this.label17.Location = new System.Drawing.Point(18, 115);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(96, 20);
+            this.label17.Size = new System.Drawing.Size(142, 28);
             this.label17.TabIndex = 0;
             this.label17.Text = "2#水箱压力：";
             this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1397,7 +1312,7 @@
             this.label14.ForeColor = System.Drawing.Color.White;
             this.label14.Location = new System.Drawing.Point(18, 76);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(96, 20);
+            this.label14.Size = new System.Drawing.Size(142, 28);
             this.label14.TabIndex = 0;
             this.label14.Text = "1#水箱液位：";
             this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1410,7 +1325,7 @@
             this.label13.ForeColor = System.Drawing.Color.White;
             this.label13.Location = new System.Drawing.Point(18, 37);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(96, 20);
+            this.label13.Size = new System.Drawing.Size(142, 28);
             this.label13.TabIndex = 0;
             this.label13.Text = "1#水箱压力：";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1492,7 +1407,7 @@
             this.label7.ForeColor = System.Drawing.Color.Lime;
             this.label7.Location = new System.Drawing.Point(18, 9);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(65, 20);
+            this.label7.Size = new System.Drawing.Size(96, 28);
             this.label7.TabIndex = 3;
             this.label7.Text = "系统状态";
             // 
@@ -1504,7 +1419,7 @@
             this.label9.ForeColor = System.Drawing.Color.White;
             this.label9.Location = new System.Drawing.Point(35, 117);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(107, 20);
+            this.label9.Size = new System.Drawing.Size(159, 28);
             this.label9.TabIndex = 0;
             this.label9.Text = "系统报警状态：";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1517,7 +1432,7 @@
             this.label8.ForeColor = System.Drawing.Color.White;
             this.label8.Location = new System.Drawing.Point(35, 76);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(107, 20);
+            this.label8.Size = new System.Drawing.Size(159, 28);
             this.label8.TabIndex = 0;
             this.label8.Text = "系统运行状态：";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1530,7 +1445,7 @@
             this.label6.ForeColor = System.Drawing.Color.White;
             this.label6.Location = new System.Drawing.Point(35, 35);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(104, 20);
+            this.label6.Size = new System.Drawing.Size(155, 28);
             this.label6.TabIndex = 0;
             this.label6.Text = "PLC连接状态：";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1564,7 +1479,7 @@
             this.label3.ForeColor = System.Drawing.Color.Lime;
             this.label3.Location = new System.Drawing.Point(18, 9);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(65, 20);
+            this.label3.Size = new System.Drawing.Size(96, 28);
             this.label3.TabIndex = 3;
             this.label3.Text = "进水压力";
             // 
@@ -1608,9 +1523,125 @@
             this.xbdFlowControl10.Size = new System.Drawing.Size(239, 10);
             this.xbdFlowControl10.TabIndex = 4;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(12, 54);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(159, 28);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "当前登录用户：";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_User
+            // 
+            this.lbl_User.AutoSize = true;
+            this.lbl_User.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_User.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_User.ForeColor = System.Drawing.Color.White;
+            this.lbl_User.Location = new System.Drawing.Point(108, 54);
+            this.lbl_User.Name = "lbl_User";
+            this.lbl_User.Size = new System.Drawing.Size(71, 28);
+            this.lbl_User.TabIndex = 0;
+            this.lbl_User.Text = "Guest";
+            this.lbl_User.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // ms_TempOut
+            // 
+            this.ms_TempOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_TempOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_TempOut.Location = new System.Drawing.Point(336, 7);
+            this.ms_TempOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_TempOut.MeterMax = 100F;
+            this.ms_TempOut.MeterMin = 0F;
+            this.ms_TempOut.Name = "ms_TempOut";
+            this.ms_TempOut.ParamName = "出水管温度";
+            this.ms_TempOut.ParamValue = 0F;
+            this.ms_TempOut.Size = new System.Drawing.Size(147, 168);
+            this.ms_TempOut.TabIndex = 0;
+            this.ms_TempOut.Unit = "℃";
+            // 
+            // ms_PressureTank2
+            // 
+            this.ms_PressureTank2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_PressureTank2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_PressureTank2.Location = new System.Drawing.Point(664, 7);
+            this.ms_PressureTank2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_PressureTank2.MeterMax = 100F;
+            this.ms_PressureTank2.MeterMin = 0F;
+            this.ms_PressureTank2.Name = "ms_PressureTank2";
+            this.ms_PressureTank2.ParamName = "2#水箱压力";
+            this.ms_PressureTank2.ParamValue = 0F;
+            this.ms_PressureTank2.Size = new System.Drawing.Size(147, 168);
+            this.ms_PressureTank2.TabIndex = 0;
+            this.ms_PressureTank2.Unit = "bar";
+            // 
+            // ms_PressureTank1
+            // 
+            this.ms_PressureTank1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_PressureTank1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_PressureTank1.Location = new System.Drawing.Point(500, 7);
+            this.ms_PressureTank1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_PressureTank1.MeterMax = 100F;
+            this.ms_PressureTank1.MeterMin = 0F;
+            this.ms_PressureTank1.Name = "ms_PressureTank1";
+            this.ms_PressureTank1.ParamName = "1#水箱压力";
+            this.ms_PressureTank1.ParamValue = 0F;
+            this.ms_PressureTank1.Size = new System.Drawing.Size(147, 168);
+            this.ms_PressureTank1.TabIndex = 0;
+            this.ms_PressureTank1.Unit = "bar";
+            // 
+            // ms_PressureTankOut
+            // 
+            this.ms_PressureTankOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_PressureTankOut.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_PressureTankOut.Location = new System.Drawing.Point(828, 7);
+            this.ms_PressureTankOut.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_PressureTankOut.MeterMax = 100F;
+            this.ms_PressureTankOut.MeterMin = 0F;
+            this.ms_PressureTankOut.Name = "ms_PressureTankOut";
+            this.ms_PressureTankOut.ParamName = "水箱出口压力";
+            this.ms_PressureTankOut.ParamValue = 0F;
+            this.ms_PressureTankOut.Size = new System.Drawing.Size(147, 168);
+            this.ms_PressureTankOut.TabIndex = 0;
+            this.ms_PressureTankOut.Unit = "℃";
+            // 
+            // ms_TempIn2
+            // 
+            this.ms_TempIn2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_TempIn2.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_TempIn2.Location = new System.Drawing.Point(172, 7);
+            this.ms_TempIn2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_TempIn2.MeterMax = 100F;
+            this.ms_TempIn2.MeterMin = 0F;
+            this.ms_TempIn2.Name = "ms_TempIn2";
+            this.ms_TempIn2.ParamName = "2#进水管温度";
+            this.ms_TempIn2.ParamValue = 0F;
+            this.ms_TempIn2.Size = new System.Drawing.Size(147, 168);
+            this.ms_TempIn2.TabIndex = 0;
+            this.ms_TempIn2.Unit = "℃";
+            // 
+            // ms_TempIn1
+            // 
+            this.ms_TempIn1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.ms_TempIn1.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.ms_TempIn1.Location = new System.Drawing.Point(8, 7);
+            this.ms_TempIn1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ms_TempIn1.MeterMax = 100F;
+            this.ms_TempIn1.MeterMin = 0F;
+            this.ms_TempIn1.Name = "ms_TempIn1";
+            this.ms_TempIn1.ParamName = "1#进水管温度";
+            this.ms_TempIn1.ParamValue = 0F;
+            this.ms_TempIn1.Size = new System.Drawing.Size(147, 168);
+            this.ms_TempIn1.TabIndex = 0;
+            this.ms_TempIn1.Unit = "℃";
+            // 
             // FrmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
             this.ClientSize = new System.Drawing.Size(1280, 720);
@@ -1748,6 +1779,8 @@
         private System.Windows.Forms.Button btn_Pump1;
         private System.Windows.Forms.Button btn_Pump2;
         private AForge.Controls.VideoSourcePlayer vsp_Panel;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lbl_User;
     }
 }
 

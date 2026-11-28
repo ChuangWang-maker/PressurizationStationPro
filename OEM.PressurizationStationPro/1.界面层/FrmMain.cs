@@ -329,6 +329,16 @@ namespace OEM.PressurizationStationPro
         {
             this.Close();
         }
+
+        private void btn_UserLogin_Click(object sender, EventArgs e)
+        {
+            DialogResult dialogResult = new FrmLogin().ShowDialog();
+
+            if (dialogResult == DialogResult.OK)
+            {
+                this.lbl_User.Text = Program.CurrentUser.LoginName;
+            }
+        }
         #endregion
 
         #region 无边框拖动 

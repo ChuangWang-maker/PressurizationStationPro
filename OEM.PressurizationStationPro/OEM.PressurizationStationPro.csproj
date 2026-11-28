@@ -133,6 +133,7 @@
     <Compile Include="4.实体库\SysAdmin.cs" />
     <Compile Include="5.工具库\SQLiteHelper.cs" />
     <Compile Include="2.数据层\SysAdminService.cs" />
+    <Compile Include="2.数据层\SQLiteService.cs" />
     <Content Include="dll\AForge.Controls.dll" />
     <Content Include="dll\AForge.dll" />
     <Content Include="dll\AForge.Imaging.dll" />
