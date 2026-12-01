@@ -135,6 +135,7 @@
     <Compile Include="1.界面层\FrmHistory.Designer.cs">
       <DependentUpon>FrmHistory.cs</DependentUpon>
     </Compile>
+    <Compile Include="5.工具库\DataGridViewHelper.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="3.通信层\S7NetLib.cs" />
