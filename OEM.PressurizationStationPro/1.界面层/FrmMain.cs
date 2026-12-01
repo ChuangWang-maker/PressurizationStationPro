@@ -364,6 +364,12 @@ namespace OEM.PressurizationStationPro
                 this.lbl_User.Text = Program.CurrentUser.LoginName;
             }
         }
+
+        private void btn_History_Click(object sender, EventArgs e)
+        {
+            new FrmHistory().ShowDialog();
+        }
+
         private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
             camera?.StopCamera();
@@ -395,5 +401,7 @@ namespace OEM.PressurizationStationPro
         public static extern bool LockWorkStation();
 
         #endregion
+
+
     }
 }
