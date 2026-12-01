@@ -61,6 +61,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>dll\AForge.Video.FFMPEG.dll</HintPath>
     </Reference>
+    <Reference Include="MiniExcel">
+      <HintPath>dll\MiniExcel.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.SQLite">
