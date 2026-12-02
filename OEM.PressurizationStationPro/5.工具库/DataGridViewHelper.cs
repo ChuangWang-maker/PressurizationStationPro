@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OEM.PressurizationStationPro;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
@@ -65,7 +66,7 @@ namespace xbd.PressurizationStationPro
         private static bool FitToPageWidth = true; // True = Fits selected columns to page width ,  False = Print columns as showed    
         private static int HeaderHeight = 0;
 
-        /*public static void Print_DataGridView(DataGridView dgv1)
+        public static void Print_DataGridView(DataGridView dgv1)
         {
             PrintPreviewDialog ppvw;
             try
@@ -118,7 +119,7 @@ namespace xbd.PressurizationStationPro
             {
 
             }
-        }*/
+        }
 
         private static void PrintDoc_BeginPrint(object sender,
                     System.Drawing.Printing.PrintEventArgs e)

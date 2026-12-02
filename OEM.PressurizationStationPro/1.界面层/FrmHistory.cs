@@ -134,5 +134,10 @@ namespace OEM.PressurizationStationPro
                 }
             }
         }
+
+        private void btn_Print_Click(object sender, EventArgs e)
+        {
+            DataGridViewHelper.Print_DataGridView(this.dgv_Data);
+        }
     }
 }

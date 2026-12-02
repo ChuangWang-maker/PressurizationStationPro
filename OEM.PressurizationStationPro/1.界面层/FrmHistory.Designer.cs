@@ -92,6 +92,7 @@
             this.btn_Print.TabIndex = 5;
             this.btn_Print.Text = "打印记录";
             this.btn_Print.UseVisualStyleBackColor = true;
+            this.btn_Print.Click += new System.EventHandler(this.btn_Print_Click);
             // 
             // btn_Export
             // 
