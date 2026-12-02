@@ -22,7 +22,7 @@ namespace xbd.PressurizationStationPro
         {
             try
             {
-                //添加行号 
+                //添加行号
                 SolidBrush solidBrush = new SolidBrush(dgv.RowHeadersDefaultCellStyle.ForeColor);
                 string lineNo = (e.RowIndex + 1).ToString();
 
@@ -40,41 +40,47 @@ namespace xbd.PressurizationStationPro
             }
         }
 
-        private static StringFormat StrFormat;  // Holds content of a TextBox Cell to write by DrawString
-        private static StringFormat StrFormatComboBox; // Holds content of a Boolean Cell to write by DrawImage
-        private static Button CellButton;       // Holds the Contents of Button Cell
-        private static CheckBox CellCheckBox;   // Holds the Contents of CheckBox Cell 
-        private static ComboBox CellComboBox;   // Holds the Contents of ComboBox Cell
+        // ↓↓↓ 以下静态字段是整个打印过程的"状态仓库"，三个事件方法共享读写。
+        //     按用途分三组：画页材料（现成物品）/ 进度游标（进行到哪儿了）/ 用户选项（任务单）↓↓↓
 
-        private static int TotalWidth;          // Summation of Columns widths
-        private static int RowPos;              // Position of currently printing row 
-        private static bool NewPage;            // Indicates if a new page reached
-        private static int PageNo;              // Number of pages to print
-        private static ArrayList ColumnLefts = new ArrayList();  // Left Coordinate of Columns
-        private static ArrayList ColumnWidths = new ArrayList(); // Width of Columns
-        private static ArrayList ColumnTypes = new ArrayList();  // DataType of Columns
-        private static int CellHeight;          // Height of DataGrid Cell
-        private static int RowsPerPage;         // Number of Rows per Page
+        // ── 第一组：画页材料——打印要用的现成物品 ──
         private static System.Drawing.Printing.PrintDocument printDoc =
-                       new System.Drawing.Printing.PrintDocument();  // PrintDocumnet Object used for printing
+                       new System.Drawing.Printing.PrintDocument();  // 打印任务对象，预览和真打印都靠它
+        private static DataGridView dgv;        // 要打印的表格对象
+        private static StringFormat StrFormat;  // 文本类单元格的排版格式（DrawString 书写时用）
+        private static StringFormat StrFormatComboBox; // 组合框单元格的排版格式（不换行）
+        private static Button CellButton;       // 按钮列画图用的临时控件
+        private static CheckBox CellCheckBox;   // 复选框列画图用的临时控件
+        private static ComboBox CellComboBox;   // 组合框列画图用的临时控件
+        private static ArrayList ColumnLefts = new ArrayList();  // 每列的左边缘坐标
+        private static ArrayList ColumnWidths = new ArrayList(); // 每列的打印宽度
+        private static ArrayList ColumnTypes = new ArrayList();  // 每列的类型（决定单元格怎么画）
 
-        private static string PrintTitle = "";  // Header of pages
-        private static DataGridView dgv;        // Holds DataGridView Object to print its contents
-        private static List<string> SelectedColumns = new List<string>();   // The Columns Selected by user to print.
-        private static List<string> AvailableColumns = new List<string>();  // All Columns avaiable in DataGrid 
-        private static bool PrintAllRows = true;   // True = print all rows,  False = print selected rows    
-        private static bool FitToPageWidth = true; // True = Fits selected columns to page width ,  False = Print columns as showed    
-        private static int HeaderHeight = 0;
+        // ── 第二组：进度游标——打印进行到哪儿了（BeginPrint 归位，PrintPage 推进）──
+        private static int PageNo;              // 当前页码
+        private static bool NewPage;            // 是否刚开始新的一页（要先画表头）
+        private static int RowPos;              // 当前打印到第几行（行索引）
+        private static int TotalWidth;          // 要打印列的宽度总和（适宽比例的分母）
+        private static int RowsPerPage;         // 每页能放的行数
+        private static int CellHeight;          // 当前行的高度
+        private static int HeaderHeight = 0;    // 表头行的高度
+
+        // ── 第三组：用户选项——FrmPrint 窗体读回来的任务单 ──
+        private static List<string> AvailableColumns = new List<string>();  // 所有可勾选的列（候选清单，弹窗前收集）
+        private static string PrintTitle = "";  // 每页顶部的打印标题
+        private static List<string> SelectedColumns = new List<string>();   // 用户勾选要打印的列（存表头名）
+        private static bool PrintAllRows = true;   // true = 打印所有行，false = 只打印选中行
+        private static bool FitToPageWidth = true; // true = 列宽等比压缩以适配页宽，false = 按表格显示的列宽原样打印
 
         public static void Print_DataGridView(DataGridView dgv1)
         {
             PrintPreviewDialog ppvw;
             try
             {
-                // Getting DataGridView object to print
+                // 记下要打印的表格对象
                 dgv = dgv1;
 
-                // Getting all Coulmns Names in the DataGridView
+                // 收集表格里所有列的表头名
                 AvailableColumns.Clear();
                 foreach (DataGridViewColumn c in dgv.Columns)
                 {
@@ -82,10 +88,11 @@ namespace xbd.PressurizationStationPro
                     AvailableColumns.Add(c.HeaderText);
                 }
 
-                // Showing the PrintOption Form
+                // 弹出打印选项窗体
                 FrmPrint dlg = new FrmPrint(AvailableColumns);
                 if (dlg.ShowDialog() != DialogResult.OK) return;
 
+                // 把用户在窗体上选的选项读回来，存进静态字段
                 PrintTitle = dlg.PrintTitle;
                 PrintAllRows = dlg.PrintAllRows;
                 FitToPageWidth = dlg.FitToPageWidth;
@@ -96,7 +103,7 @@ namespace xbd.PressurizationStationPro
                 ppvw = new PrintPreviewDialog();
                 ppvw.Document = printDoc;
 
-                // Showing the Print Preview Page
+                // 挂上画页事件，显示打印预览窗口
                 printDoc.BeginPrint += new System.Drawing.Printing.PrintEventHandler(PrintDoc_BeginPrint);
                 printDoc.PrintPage += new System.Drawing.Printing.PrintPageEventHandler(PrintDoc_PrintPage);
                 if (ppvw.ShowDialog() != DialogResult.OK)
@@ -106,7 +113,7 @@ namespace xbd.PressurizationStationPro
                     return;
                 }
 
-                // Printing the Documnet
+                // 正式打印
                 printDoc.Print();
                 printDoc.BeginPrint -= new System.Drawing.Printing.PrintEventHandler(PrintDoc_BeginPrint);
                 printDoc.PrintPage -= new System.Drawing.Printing.PrintPageEventHandler(PrintDoc_PrintPage);
@@ -121,18 +128,19 @@ namespace xbd.PressurizationStationPro
             }
         }
 
+        // 开印前只执行一次：准备排版格式、清空并重算列信息、把分页状态归零
         private static void PrintDoc_BeginPrint(object sender,
                     System.Drawing.Printing.PrintEventArgs e)
         {
             try
             {
-                // Formatting the Content of Text Cell to print
+                // 设置文本类单元格的排版格式
                 StrFormat = new StringFormat();
                 StrFormat.Alignment = StringAlignment.Near;
                 StrFormat.LineAlignment = StringAlignment.Center;
                 StrFormat.Trimming = StringTrimming.EllipsisCharacter;
 
-                // Formatting the Content of Combo Cells to print
+                // 设置组合框单元格的排版格式（不换行）
                 StrFormatComboBox = new StringFormat();
                 StrFormatComboBox.LineAlignment = StringAlignment.Center;
                 StrFormatComboBox.FormatFlags = StringFormatFlags.NoWrap;
@@ -144,12 +152,12 @@ namespace xbd.PressurizationStationPro
                 CellHeight = 0;
                 RowsPerPage = 0;
 
-                // For various column types
+                // 为各种列类型准备画图用的临时控件
                 CellButton = new Button();
                 CellCheckBox = new CheckBox();
                 CellComboBox = new ComboBox();
 
-                // Calculating Total Widths
+                // 计算要打印列的宽度总和
                 TotalWidth = 0;
                 foreach (DataGridViewColumn GridCol in dgv.Columns)
                 {
@@ -167,6 +175,7 @@ namespace xbd.PressurizationStationPro
             }
         }
 
+        // 画一页的核心：.NET 每要一页就调用一次，画完设 e.HasMorePages 决定还有没有下一页
         private static void PrintDoc_PrintPage(object sender,
                     System.Drawing.Printing.PrintPageEventArgs e)
         {
@@ -176,16 +185,16 @@ namespace xbd.PressurizationStationPro
 
             try
             {
-                // Before starting first page, it saves Width & Height of Headers and CoulmnType
+                // 第一页开始前，先记录各列的位置、宽度和类型
                 if (PageNo == 1)
                 {
                     foreach (DataGridViewColumn GridCol in dgv.Columns)
                     {
                         if (!GridCol.Visible) continue;
-                        // Skip if the current column not selected
+                        // 用户没勾选的列直接跳过
                         if (!SelectedColumns.Contains(GridCol.HeaderText)) continue;
 
-                        // Detemining whether the columns are fitted to page or not.
+                        // 根据选项决定列宽：是否等比压缩以适配页宽
                         if (FitToPageWidth)
                             tmpWidth = (int)(Math.Floor((double)((double)GridCol.Width /
                                        (double)TotalWidth * (double)TotalWidth *
@@ -196,7 +205,7 @@ namespace xbd.PressurizationStationPro
                         HeaderHeight = (int)(e.Graphics.MeasureString(GridCol.HeaderText,
                                     GridCol.InheritedStyle.Font, tmpWidth).Height) + 11;
 
-                        // Save width & height of headres and ColumnType
+                        // 保存本列的左位置、宽度和类型
                         ColumnLefts.Add(tmpLeft);
                         ColumnWidths.Add(tmpWidth);
                         ColumnTypes.Add(GridCol.GetType());
@@ -204,7 +213,7 @@ namespace xbd.PressurizationStationPro
                     }
                 }
 
-                // Printing Current Page, Row by Row
+                // 一行一行地打印当前页
                 while (RowPos <= dgv.Rows.Count - 1)
                 {
                     DataGridViewRow GridRow = dgv.Rows[RowPos];
@@ -216,6 +225,7 @@ namespace xbd.PressurizationStationPro
 
                     CellHeight = GridRow.Height;
 
+                    // 剩下的空间放不下这一行了：先画页脚，然后让 .NET 再给一页
                     if (tmpTop + CellHeight >= e.MarginBounds.Height + e.MarginBounds.Top)
                     {
                         DrawFooter(e, RowsPerPage);
@@ -228,7 +238,7 @@ namespace xbd.PressurizationStationPro
                     {
                         if (NewPage)
                         {
-                            // Draw Header
+                            // 画页眉：标题和打印时间
                             e.Graphics.DrawString(PrintTitle, new Font(dgv.Font, FontStyle.Bold),
                                     Brushes.Black, e.MarginBounds.Left, e.MarginBounds.Top -
                             e.Graphics.MeasureString(PrintTitle, new Font(dgv.Font,
@@ -243,7 +253,7 @@ namespace xbd.PressurizationStationPro
                                     e.Graphics.MeasureString(PrintTitle, new Font(new Font(dgv.Font,
                                     FontStyle.Bold), FontStyle.Bold), e.MarginBounds.Width).Height - 13);
 
-                            // Draw Columns
+                            // 画表头行（各列标题）
                             tmpTop = e.MarginBounds.Top;
                             i = 0;
                             foreach (DataGridViewColumn GridCol in dgv.Columns)
@@ -270,7 +280,7 @@ namespace xbd.PressurizationStationPro
                             tmpTop += HeaderHeight;
                         }
 
-                        // Draw Columns Contents
+                        // 画这一行各单元格的内容
                         i = 0;
                         foreach (DataGridViewCell Cel in GridRow.Cells)
                         {
@@ -278,7 +288,7 @@ namespace xbd.PressurizationStationPro
                             if (!SelectedColumns.Contains(Cel.OwningColumn.HeaderText))
                                 continue;
 
-                            // For the TextBox Column
+                            // 文本列（含链接列）：直接写字符串
                             if (((Type)ColumnTypes[i]).Name == "DataGridViewTextBoxColumn" ||
                                 ((Type)ColumnTypes[i]).Name == "DataGridViewLinkColumn")
                             {
@@ -287,7 +297,7 @@ namespace xbd.PressurizationStationPro
                                         new RectangleF((int)ColumnLefts[i], (float)tmpTop,
                                         (int)ColumnWidths[i], (float)CellHeight), StrFormat);
                             }
-                            // For the Button Column
+                            // 按钮列：把控件画成图片再贴到页面上
                             else if (((Type)ColumnTypes[i]).Name == "DataGridViewButtonColumn")
                             {
                                 CellButton.Text = Cel.Value.ToString();
@@ -297,7 +307,7 @@ namespace xbd.PressurizationStationPro
                                         bmp.Width, bmp.Height));
                                 e.Graphics.DrawImage(bmp, new Point((int)ColumnLefts[i], tmpTop));
                             }
-                            // For the CheckBox Column
+                            // 复选框列：按勾选状态画成图片再贴上
                             else if (((Type)ColumnTypes[i]).Name == "DataGridViewCheckBoxColumn")
                             {
                                 CellCheckBox.Size = new Size(14, 14);
@@ -312,7 +322,7 @@ namespace xbd.PressurizationStationPro
                                         CellCheckBox.Width, CellCheckBox.Height));
                                 e.Graphics.DrawImage(bmp, new Point((int)ColumnLefts[i], tmpTop));
                             }
-                            // For the ComboBox Column
+                            // 组合框列：控件画成图片，再叠加文字
                             else if (((Type)ColumnTypes[i]).Name == "DataGridViewComboBoxColumn")
                             {
                                 CellComboBox.Size = new Size((int)ColumnWidths[i], CellHeight);
@@ -325,7 +335,7 @@ namespace xbd.PressurizationStationPro
                                         new RectangleF((int)ColumnLefts[i] + 1, tmpTop, (int)ColumnWidths[i]
                                         - 16, CellHeight), StrFormatComboBox);
                             }
-                            // For the Image Column
+                            // 图片列：把图片居中画出
                             else if (((Type)ColumnTypes[i]).Name == "DataGridViewImageColumn")
                             {
                                 Rectangle CelSize = new Rectangle((int)ColumnLefts[i],
@@ -338,7 +348,7 @@ namespace xbd.PressurizationStationPro
 
                             }
 
-                            // Drawing Cells Borders 
+                            // 画单元格边框
                             e.Graphics.DrawRectangle(Pens.Black, new Rectangle((int)ColumnLefts[i],
                                     tmpTop, (int)ColumnWidths[i], CellHeight));
 
@@ -349,13 +359,13 @@ namespace xbd.PressurizationStationPro
                     }
 
                     RowPos++;
-                    // For the first page it calculates Rows per Page
+                    // 第一页时顺便统计每页能放多少行
                     if (PageNo == 1) RowsPerPage++;
                 }
 
                 if (RowsPerPage == 0) return;
 
-                // Write Footer (Page Number)
+                // 画页脚（页码）
                 DrawFooter(e, RowsPerPage);
 
                 e.HasMorePages = false;
@@ -371,18 +381,18 @@ namespace xbd.PressurizationStationPro
         {
             double cnt = 0;
 
-            // Detemining rows number to print
+            // 算出本次打印的总行数
             if (PrintAllRows)
             {
                 if (dgv.Rows[dgv.Rows.Count - 1].IsNewRow)
-                    cnt = dgv.Rows.Count - 2; // When the DataGridView doesn't allow adding rows
+                    cnt = dgv.Rows.Count - 2; // 表格不允许追加行的情况
                 else
-                    cnt = dgv.Rows.Count - 1; // When the DataGridView allows adding rows
+                    cnt = dgv.Rows.Count - 1; // 表格允许追加行的情况
             }
             else
                 cnt = dgv.SelectedRows.Count;
 
-            // Writing the Page Number on the Bottom of Page
+            // 在页面底部居中写页码
             string PageNum = " 第 " + PageNo.ToString()
                            + " 页，共 " + Math.Ceiling((double)(cnt / RowsPerPage)).ToString()
                            + " 页";
