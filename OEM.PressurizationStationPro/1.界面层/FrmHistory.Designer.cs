@@ -75,10 +75,10 @@
             this.MainPanel.Controls.Add(this.dgv_Data);
             this.MainPanel.Controls.Add(this.TopPanel);
             this.MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MainPanel.Location = new System.Drawing.Point(0, 0);
+            this.MainPanel.Location = new System.Drawing.Point(1, 1);
             this.MainPanel.Name = "MainPanel";
             this.MainPanel.Padding = new System.Windows.Forms.Padding(1);
-            this.MainPanel.Size = new System.Drawing.Size(1145, 621);
+            this.MainPanel.Size = new System.Drawing.Size(1143, 619);
             this.MainPanel.TabIndex = 0;
             // 
             // btn_Print
@@ -127,7 +127,7 @@
             this.dtp_End.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_End.Location = new System.Drawing.Point(444, 60);
             this.dtp_End.Name = "dtp_End";
-            this.dtp_End.Size = new System.Drawing.Size(237, 45);
+            this.dtp_End.Size = new System.Drawing.Size(237, 33);
             this.dtp_End.TabIndex = 4;
             // 
             // label3
@@ -137,7 +137,7 @@
             this.label3.ForeColor = System.Drawing.Color.White;
             this.label3.Location = new System.Drawing.Point(360, 64);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(114, 32);
+            this.label3.Size = new System.Drawing.Size(78, 23);
             this.label3.TabIndex = 3;
             this.label3.Text = "开始时间";
             // 
@@ -148,7 +148,7 @@
             this.dtp_Start.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtp_Start.Location = new System.Drawing.Point(96, 60);
             this.dtp_Start.Name = "dtp_Start";
-            this.dtp_Start.Size = new System.Drawing.Size(237, 45);
+            this.dtp_Start.Size = new System.Drawing.Size(237, 33);
             this.dtp_Start.TabIndex = 4;
             // 
             // label2
@@ -158,7 +158,7 @@
             this.label2.ForeColor = System.Drawing.Color.White;
             this.label2.Location = new System.Drawing.Point(12, 64);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(114, 32);
+            this.label2.Size = new System.Drawing.Size(78, 23);
             this.label2.TabIndex = 3;
             this.label2.Text = "开始时间";
             // 
@@ -340,7 +340,7 @@
             this.TopPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.TopPanel.Location = new System.Drawing.Point(1, 1);
             this.TopPanel.Name = "TopPanel";
-            this.TopPanel.Size = new System.Drawing.Size(1143, 46);
+            this.TopPanel.Size = new System.Drawing.Size(1141, 46);
             this.TopPanel.TabIndex = 1;
             this.TopPanel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
             this.TopPanel.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
@@ -350,7 +350,7 @@
             this.lbl_Exit.Dock = System.Windows.Forms.DockStyle.Right;
             this.lbl_Exit.Font = new System.Drawing.Font("微软雅黑", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lbl_Exit.ForeColor = System.Drawing.Color.White;
-            this.lbl_Exit.Location = new System.Drawing.Point(1098, 0);
+            this.lbl_Exit.Location = new System.Drawing.Point(1096, 0);
             this.lbl_Exit.Name = "lbl_Exit";
             this.lbl_Exit.Size = new System.Drawing.Size(45, 45);
             this.lbl_Exit.TabIndex = 2;
@@ -365,7 +365,7 @@
             this.lbl_Title.ForeColor = System.Drawing.Color.White;
             this.lbl_Title.Location = new System.Drawing.Point(42, 13);
             this.lbl_Title.Name = "lbl_Title";
-            this.lbl_Title.Size = new System.Drawing.Size(133, 39);
+            this.lbl_Title.Size = new System.Drawing.Size(88, 26);
             this.lbl_Title.TabIndex = 1;
             this.lbl_Title.Text = "数据记录";
             this.lbl_Title.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
@@ -389,12 +389,12 @@
             this.label1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.label1.Location = new System.Drawing.Point(0, 45);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1143, 1);
+            this.label1.Size = new System.Drawing.Size(1141, 1);
             this.label1.TabIndex = 1;
             // 
             // FrmHistory
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
             this.ClientSize = new System.Drawing.Size(1145, 621);
@@ -404,6 +404,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "FrmHistory";
+            this.Padding = new System.Windows.Forms.Padding(1);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmHistory";
             this.MainPanel.ResumeLayout(false);
