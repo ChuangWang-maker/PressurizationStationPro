@@ -400,8 +400,12 @@ namespace OEM.PressurizationStationPro
         [DllImport("user32")]
         public static extern bool LockWorkStation();
 
+
         #endregion
 
-
+        private void btn_Report_Click(object sender, EventArgs e)
+        {
+            new FrmReport().ShowDialog();
+        }
     }
 }
