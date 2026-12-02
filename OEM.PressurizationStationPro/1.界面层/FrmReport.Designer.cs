@@ -54,9 +54,12 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.MainPanel = new System.Windows.Forms.Panel();
+            this.rdb_Avg = new System.Windows.Forms.RadioButton();
+            this.rdb_Min = new System.Windows.Forms.RadioButton();
+            this.rdb_Max = new System.Windows.Forms.RadioButton();
+            this.cmb_ReportType = new System.Windows.Forms.ComboBox();
             this.dgv_Data = new System.Windows.Forms.DataGridView();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cmb_ReportType = new System.Windows.Forms.ComboBox();
             this.TopPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.MainPanel.SuspendLayout();
@@ -68,31 +71,34 @@
             this.lbl_Exit.Dock = System.Windows.Forms.DockStyle.Right;
             this.lbl_Exit.Font = new System.Drawing.Font("微软雅黑", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lbl_Exit.ForeColor = System.Drawing.Color.White;
-            this.lbl_Exit.Location = new System.Drawing.Point(1109, 0);
+            this.lbl_Exit.Location = new System.Drawing.Point(1106, 1);
             this.lbl_Exit.Name = "lbl_Exit";
-            this.lbl_Exit.Size = new System.Drawing.Size(45, 45);
+            this.lbl_Exit.Size = new System.Drawing.Size(45, 43);
             this.lbl_Exit.TabIndex = 2;
             this.lbl_Exit.Text = "X";
             this.lbl_Exit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Exit.Click += new System.EventHandler(this.lbl_Exit_Click);
             // 
             // lbl_Title
             // 
             this.lbl_Title.AutoSize = true;
             this.lbl_Title.Font = new System.Drawing.Font("微软雅黑", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lbl_Title.ForeColor = System.Drawing.Color.White;
-            this.lbl_Title.Location = new System.Drawing.Point(42, 13);
+            this.lbl_Title.Location = new System.Drawing.Point(43, 14);
             this.lbl_Title.Name = "lbl_Title";
             this.lbl_Title.Size = new System.Drawing.Size(88, 26);
             this.lbl_Title.TabIndex = 1;
             this.lbl_Title.Text = "数据报表";
+            this.lbl_Title.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.lbl_Title.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // label1
             // 
             this.label1.BackColor = System.Drawing.Color.White;
             this.label1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.label1.Location = new System.Drawing.Point(0, 45);
+            this.label1.Location = new System.Drawing.Point(1, 44);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1154, 1);
+            this.label1.Size = new System.Drawing.Size(1150, 1);
             this.label1.TabIndex = 1;
             // 
             // TopPanel
@@ -105,8 +111,11 @@
             this.TopPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.TopPanel.Location = new System.Drawing.Point(1, 1);
             this.TopPanel.Name = "TopPanel";
-            this.TopPanel.Size = new System.Drawing.Size(1154, 46);
+            this.TopPanel.Padding = new System.Windows.Forms.Padding(1);
+            this.TopPanel.Size = new System.Drawing.Size(1152, 46);
             this.TopPanel.TabIndex = 1;
+            this.TopPanel.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.TopPanel.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // pictureBox1
             // 
@@ -117,6 +126,8 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 1;
             this.pictureBox1.TabStop = false;
+            this.pictureBox1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
+            this.pictureBox1.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // Column11
             // 
@@ -223,7 +234,7 @@
             this.btn_Print.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Yellow;
             this.btn_Print.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Print.Font = new System.Drawing.Font("微软雅黑", 12.5F);
-            this.btn_Print.Location = new System.Drawing.Point(1019, 61);
+            this.btn_Print.Location = new System.Drawing.Point(1048, 61);
             this.btn_Print.Name = "btn_Print";
             this.btn_Print.Size = new System.Drawing.Size(100, 39);
             this.btn_Print.TabIndex = 5;
@@ -235,7 +246,7 @@
             this.btn_Export.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Green;
             this.btn_Export.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Export.Font = new System.Drawing.Font("微软雅黑", 12.5F);
-            this.btn_Export.Location = new System.Drawing.Point(869, 61);
+            this.btn_Export.Location = new System.Drawing.Point(942, 61);
             this.btn_Export.Name = "btn_Export";
             this.btn_Export.Size = new System.Drawing.Size(100, 39);
             this.btn_Export.TabIndex = 5;
@@ -247,7 +258,7 @@
             this.btn_Query.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Pink;
             this.btn_Query.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Query.Font = new System.Drawing.Font("微软雅黑", 12.5F);
-            this.btn_Query.Location = new System.Drawing.Point(719, 61);
+            this.btn_Query.Location = new System.Drawing.Point(826, 61);
             this.btn_Query.Name = "btn_Query";
             this.btn_Query.Size = new System.Drawing.Size(100, 39);
             this.btn_Query.TabIndex = 5;
@@ -259,7 +270,7 @@
             this.dtp_ReportTime.CustomFormat = "yyyy-MM-dd HH:mm:ss";
             this.dtp_ReportTime.Font = new System.Drawing.Font("微软雅黑", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.dtp_ReportTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtp_ReportTime.Location = new System.Drawing.Point(304, 60);
+            this.dtp_ReportTime.Location = new System.Drawing.Point(296, 60);
             this.dtp_ReportTime.Name = "dtp_ReportTime";
             this.dtp_ReportTime.Size = new System.Drawing.Size(237, 33);
             this.dtp_ReportTime.TabIndex = 4;
@@ -269,7 +280,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("微软雅黑", 12.25F);
             this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(220, 64);
+            this.label3.Location = new System.Drawing.Point(212, 64);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(78, 23);
             this.label3.TabIndex = 3;
@@ -280,7 +291,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("微软雅黑", 12.25F);
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(12, 64);
+            this.label2.Location = new System.Drawing.Point(9, 64);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(78, 23);
             this.label2.TabIndex = 3;
@@ -289,6 +300,9 @@
             // MainPanel
             // 
             this.MainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
+            this.MainPanel.Controls.Add(this.rdb_Avg);
+            this.MainPanel.Controls.Add(this.rdb_Min);
+            this.MainPanel.Controls.Add(this.rdb_Max);
             this.MainPanel.Controls.Add(this.cmb_ReportType);
             this.MainPanel.Controls.Add(this.btn_Print);
             this.MainPanel.Controls.Add(this.btn_Export);
@@ -299,11 +313,57 @@
             this.MainPanel.Controls.Add(this.dgv_Data);
             this.MainPanel.Controls.Add(this.TopPanel);
             this.MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MainPanel.Location = new System.Drawing.Point(0, 0);
+            this.MainPanel.Location = new System.Drawing.Point(1, 1);
             this.MainPanel.Name = "MainPanel";
             this.MainPanel.Padding = new System.Windows.Forms.Padding(1);
-            this.MainPanel.Size = new System.Drawing.Size(1156, 616);
+            this.MainPanel.Size = new System.Drawing.Size(1154, 614);
             this.MainPanel.TabIndex = 1;
+            // 
+            // rdb_Avg
+            // 
+            this.rdb_Avg.AutoSize = true;
+            this.rdb_Avg.Font = new System.Drawing.Font("微软雅黑", 12.5F);
+            this.rdb_Avg.ForeColor = System.Drawing.Color.White;
+            this.rdb_Avg.Location = new System.Drawing.Point(730, 65);
+            this.rdb_Avg.Name = "rdb_Avg";
+            this.rdb_Avg.Size = new System.Drawing.Size(79, 27);
+            this.rdb_Avg.TabIndex = 7;
+            this.rdb_Avg.Text = "平均值";
+            this.rdb_Avg.UseVisualStyleBackColor = true;
+            // 
+            // rdb_Min
+            // 
+            this.rdb_Min.AutoSize = true;
+            this.rdb_Min.Font = new System.Drawing.Font("微软雅黑", 12.5F);
+            this.rdb_Min.ForeColor = System.Drawing.Color.White;
+            this.rdb_Min.Location = new System.Drawing.Point(637, 65);
+            this.rdb_Min.Name = "rdb_Min";
+            this.rdb_Min.Size = new System.Drawing.Size(79, 27);
+            this.rdb_Min.TabIndex = 7;
+            this.rdb_Min.Text = "最小值";
+            this.rdb_Min.UseVisualStyleBackColor = true;
+            // 
+            // rdb_Max
+            // 
+            this.rdb_Max.AutoSize = true;
+            this.rdb_Max.Checked = true;
+            this.rdb_Max.Font = new System.Drawing.Font("微软雅黑", 12.5F);
+            this.rdb_Max.ForeColor = System.Drawing.Color.White;
+            this.rdb_Max.Location = new System.Drawing.Point(544, 65);
+            this.rdb_Max.Name = "rdb_Max";
+            this.rdb_Max.Size = new System.Drawing.Size(79, 27);
+            this.rdb_Max.TabIndex = 7;
+            this.rdb_Max.TabStop = true;
+            this.rdb_Max.Text = "最大值";
+            this.rdb_Max.UseVisualStyleBackColor = true;
+            // 
+            // cmb_ReportType
+            // 
+            this.cmb_ReportType.FormattingEnabled = true;
+            this.cmb_ReportType.Location = new System.Drawing.Point(93, 64);
+            this.cmb_ReportType.Name = "cmb_ReportType";
+            this.cmb_ReportType.Size = new System.Drawing.Size(106, 28);
+            this.cmb_ReportType.TabIndex = 6;
             // 
             // dgv_Data
             // 
@@ -373,14 +433,6 @@
             this.Column3.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.Column3.Width = 80;
             // 
-            // cmb_ReportType
-            // 
-            this.cmb_ReportType.FormattingEnabled = true;
-            this.cmb_ReportType.Location = new System.Drawing.Point(96, 64);
-            this.cmb_ReportType.Name = "cmb_ReportType";
-            this.cmb_ReportType.Size = new System.Drawing.Size(106, 28);
-            this.cmb_ReportType.TabIndex = 6;
-            // 
             // FrmReport
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -392,6 +444,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "FrmReport";
+            this.Padding = new System.Windows.Forms.Padding(1);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "数据报表";
             this.TopPanel.ResumeLayout(false);
@@ -431,5 +484,8 @@
         private System.Windows.Forms.DataGridView dgv_Data;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.ComboBox cmb_ReportType;
+        private System.Windows.Forms.RadioButton rdb_Max;
+        private System.Windows.Forms.RadioButton rdb_Avg;
+        private System.Windows.Forms.RadioButton rdb_Min;
     }
 }
