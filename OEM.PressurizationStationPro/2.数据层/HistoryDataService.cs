@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SQLite;
 using System.Linq;
 using System.Text;
@@ -88,6 +89,45 @@ namespace OEM.PressurizationStationPro
             catch (Exception ex)
             {
                 return OperateResult.CreateFailResult<List<HistoryData>>(ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// 单个区间查询的方法
+        /// </summary>
+        /// <param name="start">开始时间</param>
+        /// <param name="end">结束时间</param>
+        /// <param name="condition">查询内容和条件</param>
+        /// <param name="datatableName">数据表名称</param>
+        /// <returns>带操作结果DataTable</returns>
+        public OperateResult<DataTable> GetReportDataByCondition(string start, string end, List<string> condition, string datatableName)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+            stringBuilder.Append("Select ");
+            stringBuilder.Append(string.Join(",", condition));
+            stringBuilder.Append(" from HistoryData where InsertTime between @Start and @End");
+
+            SQLiteParameter[] parameters = new SQLiteParameter[]
+            {
+                new SQLiteParameter("@Start", start),
+                new SQLiteParameter("@End",end),
+            };
+            try
+            {
+                DataSet dataSet = SQLiteHelper.GetDataSet(stringBuilder.ToString(), parameters, datatableName);
+
+                if (dataSet.Tables.Count > 0)
+                {
+                    return OperateResult.CreateSuccessResult(dataSet.Tables[0]);
+                }
+                else
+                {
+                    return OperateResult.CreateFailResult<DataTable>("DataTable数量为0");
+                }
+            }
+            catch (Exception ex)
+            {
+                return OperateResult.CreateFailResult<DataTable>(ex.Message);
             }
         }
     }
