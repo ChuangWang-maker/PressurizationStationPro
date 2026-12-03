@@ -300,7 +300,17 @@ namespace OEM.PressurizationStationPro
         {
             if (Program.CurrentUser != null)
             {
-                dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
+                if (dataService.IsConnected)
+                {
+                    if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+                    {
+                        dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
+                    }
+                }
+                else
+                {
+                    new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
+                }
             }
             else
             {
@@ -312,7 +322,17 @@ namespace OEM.PressurizationStationPro
         {
             if (Program.CurrentUser != null)
             {
-                dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
+                if (dataService.IsConnected)
+                {
+                    if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+                    {
+                        dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
+                    }
+                }
+                else
+                {
+                    new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
+                }
             }
             else
             {
@@ -324,11 +344,21 @@ namespace OEM.PressurizationStationPro
         {
             if (Program.CurrentUser != null)
             {
-                if (dataService.InPump1Control(this.toggle_Pump1.Checked) == false)
+                if (dataService.IsConnected)
+                {
+                    if (dataService.InPump1Control(this.toggle_Pump1.Checked) == false)
+                    {
+                        this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
+                        this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
+                        this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                    }
+                }
+                else
                 {
                     this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
                     this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
                     this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                    new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
                 }
             }
             else
@@ -344,11 +374,21 @@ namespace OEM.PressurizationStationPro
         {
             if (Program.CurrentUser != null)
             {
-                if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+                if (dataService.IsConnected)
+                {
+                    if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+                    {
+                        this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
+                        this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
+                        this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                    }
+                }
+                else
                 {
                     this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
                     this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
                     this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                    new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
                 }
             }
             else
@@ -373,7 +413,17 @@ namespace OEM.PressurizationStationPro
         {
             if (Program.CurrentUser != null)
             {
-                dataService.SysReset();
+                if (dataService.IsConnected)
+                {
+                    if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+                    {
+                        dataService.SysReset();
+                    }
+                }
+                else
+                {
+                    new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
+                }
             }
             else
             {
