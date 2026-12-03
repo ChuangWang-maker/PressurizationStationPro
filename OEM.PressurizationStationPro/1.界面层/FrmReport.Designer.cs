@@ -240,6 +240,7 @@
             this.btn_Print.TabIndex = 5;
             this.btn_Print.Text = "打印记录";
             this.btn_Print.UseVisualStyleBackColor = true;
+            this.btn_Print.Click += new System.EventHandler(this.btn_Print_Click);
             // 
             // btn_Export
             // 
@@ -252,6 +253,7 @@
             this.btn_Export.TabIndex = 5;
             this.btn_Export.Text = "导出记录";
             this.btn_Export.UseVisualStyleBackColor = true;
+            this.btn_Export.Click += new System.EventHandler(this.btn_Export_Click);
             // 
             // btn_Query
             // 
@@ -264,6 +266,7 @@
             this.btn_Query.TabIndex = 5;
             this.btn_Query.Text = "查询记录";
             this.btn_Query.UseVisualStyleBackColor = true;
+            this.btn_Query.Click += new System.EventHandler(this.btn_Query_Click);
             // 
             // dtp_ReportTime
             // 
@@ -364,6 +367,7 @@
             this.cmb_ReportType.Name = "cmb_ReportType";
             this.cmb_ReportType.Size = new System.Drawing.Size(106, 28);
             this.cmb_ReportType.TabIndex = 6;
+            this.cmb_ReportType.SelectedIndexChanged += new System.EventHandler(this.cmb_ReportType_SelectedIndexChanged);
             // 
             // dgv_Data
             // 
@@ -422,6 +426,7 @@
             this.dgv_Data.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgv_Data.Size = new System.Drawing.Size(1121, 497);
             this.dgv_Data.TabIndex = 2;
+            this.dgv_Data.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgv_Data_RowPostPaint);
             // 
             // Column3
             // 
