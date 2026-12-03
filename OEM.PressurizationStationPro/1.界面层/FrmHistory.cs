@@ -118,8 +118,8 @@ namespace OEM.PressurizationStationPro
             saveFileDialog.Filter = "Excel文件(*.xlsx)|*.xlsx|CSV文件(*.csv)|*.csv";
             saveFileDialog.FilterIndex = 1;
             saveFileDialog.RestoreDirectory = true;
-            saveFileDialog.FileName = "数据记录_" + this.dtp_Start.Value.ToString("yyyyMMddHHmmss") + "_" 
-                + this.dtp_End.Value.ToString("yyyyMMddHHmmss");
+            saveFileDialog.FileName = "数据记录_" + this.dtp_Start.Value.ToString("yyyy-MM-dd HH-mm-ss") + "_" 
+                + this.dtp_End.Value.ToString("yyyy-MM-dd HH-mm-ss");
 
             if (saveFileDialog.ShowDialog() == DialogResult.OK)
             {
