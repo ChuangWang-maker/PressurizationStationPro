@@ -70,5 +70,67 @@ namespace OEM.PressurizationStationPro
             return sysAdmin;
         }
 
+        /// <summary>
+        /// 添加用户
+        /// </summary>
+        /// <param name="sysAdmin"></param>
+        /// <returns></returns>
+        public bool AddSysAdmin(SysAdmin sysAdmin)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+
+            stringBuilder.Append("Insert into SysAdmin(LoginName,LoginPwd,RoleName) ");
+            stringBuilder.Append("values(@LoginName,@LoginPwd,@RoleName)");
+
+            SQLiteParameter[] parameters = new SQLiteParameter[]
+            {
+                new SQLiteParameter("@LoginName",sysAdmin.LoginName),
+                new SQLiteParameter("@LoginPwd",sysAdmin.LoginPwd),
+                new SQLiteParameter("@RoleName",sysAdmin.RoleName.ToString()),
+            };
+
+            return SQLiteHelper.ExecuteNonQuery(stringBuilder.ToString(), parameters) == 1;
+        }
+
+        /// <summary>
+        /// 修改用户，根据LoginId修改
+        /// </summary>
+        /// <param name="sysAdmin"></param>
+        /// <returns></returns>
+        public bool ModifySysAdmin(SysAdmin sysAdmin)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+            stringBuilder.Append("Update SysAdmin set " +
+                "LoginName=@LoginName,LoginPwd=@LoginPwd,RoleName=@RoleName");
+            stringBuilder.Append(" where LoginId=@LoginId");
+
+            SQLiteParameter[] parameters = new SQLiteParameter[]
+            {
+                new SQLiteParameter("@LoginId",sysAdmin.LoginId),
+                new SQLiteParameter("@LoginName",sysAdmin.LoginName),
+                new SQLiteParameter("@LoginPwd",sysAdmin.LoginPwd),
+                new SQLiteParameter("@RoleName",sysAdmin.RoleName.ToString()),
+            };
+
+            return SQLiteHelper.ExecuteNonQuery(stringBuilder.ToString(), parameters) == 1;
+        }
+
+        /// <summary>
+        /// 删除用户，根据LoginId
+        /// </summary>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        public bool DeleteSysAdmin(int loginId)
+        {
+            string sql = "Delete from SysAdmin where LoginId=@LoginId";
+
+            SQLiteParameter[] parameters = new SQLiteParameter[]
+            {
+                new SQLiteParameter("@LoginId",loginId),
+            };
+
+            return SQLiteHelper.ExecuteNonQuery(sql, parameters) == 1;
+        }
+
     }
 }
