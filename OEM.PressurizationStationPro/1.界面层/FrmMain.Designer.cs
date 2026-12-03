@@ -185,16 +185,16 @@
             // 
             // lbl_User
             // 
-            this.lbl_User.AutoSize = true;
             this.lbl_User.BackColor = System.Drawing.Color.Transparent;
             this.lbl_User.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lbl_User.ForeColor = System.Drawing.Color.White;
-            this.lbl_User.Location = new System.Drawing.Point(108, 54);
+            this.lbl_User.Location = new System.Drawing.Point(106, 52);
             this.lbl_User.Name = "lbl_User";
-            this.lbl_User.Size = new System.Drawing.Size(47, 20);
+            this.lbl_User.Size = new System.Drawing.Size(103, 24);
             this.lbl_User.TabIndex = 0;
-            this.lbl_User.Text = "Guest";
-            this.lbl_User.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_User.Text = "未登录";
+            this.lbl_User.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_User.Click += new System.EventHandler(this.lbl_User_Click);
             // 
             // label2
             // 

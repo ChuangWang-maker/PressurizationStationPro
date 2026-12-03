@@ -289,6 +289,7 @@ namespace OEM.PressurizationStationPro
                     {
                         Program.CurrentUser = null;
                         this.btn_UserLogin.Text = "用户登录";
+                        this.lbl_User.Text = "未登录";
                     }
                 }
             }
@@ -297,31 +298,65 @@ namespace OEM.PressurizationStationPro
         #region 按键事件绑定
         private void btn_Pump1_Click(object sender, EventArgs e)
         {
-            dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
+            if (Program.CurrentUser != null)
+            {
+                dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
+            }
+            else
+            {
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
+            }
         }
 
         private void btn_Pump2_Click(object sender, EventArgs e)
         {
-            dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
+            if (Program.CurrentUser != null)
+            {
+                dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
+            }
+            else
+            {
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
+            }
         }
 
         private void toggle_Pump1_CheckedChanged(object sender, EventArgs e)
         {
-            if (dataService.InPump1Control(this.toggle_Pump1.Checked) == false)
+            if (Program.CurrentUser != null)
+            {
+                if (dataService.InPump1Control(this.toggle_Pump1.Checked) == false)
+                {
+                    this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
+                    this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
+                    this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                }
+            }
+            else
             {
                 this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
                 this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
                 this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
             }
         }
 
         private void toggle_Pump2_CheckedChanged(object sender, EventArgs e)
         {
-            if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+            if (Program.CurrentUser != null)
+            {
+                if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
+                {
+                    this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
+                    this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
+                    this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                }
+            }
+            else
             {
                 this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
                 this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
                 this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
             }
         }
 
@@ -336,17 +371,31 @@ namespace OEM.PressurizationStationPro
 
         private void btn_SysReset_Click(object sender, EventArgs e)
         {
-            dataService.SysReset();
+            if (Program.CurrentUser != null)
+            {
+                dataService.SysReset();
+            }
+            else
+            {
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
+            }
         }
 
         private void btn_ParamSet_Click(object sender, EventArgs e)
         {
-            int cameraIndex = this.sysInfo.CameraIndex;
-            new FrmParamSet(this.sysInfo, this.infoService, this.sysInfoPath).ShowDialog();
-            if (this.sysInfo.CameraIndex != cameraIndex)
+            if (Program.CurrentUser != null && Program.CurrentUser.RoleName != RoleName.操作员)
             {
-                this.camera.CameraIndex = this.sysInfo.CameraIndex;
-                this.camera.StartCamera();
+                int cameraIndex = this.sysInfo.CameraIndex;
+                new FrmParamSet(this.sysInfo, this.infoService, this.sysInfoPath).ShowDialog();
+                if (this.sysInfo.CameraIndex != cameraIndex)
+                {
+                    this.camera.CameraIndex = this.sysInfo.CameraIndex;
+                    this.camera.StartCamera();
+                }
+            }
+            else
+            {
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
             }
         }
 
@@ -373,20 +422,42 @@ namespace OEM.PressurizationStationPro
             else
             {
                 //加个用户权限判断
-                FrmUserManage frmUserManage = new FrmUserManage();
-                frmUserManage.ShowDialog();
+                if (Program.CurrentUser != null && Program.CurrentUser.RoleName == RoleName.管理员)
+                {
+                    FrmUserManage frmUserManage = new FrmUserManage();
+                    frmUserManage.ShowDialog();
+                }
+                else
+                {
+                    new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
+                }
             }
         }
 
         private void btn_History_Click(object sender, EventArgs e)
         {
-            new FrmHistory().ShowDialog();
+            if (Program.CurrentUser != null)
+            {
+                new FrmHistory().ShowDialog();
+            }
+            else
+            {
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
+            }
         }
 
         private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            camera?.StopCamera();
-            cts?.Cancel();
+            if (new FrmMsgWithAck("是否确定要退出系统？ ", "退出系统").ShowDialog() == DialogResult.OK)
+            {
+                camera?.StopCamera();
+                updateTimer.Stop();
+                cts?.Cancel();
+            }
+            else
+            {
+                e.Cancel = true;
+            }
         }
         #endregion
 
@@ -418,7 +489,24 @@ namespace OEM.PressurizationStationPro
 
         private void btn_Report_Click(object sender, EventArgs e)
         {
-            new FrmReport().ShowDialog();
+            if (Program.CurrentUser != null)
+            {
+                new FrmReport().ShowDialog();
+            }
+            else
+            {
+                new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
+            }
+        }
+
+        private void lbl_User_Click(object sender, EventArgs e)
+        {
+            if (new FrmMsgWithAck("是否确认要注销登录?", "注销用户").ShowDialog() == DialogResult.OK)
+            {
+                Program.CurrentUser = null;
+                this.btn_UserLogin.Text = "用户登录";
+                this.lbl_User.Text = "未登录";
+            }
         }
     }
 }
