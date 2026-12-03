@@ -262,7 +262,7 @@ namespace OEM.PressurizationStationPro
         /// <param name="e"></param>
         private void UpdateTimer_Tick(object sender, EventArgs e)
         {
-            this.lbl_Time.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " 
+            this.lbl_Time.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " "
                 + new CultureInfo("zh-CN").DateTimeFormat.GetDayName(DateTime.Now.DayOfWeek);
             this.led_PLCState.State = dataService.IsConnected;
 
@@ -302,10 +302,7 @@ namespace OEM.PressurizationStationPro
             {
                 if (dataService.IsConnected)
                 {
-                    if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
-                    {
-                        dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
-                    }
+                    dataService.CirclePump1Control(this.btn_Pump1.Text == "启动");
                 }
                 else
                 {
@@ -324,10 +321,7 @@ namespace OEM.PressurizationStationPro
             {
                 if (dataService.IsConnected)
                 {
-                    if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
-                    {
-                        dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
-                    }
+                    dataService.CirclePump2Control(this.btn_Pump2.Text == "启动");
                 }
                 else
                 {
@@ -340,6 +334,13 @@ namespace OEM.PressurizationStationPro
             }
         }
 
+        private void RollbackToggle(xbdToggle toggle, EventHandler handler)
+        {
+            toggle.CheckedChanged -= handler;
+            toggle.Checked = !toggle.Checked;
+            toggle.CheckedChanged += handler;
+        }
+
         private void toggle_Pump1_CheckedChanged(object sender, EventArgs e)
         {
             if (Program.CurrentUser != null)
@@ -348,24 +349,18 @@ namespace OEM.PressurizationStationPro
                 {
                     if (dataService.InPump1Control(this.toggle_Pump1.Checked) == false)
                     {
-                        this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
-                        this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
-                        this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                        RollbackToggle(toggle_Pump1, toggle_Pump1_CheckedChanged);
                     }
                 }
                 else
                 {
-                    this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
-                    this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
-                    this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                    RollbackToggle(toggle_Pump1, toggle_Pump1_CheckedChanged);
                     new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
                 }
             }
             else
             {
-                this.toggle_Pump1.CheckedChanged -= toggle_Pump1_CheckedChanged;
-                this.toggle_Pump1.Checked = !this.toggle_Pump1.Checked;
-                this.toggle_Pump1.CheckedChanged += toggle_Pump1_CheckedChanged;
+                RollbackToggle(toggle_Pump1, toggle_Pump1_CheckedChanged);
                 new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
             }
         }
@@ -378,24 +373,18 @@ namespace OEM.PressurizationStationPro
                 {
                     if (dataService.InPump2Control(this.toggle_Pump2.Checked) == false)
                     {
-                        this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
-                        this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
-                        this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                        RollbackToggle(toggle_Pump2, toggle_Pump2_CheckedChanged);
                     }
                 }
                 else
                 {
-                    this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
-                    this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
-                    this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                    RollbackToggle(toggle_Pump2, toggle_Pump2_CheckedChanged);
                     new FrmMsgNoAck("当前PLC未连接！ ", "连接状态").ShowDialog();
                 }
             }
             else
             {
-                this.toggle_Pump2.CheckedChanged -= toggle_Pump2_CheckedChanged;
-                this.toggle_Pump2.Checked = !this.toggle_Pump2.Checked;
-                this.toggle_Pump2.CheckedChanged += toggle_Pump2_CheckedChanged;
+                RollbackToggle(toggle_Pump2, toggle_Pump2_CheckedChanged);
                 new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
             }
         }
