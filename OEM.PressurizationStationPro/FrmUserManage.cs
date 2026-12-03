@@ -41,5 +41,10 @@ namespace OEM.PressurizationStationPro
         {
             DataGridViewHelper.DgvRowPostPaint(this.dgv_User, e);
         }
+
+        private void lbl_Exit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }
