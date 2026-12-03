@@ -34,24 +34,24 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmUserManage));
             this.MainPanel = new System.Windows.Forms.Panel();
             this.dgv_User = new System.Windows.Forms.DataGridView();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.btn_Query = new System.Windows.Forms.Button();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btn_DeleteUser = new System.Windows.Forms.Button();
+            this.btn_ModifyUser = new System.Windows.Forms.Button();
+            this.btn_AddUser = new System.Windows.Forms.Button();
+            this.cmb_RoleName = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.txt_LoginPwd = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txt_LoginName = new System.Windows.Forms.TextBox();
             this.TopPanel = new System.Windows.Forms.Panel();
             this.lbl_Exit = new System.Windows.Forms.Label();
             this.lbl_Title = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_User)).BeginInit();
             this.TopPanel.SuspendLayout();
@@ -62,14 +62,14 @@
             // 
             this.MainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(9)))), ((int)(((byte)(45)))));
             this.MainPanel.Controls.Add(this.dgv_User);
-            this.MainPanel.Controls.Add(this.button2);
-            this.MainPanel.Controls.Add(this.button1);
-            this.MainPanel.Controls.Add(this.btn_Query);
-            this.MainPanel.Controls.Add(this.comboBox1);
+            this.MainPanel.Controls.Add(this.btn_DeleteUser);
+            this.MainPanel.Controls.Add(this.btn_ModifyUser);
+            this.MainPanel.Controls.Add(this.btn_AddUser);
+            this.MainPanel.Controls.Add(this.cmb_RoleName);
             this.MainPanel.Controls.Add(this.label4);
-            this.MainPanel.Controls.Add(this.textBox2);
+            this.MainPanel.Controls.Add(this.txt_LoginPwd);
             this.MainPanel.Controls.Add(this.label3);
-            this.MainPanel.Controls.Add(this.textBox1);
+            this.MainPanel.Controls.Add(this.txt_LoginName);
             this.MainPanel.Controls.Add(this.TopPanel);
             this.MainPanel.Controls.Add(this.label2);
             this.MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -129,51 +129,95 @@
             this.dgv_User.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgv_User.Size = new System.Drawing.Size(576, 240);
             this.dgv_User.TabIndex = 8;
+            this.dgv_User.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_User_CellClick);
             this.dgv_User.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgv_User_RowPostPaint);
             // 
-            // button2
+            // Column1
             // 
-            this.button2.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Yellow;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.button2.Location = new System.Drawing.Point(380, 164);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(99, 40);
-            this.button2.TabIndex = 7;
-            this.button2.Text = "删除用户";
-            this.button2.UseVisualStyleBackColor = true;
+            this.Column1.DataPropertyName = "LoginName";
+            this.Column1.HeaderText = "用户名称";
+            this.Column1.MinimumWidth = 8;
+            this.Column1.Name = "Column1";
+            this.Column1.ReadOnly = true;
+            this.Column1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.Column1.Width = 180;
             // 
-            // button1
+            // Column2
             // 
-            this.button1.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Pink;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.button1.Location = new System.Drawing.Point(380, 115);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(99, 40);
-            this.button1.TabIndex = 7;
-            this.button1.Text = "修改用户";
-            this.button1.UseVisualStyleBackColor = true;
+            this.Column2.DataPropertyName = "LoginPwd";
+            this.Column2.HeaderText = "用户密码";
+            this.Column2.MinimumWidth = 8;
+            this.Column2.Name = "Column2";
+            this.Column2.ReadOnly = true;
+            this.Column2.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.Column2.Width = 180;
             // 
-            // btn_Query
+            // Column11
             // 
-            this.btn_Query.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Green;
-            this.btn_Query.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Query.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.btn_Query.Location = new System.Drawing.Point(380, 66);
-            this.btn_Query.Name = "btn_Query";
-            this.btn_Query.Size = new System.Drawing.Size(99, 40);
-            this.btn_Query.TabIndex = 7;
-            this.btn_Query.Text = "添加用户";
-            this.btn_Query.UseVisualStyleBackColor = true;
+            this.Column11.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column11.DataPropertyName = "RoleName";
+            this.Column11.HeaderText = "用户角色";
+            this.Column11.MinimumWidth = 8;
+            this.Column11.Name = "Column11";
+            this.Column11.ReadOnly = true;
+            this.Column11.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
-            // comboBox1
+            // Column3
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(226, 173);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(122, 38);
-            this.comboBox1.TabIndex = 6;
+            this.Column3.DataPropertyName = "LoginId";
+            this.Column3.HeaderText = "用户ID";
+            this.Column3.MinimumWidth = 8;
+            this.Column3.Name = "Column3";
+            this.Column3.ReadOnly = true;
+            this.Column3.Visible = false;
+            this.Column3.Width = 150;
+            // 
+            // btn_DeleteUser
+            // 
+            this.btn_DeleteUser.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Yellow;
+            this.btn_DeleteUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_DeleteUser.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.btn_DeleteUser.Location = new System.Drawing.Point(380, 164);
+            this.btn_DeleteUser.Name = "btn_DeleteUser";
+            this.btn_DeleteUser.Size = new System.Drawing.Size(99, 40);
+            this.btn_DeleteUser.TabIndex = 7;
+            this.btn_DeleteUser.Text = "删除用户";
+            this.btn_DeleteUser.UseVisualStyleBackColor = true;
+            this.btn_DeleteUser.Click += new System.EventHandler(this.btn_DeleteUser_Click);
+            // 
+            // btn_ModifyUser
+            // 
+            this.btn_ModifyUser.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Pink;
+            this.btn_ModifyUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ModifyUser.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.btn_ModifyUser.Location = new System.Drawing.Point(380, 115);
+            this.btn_ModifyUser.Name = "btn_ModifyUser";
+            this.btn_ModifyUser.Size = new System.Drawing.Size(99, 40);
+            this.btn_ModifyUser.TabIndex = 7;
+            this.btn_ModifyUser.Text = "修改用户";
+            this.btn_ModifyUser.UseVisualStyleBackColor = true;
+            this.btn_ModifyUser.Click += new System.EventHandler(this.btn_ModifyUser_Click);
+            // 
+            // btn_AddUser
+            // 
+            this.btn_AddUser.BackgroundImage = global::OEM.PressurizationStationPro.Properties.Resources.Green;
+            this.btn_AddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_AddUser.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.btn_AddUser.Location = new System.Drawing.Point(380, 66);
+            this.btn_AddUser.Name = "btn_AddUser";
+            this.btn_AddUser.Size = new System.Drawing.Size(99, 40);
+            this.btn_AddUser.TabIndex = 7;
+            this.btn_AddUser.Text = "添加用户";
+            this.btn_AddUser.UseVisualStyleBackColor = true;
+            this.btn_AddUser.Click += new System.EventHandler(this.btn_AddUser_Click);
+            // 
+            // cmb_RoleName
+            // 
+            this.cmb_RoleName.FormattingEnabled = true;
+            this.cmb_RoleName.Location = new System.Drawing.Point(226, 173);
+            this.cmb_RoleName.Name = "cmb_RoleName";
+            this.cmb_RoleName.Size = new System.Drawing.Size(122, 38);
+            this.cmb_RoleName.TabIndex = 6;
             // 
             // label4
             // 
@@ -185,13 +229,13 @@
             this.label4.TabIndex = 5;
             this.label4.Text = "用户权限：";
             // 
-            // textBox2
+            // txt_LoginPwd
             // 
-            this.textBox2.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.textBox2.Location = new System.Drawing.Point(226, 123);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(122, 39);
-            this.textBox2.TabIndex = 4;
+            this.txt_LoginPwd.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.txt_LoginPwd.Location = new System.Drawing.Point(226, 123);
+            this.txt_LoginPwd.Name = "txt_LoginPwd";
+            this.txt_LoginPwd.Size = new System.Drawing.Size(122, 39);
+            this.txt_LoginPwd.TabIndex = 4;
             // 
             // label3
             // 
@@ -204,13 +248,13 @@
             this.label3.TabIndex = 3;
             this.label3.Text = "用户密码：";
             // 
-            // textBox1
+            // txt_LoginName
             // 
-            this.textBox1.Font = new System.Drawing.Font("微软雅黑", 12F);
-            this.textBox1.Location = new System.Drawing.Point(226, 73);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(122, 39);
-            this.textBox1.TabIndex = 2;
+            this.txt_LoginName.Font = new System.Drawing.Font("微软雅黑", 12F);
+            this.txt_LoginName.Location = new System.Drawing.Point(226, 73);
+            this.txt_LoginName.Name = "txt_LoginName";
+            this.txt_LoginName.Size = new System.Drawing.Size(122, 39);
+            this.txt_LoginName.TabIndex = 2;
             // 
             // TopPanel
             // 
@@ -284,46 +328,6 @@
             this.label2.TabIndex = 1;
             this.label2.Text = "用户名称：";
             // 
-            // Column1
-            // 
-            this.Column1.DataPropertyName = "LoginName";
-            this.Column1.HeaderText = "用户名称";
-            this.Column1.MinimumWidth = 8;
-            this.Column1.Name = "Column1";
-            this.Column1.ReadOnly = true;
-            this.Column1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.Column1.Width = 180;
-            // 
-            // Column2
-            // 
-            this.Column2.DataPropertyName = "LoginPwd";
-            this.Column2.HeaderText = "用户密码";
-            this.Column2.MinimumWidth = 8;
-            this.Column2.Name = "Column2";
-            this.Column2.ReadOnly = true;
-            this.Column2.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.Column2.Width = 180;
-            // 
-            // Column11
-            // 
-            this.Column11.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column11.DataPropertyName = "RoleName";
-            this.Column11.HeaderText = "用户角色";
-            this.Column11.MinimumWidth = 8;
-            this.Column11.Name = "Column11";
-            this.Column11.ReadOnly = true;
-            this.Column11.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // Column3
-            // 
-            this.Column3.DataPropertyName = "LoginId";
-            this.Column3.HeaderText = "用户ID";
-            this.Column3.MinimumWidth = 8;
-            this.Column3.Name = "Column3";
-            this.Column3.ReadOnly = true;
-            this.Column3.Visible = false;
-            this.Column3.Width = 150;
-            // 
             // FrmUserManage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
@@ -357,14 +361,14 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txt_LoginName;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox txt_LoginPwd;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Button btn_Query;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.ComboBox cmb_RoleName;
+        private System.Windows.Forms.Button btn_AddUser;
+        private System.Windows.Forms.Button btn_DeleteUser;
+        private System.Windows.Forms.Button btn_ModifyUser;
         private System.Windows.Forms.DataGridView dgv_User;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
