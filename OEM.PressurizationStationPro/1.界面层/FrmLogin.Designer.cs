@@ -78,7 +78,7 @@
             this.txt_Pwd.Location = new System.Drawing.Point(128, 184);
             this.txt_Pwd.Name = "txt_Pwd";
             this.txt_Pwd.PasswordChar = '*';
-            this.txt_Pwd.Size = new System.Drawing.Size(204, 39);
+            this.txt_Pwd.Size = new System.Drawing.Size(204, 29);
             this.txt_Pwd.TabIndex = 2;
             this.txt_Pwd.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txt_Pwd_KeyDown);
             // 
@@ -91,7 +91,7 @@
             this.cmb_User.FormattingEnabled = true;
             this.cmb_User.Location = new System.Drawing.Point(128, 141);
             this.cmb_User.Name = "cmb_User";
-            this.cmb_User.Size = new System.Drawing.Size(204, 39);
+            this.cmb_User.Size = new System.Drawing.Size(204, 29);
             this.cmb_User.TabIndex = 1;
             this.cmb_User.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txt_Pwd_KeyDown);
             // 
@@ -116,15 +116,15 @@
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(17, 16);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(315, 31);
+            this.label1.Size = new System.Drawing.Size(180, 22);
             this.label1.TabIndex = 0;
-            this.label1.Text = "智慧加压站SCADA监控系统";
+            this.label1.Text = "加压站SCADA监控系统";
             this.label1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseDown);
             this.label1.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Panel_MouseMove);
             // 
             // FrmLogin
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(433, 315);
             this.Controls.Add(this.MainPanel);
