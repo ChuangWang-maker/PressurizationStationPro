@@ -52,15 +52,15 @@ namespace OEM.PressurizationStationPro
                 new FrmMsgNoAck("请输入登录密码！", "登录提示").ShowDialog();
                 return;
             }
+            string oldPwd = this.txt_Pwd.Text.Trim();
             //【2】封装对象
             SysAdmin sysAdmin = new SysAdmin()
             {
                 LoginName = this.cmb_User.Text.Trim(),
-                //LoginPwd = this.txt_Pwd.Text.Trim()
                 LoginPwd = StringSecurityHelper.DESEncrypt(this.txt_Pwd.Text.Trim())
             };
             //【3】用户查询
-            sysAdmin = adminService.AdminLogin(sysAdmin);
+            sysAdmin = adminService.AdminLogin(sysAdmin, oldPwd);
             //【4】判断结果
             if (sysAdmin == null)
             {

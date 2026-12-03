@@ -57,8 +57,11 @@ namespace OEM.PressurizationStationPro
         private void UpdateUserInfo(SysAdmin sysAdmin)
         {
             this.txt_LoginName.Text = sysAdmin.LoginName;
-            this.txt_LoginPwd.Text = StringSecurityHelper.DESDecrypt(sysAdmin.LoginPwd);
             this.cmb_RoleName.Text = sysAdmin.RoleName.ToString();
+
+            string value = sysAdmin.LoginPwd;
+            string decrypted = StringSecurityHelper.DESDecrypt(value);
+            this.txt_LoginPwd.Text = string.IsNullOrEmpty(decrypted) ? value : decrypted;
         }
 
         #region 无边框拖动 
@@ -215,7 +218,9 @@ namespace OEM.PressurizationStationPro
             {
                 if (e.ColumnIndex == 1 && e.Value != null)
                 {
-                    e.Value = StringSecurityHelper.DESDecrypt(e.Value.ToString());
+                    string value = e.Value.ToString();
+                    string decrypted = StringSecurityHelper.DESDecrypt(value);
+                    e.Value = string.IsNullOrEmpty(decrypted) ? value : decrypted;
                 }
             }
         }

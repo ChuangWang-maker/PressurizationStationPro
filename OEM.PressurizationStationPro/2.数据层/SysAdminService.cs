@@ -40,15 +40,16 @@ namespace OEM.PressurizationStationPro
         /// </summary>
         /// <param name="sysAdmin"></param>
         /// <returns></returns>
-        public SysAdmin AdminLogin(SysAdmin sysAdmin)
+        public SysAdmin AdminLogin(SysAdmin sysAdmin,string oldPwd)
         {
             // 【1】封装SQL语句
-            string sql = "Select LoginId,RoleName from SysAdmin where LoginName=@LoginName and LoginPwd=@LoginPwd";
+            string sql = "Select LoginId,RoleName from SysAdmin where LoginName=@LoginName and (LoginPwd=@LoginPwd or LoginPwd=@OldPwd)";
 
             SQLiteParameter[] parameters = new SQLiteParameter[]
             {
                 new SQLiteParameter("@LoginName",sysAdmin.LoginName),
                 new SQLiteParameter("@LoginPwd",sysAdmin.LoginPwd),
+                new SQLiteParameter("@OldPwd",oldPwd)
             };
 
             // 【2】提交查询
