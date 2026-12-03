@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using xbd.PressurizationStationPro;
 
 namespace OEM.PressurizationStationPro
 {
@@ -55,7 +56,8 @@ namespace OEM.PressurizationStationPro
             SysAdmin sysAdmin = new SysAdmin()
             {
                 LoginName = this.cmb_User.Text.Trim(),
-                LoginPwd = this.txt_Pwd.Text.Trim()
+                //LoginPwd = this.txt_Pwd.Text.Trim()
+                LoginPwd = StringSecurityHelper.DESEncrypt(this.txt_Pwd.Text.Trim())
             };
             //【3】用户查询
             sysAdmin = adminService.AdminLogin(sysAdmin);

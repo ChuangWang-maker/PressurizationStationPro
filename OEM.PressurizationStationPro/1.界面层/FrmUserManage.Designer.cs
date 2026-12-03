@@ -130,6 +130,7 @@
             this.dgv_User.Size = new System.Drawing.Size(576, 240);
             this.dgv_User.TabIndex = 8;
             this.dgv_User.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_User_CellClick);
+            this.dgv_User.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgv_User_CellFormatting);
             this.dgv_User.RowPostPaint += new System.Windows.Forms.DataGridViewRowPostPaintEventHandler(this.dgv_User_RowPostPaint);
             // 
             // Column1

@@ -57,7 +57,7 @@ namespace OEM.PressurizationStationPro
         private void UpdateUserInfo(SysAdmin sysAdmin)
         {
             this.txt_LoginName.Text = sysAdmin.LoginName;
-            this.txt_LoginPwd.Text = sysAdmin.LoginPwd;
+            this.txt_LoginPwd.Text = StringSecurityHelper.DESDecrypt(sysAdmin.LoginPwd);
             this.cmb_RoleName.Text = sysAdmin.RoleName.ToString();
         }
 
@@ -121,7 +121,7 @@ namespace OEM.PressurizationStationPro
             SysAdmin sysAdmin = new SysAdmin()
             {
                 LoginName = this.txt_LoginName.Text.Trim(),
-                LoginPwd = this.txt_LoginPwd.Text.Trim(),
+                LoginPwd = StringSecurityHelper.DESEncrypt(this.txt_LoginPwd.Text.Trim()),
                 RoleName = (RoleName)Enum.Parse(typeof(RoleName), this.cmb_RoleName.Text)
             };
 
@@ -164,7 +164,7 @@ namespace OEM.PressurizationStationPro
             {
                 LoginId = sysAdmins[this.dgv_User.SelectedRows[0].Index].LoginId,
                 LoginName = this.txt_LoginName.Text.Trim(),
-                LoginPwd = this.txt_LoginPwd.Text.Trim(),
+                LoginPwd = StringSecurityHelper.DESEncrypt(this.txt_LoginPwd.Text.Trim()),
                 RoleName = (RoleName)Enum.Parse(typeof(RoleName), this.cmb_RoleName.Text)
             };
 
@@ -206,6 +206,17 @@ namespace OEM.PressurizationStationPro
             if (e.RowIndex >= 0)
             {
                 UpdateUserInfo(sysAdmins[e.RowIndex]);
+            }
+        }
+
+        private void dgv_User_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                if (e.ColumnIndex == 1 && e.Value != null)
+                {
+                    e.Value = StringSecurityHelper.DESDecrypt(e.Value.ToString());
+                }
             }
         }
     }
