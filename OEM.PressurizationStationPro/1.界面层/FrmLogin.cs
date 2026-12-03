@@ -72,6 +72,8 @@ namespace OEM.PressurizationStationPro
                 this.DialogResult = DialogResult.OK;
                 //将用户数据存储起来
                 Program.CurrentUser = sysAdmin;
+                FrmMsgNoAck frmMsgNoAck = new FrmMsgNoAck($"{Program.CurrentUser.RoleName} {Program.CurrentUser.LoginName} 已上线！","登录成功");
+                frmMsgNoAck.ShowDialog();
             }
         }
 

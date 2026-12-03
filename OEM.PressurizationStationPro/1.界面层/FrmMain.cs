@@ -452,6 +452,7 @@ namespace OEM.PressurizationStationPro
                 if (dialogResult == DialogResult.OK)
                 {
                     this.lbl_User.Text = Program.CurrentUser.LoginName;
+                    this.lbl_User.ForeColor = Color.Lime;
 
                     //记录登录时间
                     LoginTime = DateTime.Now;
@@ -498,6 +499,16 @@ namespace OEM.PressurizationStationPro
                 e.Cancel = true;
             }
         }
+        private void lbl_User_Click(object sender, EventArgs e)
+        {
+            if (new FrmMsgWithAck("是否确认要注销登录?", "注销用户").ShowDialog() == DialogResult.OK)
+            {
+                Program.CurrentUser = null;
+                this.btn_UserLogin.Text = "用户登录";
+                this.lbl_User.Text = "未登录";
+                this.lbl_User.ForeColor = Color.White;
+            }
+        }
         #endregion
 
         //------------------------------通用功能代码⬇️----------------------------------------
@@ -535,16 +546,6 @@ namespace OEM.PressurizationStationPro
             else
             {
                 new FrmMsgNoAck("当前未登录或登录权限不足！ ", "权限管理").ShowDialog();
-            }
-        }
-
-        private void lbl_User_Click(object sender, EventArgs e)
-        {
-            if (new FrmMsgWithAck("是否确认要注销登录?", "注销用户").ShowDialog() == DialogResult.OK)
-            {
-                Program.CurrentUser = null;
-                this.btn_UserLogin.Text = "用户登录";
-                this.lbl_User.Text = "未登录";
             }
         }
     }
