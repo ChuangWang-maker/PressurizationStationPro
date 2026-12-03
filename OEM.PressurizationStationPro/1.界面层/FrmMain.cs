@@ -357,11 +357,24 @@ namespace OEM.PressurizationStationPro
 
         private void btn_UserLogin_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = new FrmLogin().ShowDialog();
-
-            if (dialogResult == DialogResult.OK)
+            if (this.btn_UserLogin.Text == "用户登录")
             {
-                this.lbl_User.Text = Program.CurrentUser.LoginName;
+                DialogResult dialogResult = new FrmLogin().ShowDialog();
+
+                if (dialogResult == DialogResult.OK)
+                {
+                    this.lbl_User.Text = Program.CurrentUser.LoginName;
+
+                    //记录登录时间
+                    LoginTime = DateTime.Now;
+                    this.btn_UserLogin.Text = "用户管理";
+                }
+            }
+            else
+            {
+                //加个用户权限判断
+                FrmUserManage frmUserManage = new FrmUserManage();
+                frmUserManage.ShowDialog();
             }
         }
 
