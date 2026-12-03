@@ -140,7 +140,7 @@
             this.lbl_Title.ForeColor = System.Drawing.Color.White;
             this.lbl_Title.Location = new System.Drawing.Point(42, 13);
             this.lbl_Title.Name = "lbl_Title";
-            this.lbl_Title.Size = new System.Drawing.Size(133, 39);
+            this.lbl_Title.Size = new System.Drawing.Size(88, 26);
             this.lbl_Title.TabIndex = 1;
             this.lbl_Title.Text = "消息提示";
             // 
@@ -156,7 +156,7 @@
             // 
             // FrmMsgWithAck
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 28F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(373, 223);
             this.Controls.Add(this.MainPanel);
@@ -166,7 +166,7 @@
             this.Name = "FrmMsgWithAck";
             this.Padding = new System.Windows.Forms.Padding(1);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmMsgNoAck";
+            this.Text = "窗体确认";
             this.MainPanel.ResumeLayout(false);
             this.TopPanel.ResumeLayout(false);
             this.TopPanel.PerformLayout();

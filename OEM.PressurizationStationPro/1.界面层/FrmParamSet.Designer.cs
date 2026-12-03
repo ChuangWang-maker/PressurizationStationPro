@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmParamSet));
             this.MainPanel = new System.Windows.Forms.Panel();
             this.cmb_CPUType = new System.Windows.Forms.ComboBox();
             this.cmb_Camera = new System.Windows.Forms.ComboBox();
@@ -430,11 +431,12 @@
             this.Controls.Add(this.MainPanel);
             this.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "FrmParamSet";
             this.Padding = new System.Windows.Forms.Padding(1);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmParamSet";
+            this.Text = "参数设置";
             this.MainPanel.ResumeLayout(false);
             this.MainPanel.PerformLayout();
             this.TopPanel.ResumeLayout(false);

@@ -166,7 +166,7 @@
             this.Name = "FrmValueControl";
             this.Padding = new System.Windows.Forms.Padding(1);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmMsgNoAck";
+            this.Text = "阀门控制";
             this.MainPanel.ResumeLayout(false);
             this.TopPanel.ResumeLayout(false);
             this.TopPanel.PerformLayout();
